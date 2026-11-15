@@ -33,7 +33,7 @@ Martin Hanke-Bourgeois.
 \newblock Vieweg+Teubner, Wiesbaden, 3rd edition, 2009.
 
 \bibitem[LGW{\etalchar{+}}19]{pywavelets}
-Gregory~R. Lee, Ralf Gommers, Filip Wasilewski, Kai Wohlfahrt, and Aaron O'Leary.
+Gregory~R. Lee, Ralf Gommers, Filip Waselewski, Kai Wohlfahrt, and Aaron O'Leary.
 \newblock {PyWavelets}: A {Python} package for wavelet analysis.
 \newblock {\em Journal of Open Source Software}, 4(36), 2019.
 \newblock Article 1237.
