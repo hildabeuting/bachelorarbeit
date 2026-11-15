@@ -15,8 +15,7 @@ def F(t):
                      3.5)
 
 def f_dach(w):
-    hebbar = [0, 2 * pi, -2 * pi, 10 * pi, -10 * pi]
-    w = np.where(np.isin(w, hebbar), w + 1e-9, w)
+    w = np.where(w == 0, 1e-9, w)
     langsam = 4 * pi**2 * (1 - np.exp(-3j * w)) / (w**2 - 4 * pi**2)
     schnell = (50 * pi**2 * (np.exp(-4j * w) - np.exp(-5j * w))
                / (w**2 - 100 * pi**2))

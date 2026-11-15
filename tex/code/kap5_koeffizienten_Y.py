@@ -1,4 +1,4 @@
-# Beispiel 5.12: Koeffizienten der Messwerte, Abbildung 5.7
+# Beispiel 5.13: Koeffizienten der Messwerte, Abbildung 5.7
 import os
 import numpy as np
 import pywt

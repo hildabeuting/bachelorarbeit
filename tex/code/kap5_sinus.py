@@ -1,4 +1,4 @@
-# Beispiel 5.5: Verrauschter Sinus, Abbildung 5.2
+# Beispiel 5.4: Verrauschter Sinus, Abbildung 5.2
 import os
 import numpy as np
 import pywt

@@ -1,4 +1,4 @@
-# Abschnitt 6.6: Ausschnitte vor und nach dem Entrauschen, Abbildung 6.10
+# Abschnitt 6.6: vor und nach dem Entrauschen, Abbildungen 6.10 und 6.11
 import os
 import numpy as np
 import pywt

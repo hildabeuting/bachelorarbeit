@@ -1,4 +1,4 @@
-# Beispiel 5.11: Koeffizienten des Testsignals, Abbildung 5.6
+# Beispiel 5.10: Koeffizienten des Testsignals, Abbildung 5.6
 import os
 import numpy as np
 import pywt

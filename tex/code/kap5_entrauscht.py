@@ -1,4 +1,4 @@
-# Beispiel 5.14: Entrauschtes Testsignal, Abbildung 5.8
+# Beispiel 5.13: Entrauschtes Testsignal, Abbildung 5.8
 import os
 import numpy as np
 import pywt

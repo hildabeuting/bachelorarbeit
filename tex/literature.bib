@@ -1,9 +1,9 @@
 % ============================================================
 % literature.bib  --  Bachelorarbeit EKG-Entrauschung mittels DWT
-% Bibliographiestil: alpha  (\bibstyle{alpha} laut august.aux)
+% Bibliographiestil: alpha  (\bibliographystyle{alpha})
 %
-% Enthaelt ausschliesslich Quellen, die als Volltext im Projekt vorliegen.
-% Alle Angaben sind am jeweiligen Dokument geprueft, ausser wo vermerkt.
+% Enthaelt ausschliesslich Quellen, die im Text zitiert werden und als
+% Volltext im Projekt vorliegen. Stand: 14.11.2026
 % ============================================================
 
 % ---------- Wavelet-Theorie ----------
@@ -12,34 +12,32 @@
   author    = {Blatter, Christian},
   title     = {Wavelets -- Eine Einf\"uhrung},
   series    = {Advanced Lectures in Mathematics},
-  edition   = {2., durchgesehene},
+  edition   = {2nd},
   publisher = {Vieweg},
   address   = {Braunschweig/Wiesbaden},
-  year      = {2003},
-  langid    = {german}
+  year      = {2003}
 }
 
 @book{lmr,
   author    = {Louis, Alfred Karl and Maa{\ss}, Peter and Rieder, Andreas},
   title     = {Wavelets: Theorie und Anwendungen},
   series    = {Teubner-Studienb\"ucher: Mathematik},
-  edition   = {2., \"uberarbeitete und erweiterte},
+  edition   = {2nd},
   publisher = {B.\,G. Teubner},
   address   = {Stuttgart},
   year      = {1998},
   isbn      = {978-3-519-12094-0},
-  doi       = {10.1007/978-3-322-80136-4},
-  langid    = {german}
+  doi       = {10.1007/978-3-322-80136-4}
 }
 
 @inbook{bruntonkutz,
   author    = {Brunton, Steven L. and Kutz, J. Nathan},
-  title     = {Fourier and Wavelet Transforms},
-  booktitle = {Data-Driven Science and Engineering: Machine Learning, Dynamical Systems, and Control},
+  title     = {Data-Driven Science and Engineering: Machine Learning, Dynamical Systems, and Control},
+  chapter   = {2},
+  pages     = {47--83},
   publisher = {Cambridge University Press},
   address   = {Cambridge},
-  year      = {2019},
-  pages     = {47--83}
+  year      = {2019}
 }
 
 % ---------- Numerik ----------
@@ -47,20 +45,18 @@
 @book{hankebourgeois,
   author    = {Hanke-Bourgeois, Martin},
   title     = {Grundlagen der Numerischen Mathematik und des Wissenschaftlichen Rechnens},
-  edition   = {3., aktualisierte},
+  edition   = {3rd},
   publisher = {Vieweg+Teubner},
   address   = {Wiesbaden},
   year      = {2009},
-  isbn      = {978-3-8348-0708-3},
-  langid    = {german}
+  isbn      = {978-3-8348-0708-3}
 }
 
 % ---------- Funktionalanalysis / Fourier ----------
 
 @book{serov,
   author    = {Serov, Valery},
-  title     = {Fourier Series, Fourier Transform and Their Applications
-               to Mathematical Physics},
+  title     = {Fourier Series, Fourier Transform and Their Applications to Mathematical Physics},
   series    = {Applied Mathematical Sciences},
   volume    = {197},
   publisher = {Springer},
@@ -68,129 +64,55 @@
   year      = {2017}
 }
 
-@book{steinshakarchi,
-  author    = {Stein, Elias M. and Shakarchi, Rami},
-  title     = {Fourier Analysis: An Introduction},
-  series    = {Princeton Lectures in Analysis},
-  volume    = {I},
-  publisher = {Princeton University Press},
-  address   = {Princeton},
-  year      = {2003}
-}
-
 % ---------- Denoising / Thresholding ----------
 
 @book{mallat,
   author    = {Mallat, St\'ephane},
   title     = {A Wavelet Tour of Signal Processing: The Sparse Way},
-  edition   = {3.},
-  publisher = {Academic Press / Elsevier},
+  edition   = {3rd},
+  publisher = {Academic Press},
   address   = {Burlington, MA},
   year      = {2009},
   isbn      = {978-0-12-374370-1}
 }
 
-% ---------- EKG-Anwendung ----------
-
-@article{aqil,
-  author  = {Aqil, Mounaim and Jbari, Atman and Bourouhou, Abdennasser},
-  title   = {{ECG} Signal Denoising by Discrete Wavelet Transform},
-  journal = {International Journal of Online Engineering (iJOE)},
-  volume  = {13},
-  number  = {9},
-  pages   = {51--68},
-  year    = {2017},
-  doi     = {10.3991/ijoe.v13i09.7159}
-}
-
-@article{chatterjee,
-  author  = {Chatterjee, Shubhojeet and Thakur, Rini Smita and Yadav, Ram Narayan
-             and Gupta, Lalita and Raghuvanshi, Deepak Kumar},
-  title   = {Review of noise removal techniques in {ECG} signals},
-  journal = {IET Signal Processing},
-  volume  = {14},
-  number  = {9},
-  pages   = {569--590},
-  year    = {2020},
-  doi     = {10.1049/iet-spr.2020.0104}
-}
+% ---------- EKG-Grundlagen ----------
 
 @incollection{gacek,
   author    = {Gacek, Adam},
   title     = {An Introduction to {ECG} Signal Processing and Analysis},
-  booktitle = {ECG Signal Processing, Classification and Interpretation},
+  booktitle = {{ECG} Signal Processing, Classification and Interpretation: A Comprehensive Framework of Computational Intelligence},
   editor    = {Gacek, Adam and Pedrycz, Witold},
   pages     = {21--46},
   publisher = {Springer},
   address   = {London},
-  year      = {2012}
-}
-% Hinweis: Erscheinungsjahr im Scan nicht ablesbar -- vor Abgabe pruefen.
-
-@mastersthesis{rebstadt,
-  author      = {Rebstadt, Linda},
-  title       = {Spark-basierte Analyse von Monitoring-Daten intensiv \"uberwachter
-                 Patienten zur Identifikation von Anomalien: Ein Use Case der
-                 Charit\'e Health Data Platform},
-  type        = {Masterarbeit},
-  school      = {Hochschule Darmstadt},
-  year        = {2021},
-  langid      = {german}
-}
-
-@article{mitbih,
-  author  = {Moody, George B. and Mark, Roger G.},
-  title   = {The impact of the {MIT-BIH} Arrhythmia Database},
-  journal = {IEEE Engineering in Medicine and Biology Magazine},
-  volume  = {20},
-  number  = {3},
-  pages   = {45--50},
-  year    = {2001},
-  doi     = {10.1109/51.932724}
-}
-
-@misc{mitdbseite,
-  author       = {Moody, George B. and Mark, Roger G.},
-  title        = {{MIT-BIH} Arrhythmia Database, Version 1.0.0},
-  howpublished = {PhysioNet, \url{https://physionet.org/content/mitdb/1.0.0/}},
-  year         = {2005},
-  doi          = {10.13026/C2F305},
-  note         = {Abgerufen am 19.10.2026}
-}
-
-@article{physionet,
-  author  = {Pollard, Tom and Moody, Benjamin E. and Lehman, Li-wei and Gow, Brian and
-             Fernandes, Chrystinne and Xie, Chenxi and Johnson, Alistair and
-             Mark, Roger G. and Heldt, Thomas},
-  title   = {{PhysioNet} as a global platform for biomedical research},
-  journal = {Nature Health},
-  volume  = {1},
-  number  = {8},
-  pages   = {792--795},
-  year    = {2026},
-  doi     = {10.1038/s44360-026-00096-z}
-}
-
-@misc{mitdbdir,
-  author       = {Moody, George B. and Mark, Roger G.},
-  title        = {{MIT-BIH} Arrhythmia Database Directory},
-  year         = {1997},
-  howpublished = {\url{https://archive.physionet.org/physiobank/database/html/mitdbdir/mitdbdir.htm}},
-  note         = {HTML-Ausgabe vom 24.05.1997, Einleitung überarbeitet am 24.06.2010; abgerufen am 09.10.2026}
+  year      = {2012},
+  doi       = {10.1007/978-0-85729-868-3_2}
 }
 
 @book{sornmo,
-  author    = {S{\"o}rnmo, Leif and Laguna, Pablo},
+  author    = {S\"ornmo, Leif and Laguna, Pablo},
   title     = {Bioelectrical Signal Processing in Cardiac and Neurological Applications},
-  publisher = {Elsevier Academic Press},
-  address   = {Burlington},
+  publisher = {Academic Press},
+  address   = {Burlington, MA},
   year      = {2005},
   isbn      = {978-0-12-437552-9}
 }
 
+@mastersthesis{rebstadt,
+  author    = {Rebstadt, Linda},
+  title     = {{Spark-basierte Analyse von Monitoring-Daten intensiv \"uberwachter Patienten zur Identifikation von Anomalien: Ein Use Case der Charit\'e Health Data Platform}},
+  type      = {Masterarbeit},
+  school    = {Hochschule Darmstadt},
+  address   = {Darmstadt},
+  year      = {2021}
+}
+
+% ---------- EKG-Entrauschung ----------
+
 @book{alessio,
   author    = {Alessio, Silvia Maria},
-  title     = {Digital Signal Processing and Spectral Analysis for Scientists. Concepts and Applications},
+  title     = {Digital Signal Processing and Spectral Analysis for Scientists: Concepts and Applications},
   series    = {Signals and Communication Technology},
   publisher = {Springer},
   address   = {Cham},
@@ -200,54 +122,79 @@
 }
 
 @article{castillo,
-  author  = {Castillo, Encarnaci{\'o}n and Morales, Diego P. and Garc{\'i}a, Antonio and
-             Mart{\'i}nez-Mart{\'i}, Francisco and Parrilla, Luis and Palma, Alberto J.},
-  title   = {Noise Suppression in {ECG} Signals through Efficient One-Step Wavelet Processing Techniques},
-  journal = {Journal of Applied Mathematics},
-  volume  = {2013},
-  pages   = {763903},
-  year    = {2013},
-  doi     = {10.1155/2013/763903}
+  author    = {Castillo, Encarnaci\'on and Morales, Diego P. and Garc\'{\i}a, Antonio and
+               Mart\'{\i}nez-Mart\'{\i}, Francisco and Parrilla, Luis and Palma, Alberto J.},
+  title     = {Noise Suppression in {ECG} Signals through Efficient One-Step Wavelet Processing Techniques},
+  journal   = {Journal of Applied Mathematics},
+  volume    = {2013},
+  year      = {2013},
+  note      = {Article 763903},
+  doi       = {10.1155/2013/763903}
 }
 
-@article{kumar,
-  author  = {Kumar, Pramendra and Sharma, Vijay Kumar},
-  title   = {Detection and classification of {ECG} noises using decomposition on mixed codebook for quality analysis},
-  journal = {Healthcare Technology Letters},
-  volume  = {7}, number = {1}, pages = {18--24}, year = {2020},
-  doi     = {10.1049/htl.2019.0096}
+% ---------- Daten ----------
+
+@article{mitbih,
+  author    = {Moody, George B. and Mark, Roger G.},
+  title     = {The Impact of the {MIT-BIH Arrhythmia Database}},
+  journal   = {IEEE Engineering in Medicine and Biology Magazine},
+  volume    = {20},
+  number    = {3},
+  pages     = {45--50},
+  year      = {2001},
+  doi       = {10.1109/51.932724}
 }
 
-@article{pywavelets,
-  author  = {Lee, Gregory R. and Gommers, Ralf and Wasilewski, Filip and
-          Wohlfahrt, Kai and O'Leary, Aaron},
-  title   = {{PyWavelets}: A {Python} package for wavelet analysis},
-  journal = {Journal of Open Source Software},
-  volume  = {4},
-  number  = {36},
-  pages   = {1237},
-  year    = {2019},
-  doi     = {10.21105/joss.01237}
+@misc{mitdbseite,
+  author       = {Moody, George B. and Mark, Roger G.},
+  title        = {{MIT-BIH Arrhythmia Database}, Version 1.0.0},
+  howpublished = {PhysioNet, \url{https://physionet.org/content/mitdb/1.0.0/}},
+  year         = {2005},
+  note         = {Accessed 19.10.2026},
+  doi          = {10.13026/C2F305}
+}
+
+@misc{mitdbdir,
+  author       = {Moody, George B. and Mark, Roger G.},
+  title        = {{MIT-BIH Arrhythmia Database Directory}},
+  howpublished = {PhysioNet, \url{https://archive.physionet.org/physiobank/database/html/mitdbdir/mitdbdir.htm}},
+  year         = {1997},
+  note         = {HTML version of 24.05.1997, introduction revised 24.06.2010. Accessed 09.10.2026}
 }
 
 @article{mcsharry,
-  author  = {McSharry, Patrick E. and Clifford, Gari D. and Tarassenko, Lionel and Smith, Leonard A.},
-  title   = {A dynamical model for generating synthetic electrocardiogram signals},
-  journal = {IEEE Transactions on Biomedical Engineering},
-  volume  = {50},
-  number  = {3},
-  pages   = {289--294},
-  year    = {2003},
-  doi     = {10.1109/TBME.2003.808805}
+  author    = {McSharry, Patrick E. and Clifford, Gari D. and Tarassenko, Lionel and Smith, Leonard A.},
+  title     = {A Dynamical Model for Generating Synthetic Electrocardiogram Signals},
+  journal   = {IEEE Transactions on Biomedical Engineering},
+  volume    = {50},
+  number    = {3},
+  pages     = {289--294},
+  year      = {2003},
+  doi       = {10.1109/TBME.2003.808805}
 }
+
+% ---------- Software ----------
+
+@article{pywavelets,
+  author    = {Lee, Gregory R. and Gommers, Ralf and Wasilewski, Filip and
+               Wohlfahrt, Kai and O'Leary, Aaron},
+  title     = {{PyWavelets}: A {Python} Package for Wavelet Analysis},
+  journal   = {Journal of Open Source Software},
+  volume    = {4},
+  number    = {36},
+  year      = {2019},
+  note      = {Article 1237},
+  doi       = {10.21105/joss.01237}
+}
+
 @article{neurokit2,
-  author  = {Makowski, Dominique and Pham, Tam and Lau, Zen J. and Brammer, Jan C. and
-             Lespinasse, Fran{\c{c}}ois and Pham, Hung and Sch{\"o}lzel, Christopher and Chen, S. H. Annabel},
-  title   = {{NeuroKit2}: A {Python} toolbox for neurophysiological signal processing},
-  journal = {Behavior Research Methods},
-  volume  = {53},
-  number  = {4},
-  pages   = {1689--1696},
-  year    = {2021},
-  doi     = {10.3758/s13428-020-01516-y}
+  author    = {Makowski, Dominique and Pham, Tam and Lau, Zen J. and Brammer, Jan C. and
+               Lespinasse, Fran\c{c}ois and Pham, Hung and Sch\"olzel, Christopher and Chen, S. H. Annabel},
+  title     = {{NeuroKit2}: A {Python} Toolbox for Neurophysiological Signal Processing},
+  journal   = {Behavior Research Methods},
+  volume    = {53},
+  number    = {4},
+  pages     = {1689--1696},
+  year      = {2021},
+  doi       = {10.3758/s13428-020-01516-y}
 }

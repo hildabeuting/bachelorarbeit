@@ -1,4 +1,4 @@
-# Beispiel 5.11: Sinus mit Spitzen, Abbildung 5.5
+# Beispiel 5.10: Sinus mit Spitzen, Abbildung 5.5
 import os
 import numpy as np
 import pywt

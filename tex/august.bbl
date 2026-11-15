@@ -1,65 +1,52 @@
 \newcommand{\etalchar}[1]{$^{#1}$}
 \begin{thebibliography}{LGW{\etalchar{+}}19}
 
-\bibitem[AJB17]{aqil}
-Mounaim Aqil, Atman Jbari, and Abdennasser Bourouhou.
-\newblock {ECG} signal denoising by discrete wavelet transform.
-\newblock {\em International Journal of Online Engineering (iJOE)}, 13(9):51--68, 2017.
-
 \bibitem[Ale16]{alessio}
 Silvia~Maria Alessio.
-\newblock {\em Digital Signal Processing and Spectral Analysis for Scientists. Concepts and Applications}.
+\newblock {\em Digital Signal Processing and Spectral Analysis for Scientists: Concepts and Applications}.
 \newblock Signals and Communication Technology. Springer, Cham, 2016.
 
 \bibitem[BK19]{bruntonkutz}
 Steven~L. Brunton and J.~Nathan Kutz.
-\newblock {\em Fourier and Wavelet Transforms}, pages 47--83.
+\newblock {\em Data-Driven Science and Engineering: Machine Learning, Dynamical Systems, and Control}, chapter~2, pages 47--83.
 \newblock Cambridge University Press, Cambridge, 2019.
 
 \bibitem[Bla03]{blatter}
 Christian Blatter.
 \newblock {\em Wavelets -- Eine Einf\"uhrung}.
-\newblock Advanced Lectures in Mathematics. Vieweg, Braunschweig/Wiesbaden, 2., durchgesehene edition, 2003.
+\newblock Advanced Lectures in Mathematics. Vieweg, Braunschweig/Wiesbaden, 2nd edition, 2003.
 
 \bibitem[CMG{\etalchar{+}}13]{castillo}
-Encarnaci{\'o}n Castillo, Diego~P. Morales, Antonio Garc{\'i}a, Francisco Mart{\'i}nez-Mart{\'i}, Luis Parrilla, and Alberto~J. Palma.
+Encarnaci\'on Castillo, Diego~P. Morales, Antonio Garc\'{\i}a, Francisco Mart\'{\i}nez-Mart\'{\i}, Luis Parrilla, and Alberto~J. Palma.
 \newblock Noise suppression in {ECG} signals through efficient one-step wavelet processing techniques.
-\newblock {\em Journal of Applied Mathematics}, 2013:763903, 2013.
-
-\bibitem[CTY{\etalchar{+}}20]{chatterjee}
-Shubhojeet Chatterjee, Rini~Smita Thakur, Ram~Narayan Yadav, Lalita Gupta, and Deepak~Kumar Raghuvanshi.
-\newblock Review of noise removal techniques in {ECG} signals.
-\newblock {\em IET Signal Processing}, 14(9):569--590, 2020.
+\newblock {\em Journal of Applied Mathematics}, 2013, 2013.
+\newblock Article 763903.
 
 \bibitem[Gac12]{gacek}
 Adam Gacek.
 \newblock An introduction to {ECG} signal processing and analysis.
-\newblock In Adam Gacek and Witold Pedrycz, editors, {\em ECG Signal Processing, Classification and Interpretation}, pages 21--46. Springer, London, 2012.
+\newblock In Adam Gacek and Witold Pedrycz, editors, {\em {ECG} Signal Processing, Classification and Interpretation: A Comprehensive Framework of Computational Intelligence}, pages 21--46. Springer, London, 2012.
 
 \bibitem[HB09]{hankebourgeois}
 Martin Hanke-Bourgeois.
 \newblock {\em Grundlagen der Numerischen Mathematik und des Wissenschaftlichen Rechnens}.
-\newblock Vieweg+Teubner, Wiesbaden, 3., aktualisierte edition, 2009.
-
-\bibitem[KS20]{kumar}
-Pramendra Kumar and Vijay~Kumar Sharma.
-\newblock Detection and classification of {ECG} noises using decomposition on mixed codebook for quality analysis.
-\newblock {\em Healthcare Technology Letters}, 7(1):18--24, 2020.
+\newblock Vieweg+Teubner, Wiesbaden, 3rd edition, 2009.
 
 \bibitem[LGW{\etalchar{+}}19]{pywavelets}
 Gregory~R. Lee, Ralf Gommers, Filip Wasilewski, Kai Wohlfahrt, and Aaron O'Leary.
 \newblock {PyWavelets}: A {Python} package for wavelet analysis.
-\newblock {\em Journal of Open Source Software}, 4(36):1237, 2019.
+\newblock {\em Journal of Open Source Software}, 4(36), 2019.
+\newblock Article 1237.
 
 \bibitem[LMR98]{lmr}
 Alfred~Karl Louis, Peter Maa{\ss}, and Andreas Rieder.
 \newblock {\em Wavelets: Theorie und Anwendungen}.
-\newblock Teubner-Studienb\"ucher: Mathematik. B.\,G. Teubner, Stuttgart, 2., \"uberarbeitete und erweiterte edition, 1998.
+\newblock Teubner-Studienb\"ucher: Mathematik. B.\,G. Teubner, Stuttgart, 2nd edition, 1998.
 
 \bibitem[Mal09]{mallat}
 St\'ephane Mallat.
 \newblock {\em A Wavelet Tour of Signal Processing: The Sparse Way}.
-\newblock Academic Press / Elsevier, Burlington, MA, 3. edition, 2009.
+\newblock Academic Press, Burlington, MA, 3rd edition, 2009.
 
 \bibitem[MCTS03]{mcsharry}
 Patrick~E. McSharry, Gari~D. Clifford, Lionel Tarassenko, and Leonard~A. Smith.
@@ -68,35 +55,30 @@ Patrick~E. McSharry, Gari~D. Clifford, Lionel Tarassenko, and Leonard~A. Smith.
 
 \bibitem[MM97]{mitdbdir}
 George~B. Moody and Roger~G. Mark.
-\newblock {MIT-BIH} arrhythmia database directory.
-\newblock \url{https://archive.physionet.org/physiobank/database/html/mitdbdir/mitdbdir.htm}, 1997.
-\newblock HTML-Ausgabe vom 24.05.1997, Einleitung überarbeitet am 24.06.2010; abgerufen am 09.10.2026.
+\newblock {MIT-BIH Arrhythmia Database Directory}.
+\newblock PhysioNet, \url{https://archive.physionet.org/physiobank/database/html/mitdbdir/mitdbdir.htm}, 1997.
+\newblock HTML version of 24.05.1997, introduction revised 24.06.2010. Accessed 09.10.2026.
 
 \bibitem[MM01]{mitbih}
 George~B. Moody and Roger~G. Mark.
-\newblock The impact of the {MIT-BIH} arrhythmia database.
+\newblock The impact of the {MIT-BIH Arrhythmia Database}.
 \newblock {\em IEEE Engineering in Medicine and Biology Magazine}, 20(3):45--50, 2001.
 
 \bibitem[MM05]{mitdbseite}
 George~B. Moody and Roger~G. Mark.
-\newblock {MIT-BIH} arrhythmia database, version 1.0.0.
+\newblock {MIT-BIH Arrhythmia Database}, version 1.0.0.
 \newblock PhysioNet, \url{https://physionet.org/content/mitdb/1.0.0/}, 2005.
-\newblock Abgerufen am 19.10.2026.
+\newblock Accessed 19.10.2026.
 
 \bibitem[MPL{\etalchar{+}}21]{neurokit2}
-Dominique Makowski, Tam Pham, Zen~J. Lau, Jan~C. Brammer, Fran{\c{c}}ois Lespinasse, Hung Pham, Christopher Sch{\"o}lzel, and S.~H.~Annabel Chen.
+Dominique Makowski, Tam Pham, Zen~J. Lau, Jan~C. Brammer, Fran\c{c}ois Lespinasse, Hung Pham, Christopher Sch\"olzel, and S.~H.~Annabel Chen.
 \newblock {NeuroKit2}: A {Python} toolbox for neurophysiological signal processing.
 \newblock {\em Behavior Research Methods}, 53(4):1689--1696, 2021.
 
-\bibitem[PML{\etalchar{+}}26]{physionet}
-Tom Pollard, Benjamin~E. Moody, Li-wei Lehman, Brian Gow, Chrystinne Fernandes, Chenxi Xie, Alistair Johnson, Roger~G. Mark, and Thomas Heldt.
-\newblock {PhysioNet} as a global platform for biomedical research.
-\newblock {\em Nature Health}, 1(8):792--795, 2026.
-
 \bibitem[Reb21]{rebstadt}
 Linda Rebstadt.
-\newblock Spark-basierte analyse von monitoring-daten intensiv \"uberwachter patienten zur identifikation von anomalien: Ein use case der charit\'e health data platform.
-\newblock Masterarbeit, Hochschule Darmstadt, 2021.
+\newblock {Spark-basierte Analyse von Monitoring-Daten intensiv \"uberwachter Patienten zur Identifikation von Anomalien: Ein Use Case der Charit\'e Health Data Platform}.
+\newblock Masterarbeit, Hochschule Darmstadt, Darmstadt, 2021.
 
 \bibitem[Ser17]{serov}
 Valery Serov.
@@ -104,13 +86,8 @@ Valery Serov.
 \newblock Springer, Cham, 2017.
 
 \bibitem[SL05]{sornmo}
-Leif S{\"o}rnmo and Pablo Laguna.
+Leif S\"ornmo and Pablo Laguna.
 \newblock {\em Bioelectrical Signal Processing in Cardiac and Neurological Applications}.
-\newblock Elsevier Academic Press, Burlington, 2005.
-
-\bibitem[SS03]{steinshakarchi}
-Elias~M. Stein and Rami Shakarchi.
-\newblock {\em Fourier Analysis: An Introduction}, volume~I of {\em Princeton Lectures in Analysis}.
-\newblock Princeton University Press, Princeton, 2003.
+\newblock Academic Press, Burlington, MA, 2005.
 
 \end{thebibliography}

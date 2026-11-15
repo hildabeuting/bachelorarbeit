@@ -3,44 +3,44 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: august.aux
 The style file: alpha.bst
 Database file #1: literature.bib
-You've used 22 entries,
+You've used 17 entries,
             2543 wiz_defined-function locations,
-            702 strings with 8560 characters,
-and the built_in function-call counts, 8927 in all, are:
-= -- 866
-> -- 493
+            664 strings with 7521 characters,
+and the built_in function-call counts, 6522 in all, are:
+= -- 635
+> -- 340
 < -- 11
-+ -- 173
-- -- 169
-* -- 676
-:= -- 1533
-add.period$ -- 72
-call.type$ -- 22
-change.case$ -- 148
-chr.to.int$ -- 22
-cite$ -- 22
-duplicate$ -- 334
-empty$ -- 611
-format.name$ -- 192
-if$ -- 1783
++ -- 118
+- -- 114
+* -- 460
+:= -- 1123
+add.period$ -- 59
+call.type$ -- 17
+change.case$ -- 108
+chr.to.int$ -- 17
+cite$ -- 17
+duplicate$ -- 261
+empty$ -- 457
+format.name$ -- 134
+if$ -- 1317
 int.to.chr$ -- 1
 int.to.str$ -- 0
-missing$ -- 28
-newline$ -- 116
-num.names$ -- 68
-pop$ -- 145
+missing$ -- 22
+newline$ -- 93
+num.names$ -- 53
+pop$ -- 112
 preamble$ -- 1
-purify$ -- 174
+purify$ -- 128
 quote$ -- 0
-skip$ -- 259
+skip$ -- 203
 stack$ -- 0
-substring$ -- 399
-swap$ -- 39
+substring$ -- 246
+swap$ -- 33
 text.length$ -- 11
 text.prefix$ -- 6
 top$ -- 0
-type$ -- 140
+type$ -- 104
 warning$ -- 0
-while$ -- 82
-width$ -- 28
-write$ -- 303
+while$ -- 57
+width$ -- 22
+write$ -- 242

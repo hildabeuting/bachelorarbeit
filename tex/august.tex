@@ -21,8 +21,8 @@
     cycle list={{uhh_blue, no marks}},
     every axis plot/.append style={uhh_blue, line width=0.8pt}}}
 
-\usetikzlibrary{external}
-\tikzexternalize[prefix=tikz-cache/]
+%\usetikzlibrary{external}
+%\tikzexternalize[prefix=tikz-cache/]
 
 \usepackage[T1]{fontenc}
 \renewcommand{\familydefault}{cmss} % Schriftart
@@ -174,7 +174,6 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{document}
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % TITELSEITE [OBLIGATORISCH]
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -188,7 +187,8 @@
     \vskip 1cm%
     {\LARGE B~\Large A~C~H~E~L~O~R~A~R~B~E~I~T}
     \vskip 8mm
-    {\huge\bfseries\color{change}Die diskrete Wavelet-Transformation \\[1ex] und ihre Anwendung zur Entrauschung \\[1ex] von EKG-Signalen}
+    {\huge\bfseries\color{change}Die diskrete Wavelet-Transformation \\[1ex]
+      {\LARGE ~Konstruktion und Anwendung \\[1ex] zur Entrauschung von EKG-Signalen~}}
     \vskip 1cm
     \large
     ausgef\"uhrt am
@@ -199,20 +199,20 @@
     \vskip0.75cm
     unter der Anleitung von
     \vskip0.75cm
-    {\Large\bfseries\color{change}Name des Betreuers}\\[1ex]
+    {\Large\bfseries\color{change}Prof. Dr. Philip Lederer}\\[1ex]
     \vskip 0.5cm
     durch
     \vskip 0.5cm
     {\Large\bfseries\color{change}Hilda Beuting}\\[1ex]
-    Matrikelnummer: {\color{change}12345678}\\[1ex]
-    {\color{change}Stra\ss{}e und Hausnummer}\\[1ex]
-    {\color{change}PLZ und Ort}
+    Matrikelnummer: {\color{change}7732108}\\[1ex]
+    {\color{change}Lindnersweg 5}\\[1ex]
+    {\color{change}22083 Hamburg}
   \end{center}
 
   \vfill
 
   \small
-  Hamburg, am {\color{change} Datum} %\today
+  Hamburg, am 14.~November 2026 %\today
   \vspace*{-15mm}
 \end{titlepage}
 
@@ -249,20 +249,22 @@ selben Frequenzbereich wie das EKG. Sie lassen sich daher nicht entfernen,
 ohne diagnostische Information zu beschädigen \cite[Kap.~2.3]{gacek}. % S. 26
 
 Die Fourier-Analyse stellt ein Signal durch Schwingungen dar, die über die
-ganze Zeitachse ausgedehnt sind. Kurze, scharfe Strukturen wie der
-QRS-Komplex erfassen sie schlecht. Hanke-Bourgeois zeigt das an einem EKG mit
-$2048$ Messwerten: Seine Approximation durch trigonometrische Polynome glättet
-die Spitzen, und bei niedrigem Grad geht ein Minimum ganz verloren
-\cite[Bsp.~52.7]{hankebourgeois}. % S. 404
+ganze Zeitachse ausgedehnt sind. Hanke-Bourgeois approximiert ein EKG mit
+$2048$ Messwerten durch trigonometrische Polynome, also abgebrochene
+Fourier-Reihen. Mit abnehmendem Grad werden die scharfen Spitzen geglättet,
+und bei Grad $8$ geht ein Minimum ganz verloren, weil das Signal dort zu
+hochfrequent ist \cite[Bsp.~52.7]{hankebourgeois}. % S. 404
 Wavelets sind dagegen zeitlich lokalisiert. Im selben EKG sind über ein
 Viertel der $2048$ Waveletkoeffizienten betragsmä\ss ig kleiner als $10^{-4}$,
 aber nur $24$ der Fourierkoeffizienten \cite[Bsp.~56.3]{hankebourgeois}. % S. 440
-Das Signal steckt also in wenigen Waveletkoeffizienten. Darauf beruht das
-Thresholding nach Donoho und Johnstone: Setzt man kleine Koeffizienten auf
-null, entfernt man vor allem Rauschen, und scharfe Strukturen bleiben erhalten
-\cite[Kap.~11.3.1]{mallat}. % S. 563
+Das Signal steckt also in wenigen Waveletkoeffizienten. Diese Beobachtung 
+nutzt das Thresholding nach Donoho und Johnstone. Es behält
+nur die Koeffizienten, deren Betrag über einer Schwelle liegt. Das Rauschen
+verteilt sich auf alle Koeffizienten und fällt dadurch grö\ss tenteils weg,
+während die gro\ss en Koeffizienten an scharfen Strukturen wie dem
+QRS-Komplex stehen bleiben (Kapitel~\ref{chapter:denoising}).
 Castillo et al.\ entfernen auf diese Weise Drift und Rauschen aus EKG-Signalen
-in einer einzigen Zerlegung \cite{castillo}, % S. 1
+in einer einzigen Zerlegung \cite{castillo}. % S. 1
 Alessio stellt dieses Verfahren als Beispiel dar \cite[Kap.~15.2.4]{alessio}. % S. 728--734
 
 Diese Arbeit geht der Frage nach, warum das Thresholding von
@@ -424,10 +426,14 @@ Eine Isometrie erhält auch Skalarprodukte, also
 $\scal{Ux}{Uy} = \scal{x}{y}$ für alle $x,y\in\mathcal H$
 \cite[Übung~27.2, Bem.~27.8]{serov}. % S. 282
 
-Ein wichtiges Beispiel sind orthogonale Matrizen. Eine Matrix
-$S\in\R^{N\times N}$ hei\ss t orthogonal, wenn $S^\top = S^{-1}$ gilt, also
-$S^\top S = SS^\top = I$ \cite[Übung~16.5]{serov}. % S. 138
-\label{def:orthogonale-matrix}%
+Ein wichtiges Beispiel sind orthogonale Matrizen.
+
+\begin{Definition}[Orthogonale Matrix, {\cite[Übung~16.5]{serov}}] % S. 138
+\label{def:orthogonale-matrix}
+Eine Matrix $S\in\R^{N\times N}$ hei\ss t orthogonal, wenn $S^\top = S^{-1}$
+gilt, also $S^\top S = SS^\top = I$.
+\end{Definition}
+
 Für quadratische Matrizen folgt das schon aus $S^\top S = I$. Sind
 $s_0,\dots,s_{N-1}$ die Zeilen von $S$, so ist der Eintrag $(m,p)$ von
 $SS^\top$ gleich $\scal{s_m}{s_p}$. Die Bedingung $SS^\top = I$ besagt also,
@@ -535,10 +541,6 @@ gilt. Ist $W$ zudem ein Gau\ss'scher Zufallsvektor, hei\ss t $W$
 Gau\ss'sches wei\ss es Rauschen.
 \end{Definition}
 
-Nach Satz~\ref{satz:unkorreliert-unabhaengig}\,(ii) sind die Komponenten eines
-Gau\ss'schen wei\ss en Rauschens der Varianz $1$ unabhängig und
-standardnormalverteilt.
-
 \begin{Satz}[{vgl.\ \cite[Kap.~11.2.1--11.2.2]{mallat}}] % S. 548--549 (W_B bleibt wei\ss{} in jeder ONB), S. 556 (W_B: N unabhängige Gau\ss'sche ZV der Varianz sigma^2, ohne Beweis)
 \label{satz:rauschen-orthogonal}
 Sei $Z$ Gau\ss'sches wei\ss es Rauschen der Varianz $1$ im $\R^N$ und
@@ -573,8 +575,8 @@ standardnormalverteilt.
 
 \begin{Definition}[Median, {\cite[Kap.~11.3.1]{mallat}}] % S. 565
 \label{def:median}
-Ordnet man $P$ Zahlen der Grö\ss e nach, so hei\ss t der Wert vom Rang $P/2$
-ihr Median.
+Ordnet man $P$ Zahlen der Grö\ss e nach, so hei\ss t der mittlere Wert ihr
+Median. Ist $P$ gerade, nimmt man den Mittelwert der beiden mittleren Werte.
 \end{Definition}
 
 Anders als der Mittelwert hängt der Median nicht davon ab, wie gro\ss{} die
@@ -609,9 +611,19 @@ QRS-Komplex enthält zusätzlich hochfrequente, zeitlich lokalisierte Anteile
 \cite[Kap.~2.3]{rebstadt}. % S. 16--17
 Eine geeignete Analyse muss beide Anteile zugleich auflösen.
  
-Die gefensterte Fourier-Transformation (Abschnitt~\ref{sec:wft}) bestimmt den
-Frequenzgehalt eines Ausschnitts. Die Fensterbreite ist dabei für alle
-Frequenzen gleich. Zeit- und Frequenzauflösung lassen sich nach der
+Die gefensterte Fourier-Transformation multipliziert $f$ vor der
+Transformation mit einem verschobenen Fenster. Dazu wählt man eine feste
+Fensterfunktion $g\colon\R\to[0,\infty[$, die um $t=0$ konzentriert ist, etwa
+mit kompaktem Träger $[-h,h]$, und setzt
+\[
+  Gf(\omega,s) \;:=\; \frac{1}{\sqrt{2\pi}}\int_\R f(t)\,g(t-s)\,e^{-i\omega t}\,dt,
+  \qquad (\omega,s)\in\R\times\R
+\]
+\cite[Kap.~1.4, Gl.~(2)]{blatter}. % S. 10--11, dort alpha statt omega
+Der Wert $Gf(\omega,s)$ gibt an, wie stark die Frequenz $\omega$ im Intervall
+$[s-h,\,s+h]$ in $f$ vertreten ist \cite[Kap.~1.4]{blatter}. % S. 11
+Die Fensterbreite $2h$ ist dabei für alle Frequenzen gleich.
+Zeit- und Frequenzauflösung lassen sich nach der
 Heisenbergschen Unschärferelation nicht zugleich beliebig verbessern
 \cite[Kap.~2.3]{blatter}, % S. 43--46
 \cite[Kap.~1.3.1]{lmr}. % S. 30--35
@@ -687,7 +699,7 @@ Abbildung~\ref{fig:zeit-frequenz-kachelung} zeigt das schematisch.
  
 \begin{Definition}[Wavelet, {\cite[Kap.~3.1, Bedingungen (1) und (2)]{blatter}}] % S. 54
 \label{def:wavelet}
-Eine Funktion $\psi \in \LZwei$ mit $\norm{\psi}_{\LZwei} = 1$ hei\ss{}t
+Eine Funktion $\psi \in \LZwei$ mit $\norm{\psi} = 1$ hei\ss{}t
 Mutter-Wavelet (kurz: Wavelet), falls sie die Zulässigkeitsbedingung
 \begin{equation}
 \label{eq:zulaessigkeit}
@@ -731,7 +743,7 @@ $\int_\R \lvert t\rvert\,\lvert\psi^{\mathrm H}(t)\rvert\,dt < \infty$, und
 Satz~\ref{satz:zulaessigkeit-mittelwert} ist anwendbar. Wegen
 $\int_\R \psi^{\mathrm H}(t)\,dt = \tfrac12 - \tfrac12 = 0$ ist Bedingung (ii)
 erfüllt. Also ist $\psi^{\mathrm H}$ zulässig. Mit
-$\norm{\psi^{\mathrm H}}_{\LZwei} = 1$ ist $\psi^{\mathrm H}$ ein Wavelet im
+$\norm{\psi^{\mathrm H}} = 1$ ist $\psi^{\mathrm H}$ ein Wavelet im
 Sinne von Definition~\ref{def:wavelet}.
 
 Die Zulässigkeitskonstante lässt sich auch direkt berechnen. Mit
@@ -806,17 +818,12 @@ Die Menge $\R^*_\square := \R^*\times\R$ hei\ss{}t zersägte $(a,b)$-Ebene. Ist
 $\psi$ aus dem Zusammenhang klar, schreiben wir kurz $Wf$.
 \end{Definition}
 
-%Der Wertebereich ist $\C$, weil Funktionen in $\LZwei$ komplexwertig sein
-%dürfen. Daher steht in \eqref{eq:cwt} die komplexe Konjugation. Sind $f$ und
-%$\psi$ reellwertig, so ist auch $W_\psi f$ reellwertig. Das gilt für alle
-%Signale und Wavelets in dieser Arbeit.
- 
 \begin{Bemerkung}[Normierung der Familie]
 \label{bem:normierung}
-Es gilt $\norm{\psi_{a,b}}_{\LZwei} = \norm{\psi}_{\LZwei} = 1$ für alle
+Es gilt $\norm{\psi_{a,b}} = \norm{\psi} = 1$ für alle
 $(a,b)$. Einsetzen von \eqref{eq:wavelet-familie} und Quadrieren ergibt
 \[
-  \norm{\psi_{a,b}}_{\LZwei}^2
+  \norm{\psi_{a,b}}^2
   \;=\; \int_\R \Bigl\lvert \lvert a\rvert^{-1/2}\,\psi\!\left(\tfrac{t-b}{a}\right)\Bigr\rvert^2 dt
   \;=\; \frac{1}{\lvert a\rvert}\int_\R \Bigl\lvert\psi\!\left(\tfrac{t-b}{a}\right)\Bigr\rvert^2 dt .
 \]
@@ -827,10 +834,10 @@ gleicht das Vorzeichen aus, und es bleibt $dt = \lvert a\rvert\,ds$. Damit folgt
   \frac{1}{\lvert a\rvert}\int_\R \Bigl\lvert\psi\!\left(\tfrac{t-b}{a}\right)\Bigr\rvert^2 dt
   \;=\; \frac{1}{\lvert a\rvert}\int_\R \lvert\psi(s)\rvert^2\,\lvert a\rvert\,ds
   \;=\; \int_\R \lvert\psi(s)\rvert^2\,ds
-  \;=\; \norm{\psi}_{\LZwei}^2 .
+  \;=\; \norm{\psi}^2 .
 \]
 Mit einem Vorfaktor $\lvert a\rvert^{-p}$ statt $\lvert a\rvert^{-1/2}$ ergäbe
-dieselbe Rechnung $\lvert a\rvert^{1-2p}\,\norm{\psi}_{\LZwei}^2$. Die Norm
+dieselbe Rechnung $\lvert a\rvert^{1-2p}\,\norm{\psi}^2$. Die Norm
 hängt also genau für $p = \tfrac12$ nicht von $a$ ab \cite[Kap.~3.1]{blatter}. % S. 55
 \end{Bemerkung}
  
@@ -982,7 +989,7 @@ Dieser Abschnitt zeigt, dass bei der CWT keine Information verloren geht, sie
 aber viel mehr Werte liefert als nötig. Das begründet den Übergang zum
 dyadischen Gitter in Abschnitt~\ref{sec:mra-axiome}.
 
-Für die Fourier-Transformation gilt $\norm{\hat f}_{\LZwei} = \norm{f}_{\LZwei}$
+Für die Fourier-Transformation gilt $\norm{\hat f} = \norm{f}$
 (Satz~\ref{satz:plancherel-ft}). Für die CWT gilt eine ähnliche Formel.
 
 \begin{Satz}[Plancherel-Formel für die CWT, {\cite[Satz~(3.3)]{blatter}}] % S. 62
@@ -992,24 +999,23 @@ Sei $\psi$ ein Wavelet mit Zulässigkeitskonstante $C_\psi$ gemä\ss{}
 \begin{equation}
 \label{eq:plancherel-cwt}
   \int_{\R^*_\square} \lvert W_\psi f(a,b)\rvert^2\,\frac{da\,db}{a^2}
-  \;=\; C_\psi\,\norm{f}_{\LZwei}^2 .
+  \;=\; C_\psi\,\norm{f}^2 .
 \end{equation}
 \end{Satz}
 Der Beweis steht bei \cite[Satz~(3.3)]{blatter}. % S. 62--63
 Links steht das Integral über $\lvert W_\psi f\rvert^2$ auf der
 $(a,b)$-Ebene, gewichtet mit $a^{-2}$. Es ist bis auf den Faktor $C_\psi$
-gleich $\norm{f}_{\LZwei}^2$. Das Gewicht $a^{-2}$ wird in
+gleich $\norm{f}^2$. Das Gewicht $a^{-2}$ wird in
 Abschnitt~\ref{sec:mra-axiome} aufgegriffen.
 
 Daraus folgt, dass $f$ durch $W_\psi f$ eindeutig bestimmt ist
 \cite[Satz~(3.3)]{blatter}. % S. 62
 Ist nämlich $W_\psi f = W_\psi g$, so ist $W_\psi(f-g) = 0$. Nach
-\eqref{eq:plancherel-cwt} folgt $\norm{f-g}_{\LZwei} = 0$, also $f = g$.
+\eqref{eq:plancherel-cwt} folgt $\norm{f-g} = 0$, also $f = g$.
 
 \begin{Bemerkung}[Redundanz der CWT]
 \label{bem:redundanz}
-Da $f$ durch $W_\psi f$ eindeutig bestimmt ist, geht bei der CWT keine
-Information verloren. Blatter gibt auch eine Formel an, mit der sich $f$ aus
+Bei der CWT geht also keine Information verloren. Blatter gibt auch eine Formel an, mit der sich $f$ aus
 $W_\psi f$ zurückgewinnen lässt \cite[Kap.~3.3]{blatter}. % S. 65--68
 Die Werte $W_\psi f(a,b)$ sind aber nicht frei. Nicht jede Funktion auf
 $\R^*_\square$ ist die Transformierte eines Signals
@@ -1069,7 +1075,7 @@ $\{(2^{j},k2^{j}) : j,k\in\Z\}$ sei
 \end{equation}
 Kleineres $j$ gehört zur feineren Skala.\footnote{Diese Konvention folgt
 Blatter und Louis/Maa\ss{}/Rieder. Hanke-Bourgeois zählt umgekehrt
-\cite[§~56]{hankebourgeois}.} % S. 434
+\cite[\S~56]{hankebourgeois}.} % S. 434
 \end{Definition}
  
 \begin{figure}[htbp]
@@ -1267,7 +1273,7 @@ einzeln prüfen.
   keinem $V_j$. Die Funktion $\mathbf 1_{[0,5/16[}$ springt bei
   $\tfrac5{16} = 5\cdot2^{-4}$ und liegt in $V_{-4}$. Der Fehler ist
   \[
-    \norm{\mathbf 1_{[0,1/3[} - \mathbf 1_{[0,5/16[}}_{\LZwei}^2
+    \norm{\mathbf 1_{[0,1/3[} - \mathbf 1_{[0,5/16[}}^2
     = \int_{5/16}^{1/3} 1\,dt = \tfrac13 - \tfrac5{16} = \tfrac1{48} .
   \]
   Mit feineren Stufen wird er beliebig klein.
@@ -1299,7 +1305,6 @@ In diesem Abschnitt wird die Basis aus (M5) auf alle Skalen übertragen
 (Satz~\ref{satz:onb-vj}). Au\ss{}erdem wird gezeigt, dass die
 Orthogonalprojektionen $P_j$ für $j \to -\infty$ gegen die Identität und für
 $j \to +\infty$ gegen null streben (Proposition~\ref{prop:approximation}).
-Normen ohne Index sind im Folgenden Normen in $\LZwei$.
 
 %-------------------------------------------------------------------------------
 \subsection{Die Orthonormalbasis auf allen Skalen}
@@ -1317,7 +1322,7 @@ der Dilatationsoperator.
 \end{Definition}
 
 $D_a$ ist linear. Mit der Substitution aus Bemerkung~\ref{bem:normierung} für
-$b = 0$ folgt $\norm{D_a f}_{\LZwei} = \norm{f}_{\LZwei}$ für alle
+$b = 0$ folgt $\norm{D_a f} = \norm{f}$ für alle
 $f \in \LZwei$. Au\ss{}erdem ist $D_a$ surjektiv. Für $g \in \LZwei$ ist nämlich
 $(D_{1/a}\,g)(t) = \lvert a\rvert^{1/2}\,g(at)$ und daher
 $D_a(D_{1/a}\,g) = g$. Also ist $D_a$ unitär (Definition~\ref{def:isometrie})
@@ -1378,7 +1383,7 @@ hei\ss{}t Approximationsoperator.
 
 Da $\{\varphi_{j,k}\}_k$ eine Orthonormalbasis von $V_j$ ist, konvergiert
 \eqref{eq:pj} in $\LZwei$, und es gilt
-$\norm{P_j f}_{\LZwei}^2 = \sum_{k} \lvert a_{j,k}\rvert^2$
+$\norm{P_j f}^2 = \sum_{k} \lvert a_{j,k}\rvert^2$
 \cite[Satz~25.18]{serov}. % S. 257--258
 
 Au\ss{}erdem steht der Fehler $f - P_j f$ senkrecht auf jeder Basisfunktion
@@ -1390,7 +1395,7 @@ $\varphi_{j,l}$. Wegen der Orthonormalität ist nämlich
 \]
 Also ist $P_j$ die Orthogonalprojektion auf $V_j$. Daher ist $P_j f$ die beste
 Näherung von $f$ in $V_j$, das hei\ss{}t
-$\norm{f - P_j f}_{\LZwei} \le \norm{f - g}_{\LZwei}$ für alle $g \in V_j$
+$\norm{f - P_j f} \le \norm{f - g}$ für alle $g \in V_j$
 \cite[Satz~31.6]{hankebourgeois}. % S. 281
 
 \begin{Beispiel}[Approximation in der Haar-MSA, {\cite[Kap.~2.2]{lmr}}] % S. 115
@@ -1412,9 +1417,9 @@ Mittelwert. Das ist die Aussage aus Beispiel~\ref{bsp:haar-mittelung}.
 \label{prop:approximation}
 Für jedes $f \in \LZwei$ gilt
 \[
-  \text{(a)}\;\; \lim_{j\to-\infty} \norm{P_j f - f}_{\LZwei} = 0
+  \text{(a)}\;\; \lim_{j\to-\infty} \norm{P_j f - f} = 0
   \qquad\text{und}\qquad
-  \text{(b)}\;\; \lim_{j\to+\infty} \norm{P_j f}_{\LZwei} = 0 .
+  \text{(b)}\;\; \lim_{j\to+\infty} \norm{P_j f} = 0 .
 \]
 \end{Proposition}
 
@@ -1423,9 +1428,9 @@ beliebig genau an. Aussage (b) bedeutet: Auf immer gröberen Skalen bleibt von
 jedem Signal nichts übrig. Aussage (a) folgt aus (M3) und daraus, dass $P_j f$
 die beste Näherung von $f$ in $V_j$ ist. Nach (M3) gibt es zu jedem
 $\varepsilon > 0$ ein $j_0$ und ein $g \in V_{j_0}$ mit
-$\norm{f - g}_{\LZwei} < \varepsilon$. Wegen (M1) liegt $g$ auch in jedem
+$\norm{f - g} < \varepsilon$. Wegen (M1) liegt $g$ auch in jedem
 $V_j$ mit $j \le j_0$, also ist dort
-$\norm{f - P_j f}_{\LZwei} \le \norm{f - g}_{\LZwei} < \varepsilon$.
+$\norm{f - P_j f} \le \norm{f - g} < \varepsilon$.
 Aussage (b) folgt aus (M2) \cite[Prop.~(5.1)]{blatter}. % S. 108
  
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1477,7 +1482,7 @@ als orthogonale direkte Summe. Für jedes $f \in \LZwei$ ist
 $f = \sum_{j\in\Z} Q_j f$ und
 \begin{equation}
 \label{eq:energie-skalen}
-  \norm{f}_{\LZwei}^2 \;=\; \sum_{j\in\Z} \norm{Q_j f}_{\LZwei}^2 .
+  \norm{f}^2 \;=\; \sum_{j\in\Z} \norm{Q_j f}^2 .
 \end{equation}
 Für jedes feste $J \in \Z$ gilt ferner
 \begin{equation}
@@ -1533,7 +1538,7 @@ $\psi_{j,k}$ wie in \eqref{eq:dyadische-familie} gilt:
   \begin{aligned}
     f &\;=\; \sum_{k\in\Z} a_{J,k}\,\varphi_{J,k}
          \;+\; \sum_{j\le J}\sum_{k\in\Z} d_{j,k}\,\psi_{j,k},\\
-    \norm{f}_{\LZwei}^2 &\;=\; \sum_{k\in\Z}\lvert a_{J,k}\rvert^2
+    \norm{f}^2 &\;=\; \sum_{k\in\Z}\lvert a_{J,k}\rvert^2
                  \;+\; \sum_{j\le J}\sum_{k\in\Z}\lvert d_{j,k}\rvert^2 .
   \end{aligned}
   \end{equation}
@@ -1567,7 +1572,7 @@ $I_{j,k}$ nur für die angegebenen $k$ das Intervall $[0,4[$. Nach
 \[
   f \;=\; 9\,\varphi_{2,0} \;-\; 3\,\psi_{2,0} \;+\; \sqrt2\,\psi_{1,0} \;-\; \sqrt2\,\psi_{1,1},
   \qquad
-  \norm{f}_{\LZwei}^2 \;=\; 81 + 9 + 2 + 2 \;=\; 94 .
+  \norm{f}^2 \;=\; 81 + 9 + 2 + 2 \;=\; 94 .
 \]
 Bis auf den Faktor $2^{j/2}$ sind das die Zahlen $4{,}5$, $-1{,}5$, $1$ und $-1$
 aus Beispiel~\ref{bsp:haar-mittelung}.
@@ -1584,7 +1589,7 @@ aber ohne Redundanz.
 Zweitens bleibt $9\,\varphi_{2,0} - 3\,\psi_{2,0} = P_1 f = (3,3,6,6)$, wenn man
 die beiden betragskleinsten Koeffizienten $d_{1,0}$ und $d_{1,1}$ auf null
 setzt. Nach \eqref{eq:zerlegung-koeffizienten} ist der Fehler
-$\norm{f - P_1 f}_{\LZwei}^2 = 2 + 2 = 4$, die Summe der Quadrate der gestrichenen
+$\norm{f - P_1 f}^2 = 2 + 2 = 4$, die Summe der Quadrate der gestrichenen
 Koeffizienten. Allgemein ist der Fehler die Summe der Quadrate der Änderungen.
 Welche Koeffizienten man streicht oder verändert, lässt sich also im
 Koeffizientenraum entscheiden. Darauf beruht die Entrauschung in
@@ -1716,22 +1721,6 @@ Die Skalierungsfolge $(h_k)$ aus Satz~\ref{satz:skalierungsgleichung} erfüllt
 
 Der Beweis steht bei \cite[Lemma~2.2.8]{lmr}. % S. 120--121
 
-%\begin{proof}
-%Ersetzt man in \eqref{eq:skalierungsgleichung} $t$ durch $t-m$ und setzt
-%$\ell = k+2m$, so folgt
-%\[
-%  \varphi_{0,m}(t)
-%  = \sqrt2\sum_{k} h_k\,\varphi(2t-2m-k)
-%  = \sqrt2\sum_{\ell} h_{\ell-2m}\,\varphi(2t-\ell)
-%  = \sum_{\ell} h_{\ell-2m}\,\varphi_{-1,\ell}(t).
-%\]
-%In der Orthonormalbasis $\{\varphi_{-1,\ell}\}_\ell$ hat $\varphi_{0,0}$ also
-%die Koeffizienten $(h_\ell)_\ell$ und $\varphi_{0,m}$ die Koeffizienten
-%$(h_{\ell-2m})_\ell$. Mit (M5) und \cite[Satz~25.18\,(4)]{serov} % S. 257--258
-%folgt
-%$\delta_{m,0} = \scal{\varphi_{0,0}}{\varphi_{0,m}} = \sum_\ell h_\ell\,h_{\ell-2m}$.
-%\end{proof}
-
 \begin{Beispiel}[Ein Filter der Länge vier]
 \label{bsp:db2-filter}
 Gesucht seien reelle $h_0,\dots,h_3$ mit $h_k = 0$ für $k\notin\{0,\dots,3\}$.
@@ -1760,15 +1749,6 @@ $\sum h_k^2 = 1$. Schlie\ss{}lich ist
 $(1+\sqrt3)(3-\sqrt3)+(3+\sqrt3)(1-\sqrt3) = 2\sqrt3-2\sqrt3 = 0$. Warum gerade
 diese Lösung ausgewählt wird, klärt Abschnitt~\ref{sec:daubechies}.
 \end{Beispiel}
-
-%Im Haar-Fall bildet $(h_k)$ aus zwei benachbarten Werten $a$, $b$ die Zahl
-%$(a+b)/\sqrt2$, bis auf den Faktor $\sqrt2$ also deren Mittelwert, wie in
-%Beispiel~\ref{bsp:haar-mittelung}. Konstante Signale bleiben konstant, rasche
-%Schwankungen werden geglättet. Daher der Name Tiefpass. Das Gegenstück ist
-%$(a-b)/\sqrt2$. Es liefert in Beispiel~\ref{bsp:haar-mittelung} die verlorenen
-%Details, verschwindet für konstante Signale und hei\ss{}t Hochpass. Für
-%allgemeine $(h_k)$ gewinnt man die Hochpassfolge durch Umkehren der Reihenfolge
-%und alternierende Vorzeichen.
 
 \begin{Satz}[Wavelet aus der Skalierungsfolge, vgl.\ {\cite[Satz~2.2.10]{lmr}}] % S. 122
 \label{satz:wavelet-aus-h}
@@ -1803,7 +1783,7 @@ $(g_{-2},g_{-1},g_0,g_1) = (h_3,-h_2,h_1,-h_0)$.
 Die Folge $(g_k)$ hei\ss{}t Hochpassfolge. Die Namen Tief- und Hochpass
 begründet Abschnitt~\ref{sec:fourier-bedingungen}.
 
-Damit ist die erste Frage der Einleitung beantwortet. Das Wavelet $\psi$
+Damit ist die erste Frage vom Anfang des Kapitels beantwortet. Das Wavelet $\psi$
 entsteht nach \eqref{eq:g-aus-h} aus $\varphi$ und der Hochpassfolge
 $g_k = (-1)^k h_{1-k}$.
 
@@ -1811,16 +1791,6 @@ $g_k = (-1)^k h_{1-k}$.
 \section{Der Mallat-Algorithmus}
 \label{sec:mallat}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-%\quellen{Blatter, Kap.~5.4, S.~130--136 [bestätigt], insb.\ Skalierungs-
-%gleichungen 5.4.(1)/(2), S.~130 [bestätigt], Zwei-Skalen-Relation
-%5.4.(3)/(4) mit Herleitung, S.~131 [bestätigt], Analyseformeln
-%(eingerahmt, unnummeriert), S.~132--133 [bestätigt]; LMR, Kap.~2.3,
-%S.~132--141 [bestätigt], insb.\ Analyseformeln (unnummeriert, mit Verweis
-%auf Skalierungsgl.~(2.2.8)/(2.2.27)), S.~133 [bestätigt],
-%Gl.~(2.3.1)/(2.3.2), S.~133 [bestätigt], Abb.~2.8, S.~134 [bestätigt];
-%Aufwand: Blatter, Kap.~5.4, S.~133--135 [bestätigt], Hanke-Bourgeois,
-%§~56, S.~438 [bestätigt]; LMR, Kap.~3.1.1, S.~237--238 [bestätigt].}
 
 Bisher erfordert jeder Koeffizient
 \[
@@ -1998,7 +1968,7 @@ $a_{j-1,2k+1} = (a_{j,k}-d_{j,k})/\sqrt2$, im Beispiel
 $(3\sqrt2\pm\sqrt2)/\sqrt2 = 4$ bzw.\ $2$. Auch die Rekonstruktion kostet nur
 $O(N)$ Operationen \cite[Kap.~5.4]{blatter}. % S. 135
 
-Damit ist die zweite Frage der Einleitung beantwortet. Ein Integral braucht man
+Damit ist die zweite Frage vom Anfang des Kapitels beantwortet. Ein Integral braucht man
 nur noch für die Startwerte $a_0$, alle weiteren Koeffizienten liefert
 Algorithmus~\ref{alg:mallat}. In der Anwendung ist $f$ nicht bekannt, sondern
 nur durch Abtastwerte gegeben. Man setzt dann $a_{0,k} := f(k)$. Das ist 
@@ -2109,7 +2079,8 @@ vgl.\ auch \cite[Kap.~6.2]{blatter}. % S. 146--151
 Ein Filter $h_0,\dots,h_{2p-1}$ liefert $\supp\varphi_p\subset[0,2p-1]$
 \cite[Satz~2.4.9]{lmr}. % S. 153, zitiert auf S. 165
 Der Träger von $\psi_p$ folgt dann aus \eqref{eq:g-aus-h}, da dort nur
-$g_{2-2p},\dots,g_1$ von null verschieden sind \cite[Gl.~(2.4.13)]{lmr}. % S. 165 Für $p=1$ entsteht das
+$g_{2-2p},\dots,g_1$ von null verschieden sind \cite[Gl.~(2.4.13)]{lmr}. % S. 165 
+Für $p=1$ entsteht das
 Haar-Wavelet, für $p=2$ die Folge \eqref{eq:db2-koeff}
 \cite[Kap.~6.3]{blatter} % S. 158
 mit $\varphi_2$ und $\psi_2$ aus Abbildung~\ref{fig:db2}. In PyWavelets
@@ -2326,30 +2297,6 @@ darstellt (Lemma~\ref{lem:abklingen}).
 \label{chapter:denoising}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%\quellen{  (Mallat: gedruckte 3. Aufl. 2009; alle Stellen am Text geprüft, 04.10.2026)
-%  \begin{itemize}
-%    \item Mallat, Kap. 1.2.4, S. 11--14 -- Donoho--Johnstone, Schätzer F = DX, Risiko,
-%          Kanten bleiben erhalten
-%    \item Mallat, Kap. 11.1.1, S. 538 -- gemeinsam normalverteilt + unkorreliert => unabhängig;
-%          S. 544 -- Rauschenergie E||W||^2 = N sigma^2
-%    \item Mallat, Kap. 11.2, S. 548 -- (11.26), weißes Rauschen; S. 549 -- bleibt weiß,
-%          diagonaler Operator (11.27), Risiko (11.28)
-%    \item Mallat, S. 550 -- (11.32)--(11.34) "oracle projector"; S. 556 "ideal coefficient selection"
-%    \item Mallat, Kap. 11.2.2, S. 552--553 -- Gauß-Annahme, (11.46), (11.47), (11.49), (11.50),
-%          r_th >= r_pr; Satz 11.7, (11.51), (11.52); S. 554 Gaußdichte; S. 554--555 Lemma 11.1
-%    \item Mallat, S. 555--557 -- Wahl der Schwelle, (11.64), Unabhängigkeit der W_B,
-%          T nicht optimal, hart vs. weich, Deutung des Faktors, farbiges Rauschen
-%    \item Mallat, Kap. 11.3, S. 562 -- Basis mit wenigen Koeffizienten
-%    \item Mallat, Kap. 11.3.1, S. 563 -- (11.84), "Adaptive Smoothing"; S. 565 -- Median,
-%          (11.85), stückweise glatt => wenige große Koeffizienten; S. 568 "universal threshold"
-%    \item Mallat, Kap. 7.3.1, S. 301 -- "Initialization", "Finite Signals"
-%    \item Mallat, Kap. 7.5, S. 318 -- (7.173) diskrete Wavelets ONB; Kap. 7.5.1, S. 319 -- Rand
-%    \item LMR, Kap. 2.4.7.2, S. 206; Kap. 3.1.1, S. 238; Kap. 3.1.2, S. 239;
-%          Kap. 3.6.2, S. 289, (3.6.18)--(3.6.20)
-%    \item Hanke-Bourgeois, Kap. 12, S. 112 (unitäre Matrix, Spalten ONB)
-%    \item Rebstadt, Abb. 2.10, S. 27
-%  \end{itemize}
-%}
  
 Ziel dieses Kapitels ist, aus verrauschten Messwerten das ursprüngliche Signal
 möglichst genau zurückzugewinnen. Dafür verwenden wir die diskrete
@@ -2396,7 +2343,7 @@ Daten? Ein Testsignal begleitet alle Abschnitte. Die Darstellung folgt
 \cite[Kap.~11.2--11.3.1]{mallat}. % S. 548--566
  
 Anders als in den Kapiteln~\ref{chapter:mra} und~\ref{chapter:dwt} sind alle
-Signale in diesem Kapitel Vektoren im $\R^N$. Dabei ist
+Signale in diesem und dem folgenden Kapitel Vektoren im $\R^N$. Dabei ist
 $\scal{x}{y} = \sum_{n=0}^{N-1} x_ny_n$ das euklidische Skalarprodukt und
 $\norm{x}^2 = \sum_{n=0}^{N-1} x_n^2$ die euklidische Norm. Vektoren sind
 Spaltenvektoren.
@@ -2428,7 +2375,7 @@ vergeben ist.
 \begin{Definition}[Schätzer und Risiko, {\cite[Kap.~1.2.4]{mallat}}] % S. 12
 \label{def:risiko}
 Ein Schätzer ordnet den Messwerten $Y$ einen Vektor $\hat f\in\R^N$ zu, der $f$
-annähern soll. Sein Risiko ist der erwartete quadratische Fehler
+annähern soll (das Dach bezeichnet ab hier nicht mehr die Fourier-Transformation). Sein Risiko ist der erwartete quadratische Fehler
 \[
   r(f) \;:=\; \mathbb E\bigl[\norm{\hat f - f}^2\bigr] .
 \]
@@ -2556,17 +2503,9 @@ $A^{-1} = A^\top$ die Schätzung $\hat f$ von $f$.
  
 \paragraph{Was mit dem Rauschen geschieht.}
  
-\begin{Lemma}[{\cite[Kap.~11.2.1--11.2.2]{mallat}}] % S. 549, 554, 556
-\label{lem:rauschen-invariant}
-$\tilde Z = AZ$ ist wieder Gau\ss'sches wei\ss es Rauschen der Varianz $1$. Die
-$\tilde Z_0,\dots,\tilde Z_{N-1}$ sind also unabhängig und standardnormalverteilt.
-\end{Lemma}
- 
-\begin{proof}
-$A$ ist orthogonal, die Aussage folgt also aus
-Satz~\ref{satz:rauschen-orthogonal}.
-\end{proof}
- 
+Da $A$ orthogonal ist, ist $\tilde Z = AZ$ nach
+Satz~\ref{satz:rauschen-orthogonal} wieder Gau\ss'sches wei\ss es Rauschen der
+Varianz $1$ \cite[Kap.~11.2.1--11.2.2]{mallat}. % S. 549, 554, 556
 Die Transformation verändert also das Signal, die Verteilung des Rauschens
 aber nicht. Jeder Koeffizient trägt Rauschen derselben Stärke $\sigma$, und das
 Rauschen beeinflusst die Wahl der Basis nicht \cite[Kap.~11.2.1]{mallat}. % S. 549
@@ -2585,13 +2524,12 @@ Messwerte $Y_n = u_n + 0{,}3\,Z_n$ (Abbildung~\ref{fig:bsp-sinus}). Zerlegt wird
 mit dem Filter \eqref{eq:db2-koeff}, periodisiert, in $J = 5$ Stufen. Gerechnet
 ist mit PyWavelets \cite{pywavelets} (Code in Anhang~\ref{anh:code-sinus}).
  
-Ohne jede Bearbeitung, also mit $\hat f = Y$, ist die Fehlerenergie gleich der
-Energie des Rauschens, $\norm{Y-u}^2 = 181{,}3$. Das liegt nahe am
+Ohne Bearbeitung ist hier $\norm{Y-u}^2 = 181{,}3$. Das liegt nahe am
 Erwartungswert $N\sigma^2 = 2048\cdot0{,}09 = 184{,}3$, der später als
 Vergleich dient. Für die $2048$ Werte $\tilde Z_m$ sind der empirische
 Mittelwert $\bar z = \frac1N\sum_{m=0}^{N-1}\tilde Z_m = 0{,}01$ und die
 empirische Varianz $\frac1N\sum_{m=0}^{N-1}(\tilde Z_m-\bar z)^2 = 0{,}98$, wie
-nach Lemma~\ref{lem:rauschen-invariant} zu erwarten.
+nach Satz~\ref{satz:rauschen-orthogonal} zu erwarten.
 \end{Beispiel}
  
 \begin{figure}[htbp]
@@ -2807,7 +2745,7 @@ Für jeden Schätzer der Form $\hat f = A^\top\hat\theta$ gilt
 \begin{proof}
 Wegen $\hat f = A^\top\hat\theta$ und $AA^\top = I$ ist $A\hat f = \hat\theta$,
 und nach \eqref{eq:rauschmodell-koeff} ist $Af = \theta$. Da $A$ orthogonal ist
-und daher die Länge erhält (Abschnitt~\ref{sec:wahrscheinlichkeit}), folgt
+und daher die Länge erhält (Abschnitt~\ref{sec:unitaer}), folgt
 \[
   \norm{\hat f - f}^2 \;=\; \norm{A(\hat f - f)}^2 \;=\; \norm{\hat\theta - \theta}^2
   \;=\; \sum_{m=0}^{N-1}\lvert\hat\theta_m - \theta_m\rvert^2 .
@@ -2826,19 +2764,13 @@ löschen \cite[Kap.~11.2.1]{mallat}: % S. 550
 \begin{itemize}
 \item Behalten, $\lambda_m = 1$: Das Signal bleibt, aber auch das Rauschen. Die
   Abweichung ist $\hat\theta_m - \theta_m = \sigma\tilde Z_m$. Da $\tilde Z_m$
-  nach Lemma~\ref{lem:rauschen-invariant} Mittelwert $0$ und Varianz $1$ hat,
+  nach Satz~\ref{satz:rauschen-orthogonal} Mittelwert $0$ und Varianz $1$ hat,
   ist $\mathbb E\bigl[\lvert\hat\theta_m - \theta_m\rvert^2\bigr]
   = \sigma^2\,\mathbb E\bigl[\tilde Z_m^2\bigr] = \sigma^2$.
 \item Löschen, $\lambda_m = 0$: Dann ist $\hat\theta_m = 0$. Das Rauschen ist
   weg, aber ebenso das Signal. Die Abweichung ist $-\theta_m$, der Fehler
   $\theta_m^2$.
 \end{itemize}
- 
-% Behalten kostet also im Mittel $\sigma^2$, Löschen $\theta_m^2$. Behalten ist
-% daher genau dann mindestens so gut wie Löschen, wenn $\lvert\theta_m\rvert$
-% mindestens so gro\ss{} wie $\sigma$ ist: Für
-% $\sigma = 0{,}3$ ist etwa bei $\theta_m = 2$ Behalten besser ($0{,}09$ statt $4$),
-% bei $\theta_m = 0{,}1$ Löschen ($0{,}01$ statt $0{,}09$).
  
 \begin{Definition}[Ideale Auswahl, {\cite[Gl.~(11.32)--(11.34)]{mallat}}] % S. 550 "oracle projector", dort r_pr statt r_id; S. 556 "ideal coefficient selection"
 \label{def:ideale-auswahl}
@@ -2902,7 +2834,7 @@ also drei Dreiecke der Höhe $3$ und halben Breite $0{,}03$
   \begin{tikzpicture}
     \begin{groupplot}[ba, group style={group size=1 by 2, vertical sep=0.5cm,
         x descriptions at=edge bottom}, width=0.9\textwidth, height=3.6cm,
-        xmin=0, xmax=8, ymin=-2.2, ymax=4, ytick={-2,0,2,4}, xlabel={$t$}]
+        xmin=0, xmax=8.2, ymin=-2.2, ymax=4.6, ytick={-2,0,2,4}, xlabel={$t$}]
     \nextgroupplot[ylabel={$f$}]
       \addplot table[x=t, y=f] {abbildungen/kap5_signal.dat};
     \nextgroupplot[ylabel={$Y$}]
@@ -2979,7 +2911,7 @@ $N\sigma^2 = 184{,}3$, also rund fünfzehnmal so gro\ss.
         x descriptions at=edge bottom}, width=0.95\textwidth, height=2.6cm,
         xmin=0, xmax=8, xlabel={$t$}, ylabel style={rotate=-90},
         unbounded coords=discard, every axis plot/.append style={ycomb, line width=0.6pt}]
-    \nextgroupplot[ymin=-6, ymax=6, ytick={-5,0,5}, ylabel={$a_5$}]
+    \nextgroupplot[ymin=-6, ymax=10, ytick={-5,0,5}, ylabel={$a_5$}]
       \draw[gray] (axis cs:0,0) -- (axis cs:8,0);
       \addplot table[x=ta5, y=a5] {abbildungen/kap5_koeffizienten.dat};
     \nextgroupplot[ymin=-2.5, ymax=2.5, ytick={-2,0,2}, ylabel={$d_5$}]
@@ -3061,14 +2993,6 @@ damit $r_{\mathrm{id}}(f)$ klein, so ist auch $r(f)$ klein. Mit diagonalen
 Schätzern lässt sich dieser Faktor für gro\ss e $N$ nicht verbessern
 \cite[Gl.~(11.52)]{mallat}. % S. 554
  
-%Woher der Faktor $2\ln N$ kommt, erklärt Mallat anschaulich
-%\cite[Kap.~11.2.2]{mallat}: % S. 556, "Upper-Bound Interpretation"
-%Ist $\lvert\theta_m\rvert\le\sigma$, so löscht Hard-Thresholding den
-%Koeffizienten sehr wahrscheinlich, ist $\lvert\theta_m\rvert\ge2T$, so behält es
-%ihn sehr wahrscheinlich, beides wie die ideale Auswahl. Nur wenn
-%$\lvert\theta_m\rvert$ in der Grö\ss enordnung von $T$ liegt, kann es irrtümlich
-%löschen. Das kostet $\theta_m^2\approx T^2 = 2\ln N\,\sigma^2$ statt $\sigma^2$.
- 
 Die Schwelle \eqref{eq:universelle-schwelle} ist allerdings nicht optimal. Es
 gibt also Schwellen, mit denen das Risiko $r(f)$ kleiner ist. Oft senkt schon
 eine kleinere Schwelle das Risiko, und Soft-Thresholding braucht für ähnliche
@@ -3105,7 +3029,7 @@ Die Rauschstärke $\sigma$ wird geschätzt durch
 \end{Definition}
 
 Der Schätzer setzt voraus, dass das Rauschen in allen Koeffizienten dieselbe
-Stärke hat, was nach Lemma~\ref{lem:rauschen-invariant} für wei\ss es Rauschen
+Stärke hat, was nach Satz~\ref{satz:rauschen-orthogonal} für wei\ss es Rauschen
 zutrifft. Ist das Rauschen nicht wei\ss, hängt seine Varianz vom Basisvektor
 ab, und die Schwelle muss mit dem Koeffizienten variieren
 \cite[Kap.~11.2.2]{mallat}. % S. 557, "Colored Noise"
@@ -3168,7 +3092,7 @@ Koeffizienten um $T$ verkleinert. Das betrifft vor allem die
 Approximationskoeffizienten, die den glatten Sinus tragen.
 
 Allerdings löscht die Schwelle auch Koeffizienten des Signals, vor allem auf
-den groben Stufen. Auf $d_5$ liegen fast alle Koeffizienten des Sinus unter
+den groben Stufen. Auf $d_5$ liegen alle Koeffizienten des Sinus unter
 $T$. Auf $d_1$ und $d_2$ sind die Signalkoeffizienten so klein, dass sie sich
 vom Rauschen nicht unterscheiden lassen. Auf groben Stufen sollte die Schwelle
 deshalb kleiner sein \cite[Kap.~11.3.1]{mallat}, % 566, Absatz Multiscale Sure Thresholds
@@ -3182,7 +3106,7 @@ darauf kommt Kapitel~\ref{chapter:anwendung} zurück.
         x descriptions at=edge bottom}, width=0.95\textwidth, height=2.6cm,
         xmin=0, xmax=8, xlabel={$t$}, ylabel style={rotate=-90},
         unbounded coords=discard, every axis plot/.append style={ycomb, line width=0.6pt}]
-    \nextgroupplot[ymin=-6, ymax=6, ytick={-5,0,5}, ylabel={$a_5$}]
+    \nextgroupplot[ymin=-6, ymax=10, ytick={-5,0,5}, ylabel={$a_5$}]
       \draw[gray] (axis cs:0,0) -- (axis cs:8,0);
       \draw[gray, dashed] (axis cs:0,1.17) -- (axis cs:8,1.17);
       \draw[gray, dashed] (axis cs:0,-1.17) -- (axis cs:8,-1.17);
@@ -3244,7 +3168,7 @@ darauf kommt Kapitel~\ref{chapter:anwendung} zurück.
   \end{tikzpicture}\\[2ex]
   \begin{tikzpicture}
     \begin{axis}[ba, width=\textwidth, height=4.5cm, xmin=0, xmax=8, xtick={0,...,8},
-        ymin=-2.2, ymax=4, ytick={-2,0,2}, xlabel={$t$},
+        ymin=-2.2, ymax=4.6, ytick={-2,0,2,4}, xlabel={$t$},
         legend style={font=\footnotesize, draw=none, at={(1,1)}, anchor=north east},
         legend columns=2, legend cell align=left]
       \addplot[gray, line width=0.4pt] table[x=t, y=Y] {abbildungen/kap5_entrauscht.dat};
@@ -3273,9 +3197,9 @@ auf reale EKG-Aufzeichnungen der MIT-BIH Arrhythmia Database angewandt. Ziel
 ist, die Störungen zu entfernen, die in diesen Aufzeichnungen bereits enthalten
 sind. Wir folgen dabei Castillo et al.\ \cite{castillo} und Alessio
 \cite[Kap.~15.2.4]{alessio}, % S. 728--734
-die beide EKG-Signale mit der DWT von Drift und Rauschen befreien, Alessio
+die beide EKG-Signale mit der DWT von Drift und Rauschen befreien. Alessio
 stellt dort das Verfahren von Castillo et al.\ als Beispiel dar.
-Ein ungestörtes Vergleichssignal gibt es für reale Aufzeichnungen nicht, wir
+Ein ungestörtes Vergleichssignal gibt es für reale Aufzeichnungen nicht. Wir
 testen das Verfahren deshalb zuerst an einem künstlichen EKG, bei dem es
 bekannt ist, und beurteilen die realen Aufzeichnungen nach Augenschein.
 
@@ -3316,7 +3240,7 @@ Repolarisation \cite[Abb.~2.1]{gacek}, % S. 24--25
 \end{figure}
 
 Ein gemessenes EKG enthält neben dem Signal des Herzens Störungen
-\cite[Abschn.~1]{castillo}, % S. 1
+\cite[Abschn.~1]{castillo}. % S. 1
 Tabelle~\ref{tab:stoerungen} fasst die wichtigsten zusammen. Wir nehmen an,
 dass sie sich zum EKG addieren. Rebstadt beschreibt die Artefakte als additive Funktionen im
 gestörten Signal \cite[Kap.~2.3.1]{rebstadt}, % S. 16
@@ -3352,19 +3276,19 @@ und auch Alessio und Castillo et al.\ gehen von additivem Rauschen aus
 \end{table}
 
 Grö\ss en wie die Höhe einer Zacke werden gegenüber der isoelektrischen Linie
-gemessen, der Nulllinie des EKG, sie wird in den meisten Rhythmen am besten
+gemessen, der Nulllinie des EKG. In den meisten Rhythmen wird sie am besten
 durch die PQ-Strecke zwischen P-Welle und QRS-Komplex dargestellt
 \cite[Kap.~7.1.3]{sornmo}. % S. 470
 Solange Drift vorhanden ist, ist diese Linie nicht bestimmt, und damit lassen
 sich auch die Grö\ss en nicht bestimmen, die gegen sie gemessen werden
-\cite[Kap.~6.5]{sornmo}, % S. 441
-deshalb muss die Drift entfernt werden.
+\cite[Kap.~6.5]{sornmo}. % S. 441
+Deshalb muss die Drift entfernt werden.
 Elektrodenbewegung und Muskelrauschen überlappen mit dem EKG:
 Elektrodenartefakte werden manchmal für QRS-Komplexe gehalten, und
 Muskelrauschen lässt sich nur schwer entfernen, ohne das EKG zu verzerren
 \cite[Kap.~6.5]{sornmo}. % S. 441--442
-Das wei\ss e Rauschen $\sigma Z$ dagegen verteilt sich auf alle Frequenzen,
-für dieses Rauschen ist das Thresholding aus Kapitel~\ref{chapter:denoising}
+Das wei\ss e Rauschen $\sigma Z$ dagegen verteilt sich auf alle Frequenzen.
+Für dieses Rauschen ist das Thresholding aus Kapitel~\ref{chapter:denoising}
 gedacht (Abschnitt~\ref{sec:ein-schritt}).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -3383,11 +3307,11 @@ Die Aufzeichnungen entstanden im Alltag, etwa beim Arbeiten und Essen
 
 \paragraph{Aufzeichnung und Digitalisierung.}
 Vor der Digitalisierung wurden die Signale auf $0{,}1$ bis $100$\,Hz
-bandbegrenzt \cite[Abschn.~Technical Limitations of the Data]{mitbih}; % S. 47
-das hei\ss t, Anteile mit Frequenzen au\ss erhalb dieses Bereichs wurden durch
+bandbegrenzt \cite[Abschn.~Technical Limitations of the Data]{mitbih}. % S. 47
+Das hei\ss t, Anteile mit Frequenzen au\ss erhalb dieses Bereichs wurden durch
 ein Filter weitgehend entfernt. In der Zeit wurde mit $f_s = 360$\,Hz abgetastet
-\cite[Abschn.~Digitization]{mitbih}; % S. 46
-alle $1/360\,\mathrm s \approx 2{,}8$\,ms wurde also ein Wert gespeichert.
+\cite[Abschn.~Digitization]{mitbih}. % S. 46
+Alle $1/360\,\mathrm s \approx 2{,}8$\,ms wurde also ein Wert gespeichert.
 Welche Frequenzen sich damit darstellen lassen, behandelt
 Abschnitt~\ref{sec:frequenzbaender}.
 
@@ -3412,21 +3336,21 @@ kennzeichnen die Annotationen Abschnitte mit starkem Rauschen
 
 \paragraph{Datensätze 100 und 103.}
 Zwischen welchen zwei Punkten des Körpers ein EKG-Signal die Spannung misst
-(Abschnitt~\ref{sec:ekg}), legt die \emph{Ableitung} fest, die Ableitung~II
+(Abschnitt~\ref{sec:ekg}), legt die Ableitung fest. Die Ableitung~II
 misst sie zwischen rechtem Arm und linkem Bein
 \cite[Kap.~2.1, Tab.~2.1]{rebstadt}. % S. 9
 Wir verwenden die Datensätze $100$ und $103$, jeweils das obere der beiden
 Signale. Es ist die modifizierte Ableitung~II (MLII), bei der die Elektroden
 auf dem Brustkorb statt an den Extremitäten sitzen
-\cite[Abschn.~ECG lead configuration; Records]{mitdbdir}. % "upper signal is ... MLII, obtained by placing the electrodes on the chest"; Record 100: MLII, V5; Record 103: MLII, V2
+\cite[Abschn.~ECG lead configuration, Records]{mitdbdir}. % "upper signal is ... MLII, obtained by placing the electrodes on the chest"; Record 100: MLII, V5; Record 103: MLII, V2
 Beide zeigen über die gesamte Dauer einen normalen Sinusrhythmus
 \cite[Abschn.~Records]{mitdbdir}, % Record 100 und 103: "Normal sinus rhythm", 1 Episode, 30:06
 also Schläge der
 Form aus Abbildung~\ref{fig:muster} \cite[Kap.~2.1, Abb.~2.2]{rebstadt}. % S. 9--10: S. 9 "anhand eines Sinusrhythmus erläutert, welcher in Abbildung 2.2 dargestellt wird"; Abb. 2.2 auf S. 10
 Bei Datensatz~$100$ ist kein Abschnitt des oberen
 Signals als stark verrauscht markiert, bei Datensatz~$103$ ein Abschnitt von
-etwa $9$\,s \cite[Abschn.~Records]{mitdbdir}, % Record 100: "Both clean 1 30:06"; Record 103: "Upper noisy 1 0:09"
-nach der Annotationsdatei liegt er zwischen $1089{,}8$ und $1098{,}4$\,s
+etwa $9$\,s \cite[Abschn.~Records]{mitdbdir}. % Record 100: "Both clean 1 30:06"; Record 103: "Upper noisy 1 0:09"
+Nach der Annotationsdatei liegt er zwischen $1089{,}8$ und $1098{,}4$\,s
 (Code in Anhang~\ref{anh:code-herzfrequenz}).
 
 \begin{figure}[htbp]
@@ -3447,7 +3371,7 @@ nach der Annotationsdatei liegt er zwischen $1089{,}8$ und $1098{,}4$\,s
   \caption[Ausschnitte aus den Datensätzen 100 und 103]{Je ein Ausschnitt von
   $8$\,s aus den Datensätzen $100$ (oben, ab $393$\,s) und $103$ (unten, ab
   $1088$\,s), oberes Signal MLII. Grau hinterlegt der Abschnitt, in dem das
-  obere Signal von Datensatz~$103$ als stark verrauscht annotiert ist (Code in
+  obere Signal von Datensatz~$103$ als stark verrauscht annotiert ist (Daten \cite{mitdbseite}, Code in
   Anhang~\ref{anh:code-datensaetze}).}
   \label{fig:datensaetze}
 \end{figure}
@@ -3463,10 +3387,10 @@ $2$\,mV und steigt danach langsam wieder an.
 \paragraph{Länge.}
 Wir transformieren jede Aufzeichnung als Ganzes. Das ist möglich, weil
 Langzeit-EKG erst ausgewertet werden, nachdem die Aufzeichnung abgeschlossen
-ist \cite[Kap.~6.6.3]{sornmo}, % S. 445
-das Verfahren muss also nicht schon während der Messung arbeiten. Damit die
+ist \cite[Kap.~6.6.3]{sornmo}. % S. 445
+Das Verfahren muss also nicht schon während der Messung arbeiten. Damit die
 periodisierte DWT der Tiefe $J$ definiert ist, muss $2^J$ die Länge $N$
-teilen (Abschnitt~\ref{sec:onb-invarianz}), wir verwenden die ersten
+teilen (Abschnitt~\ref{sec:onb-invarianz}). Wir verwenden die ersten
 $N = 2^{19} = 524\,288$ Abtastwerte, also
 $N/f_s = 524\,288/(360\,\mathrm{Hz}) \approx 1456\,\mathrm{s}$, das sind
 $24$\,min $16$\,s.
@@ -3492,7 +3416,7 @@ ist ein mit der Rate $f_s$ abgetastetes Signal nur bis zur Frequenz
 eindeutig darstellbar \cite[Abschn.~3.1.2]{castillo}. % S. 5
 In der Variablen $\omega = 2\pi f/f_s$ der Filter aus
 Kapitel~\ref{chapter:dwt} entspricht $[0,F_{\max}]$ dem Intervall $[0,\pi]$.
-Damit liegt das gesamte Signal $Y$ im Band $[0,F_{\max}]$, dieses Band
+Damit liegt das gesamte Signal $Y$ im Band $[0,F_{\max}]$. Dieses Band
 verteilt die DWT im Folgenden auf die Stufen.
 
 \paragraph{Halbierung des Bandes.}
@@ -3531,7 +3455,7 @@ auf beide benachbarten Stufen, Frequenzen nahe der Grenze auf beide.
 \paragraph{Unsere Daten.}
 Die Tiefe $J$ ist die Anzahl der Stufen. Sie ist eine positive ganze Zahl mit
 $J \le \log_2 N$ \cite[Abschn.~3.1.2]{castillo}, % S. 4: "not greater than log2(L_s)"
-bei uns also $J \le \log_2 2^{19} = 19$; wir verwenden $J = 8$
+bei uns also $J \le \log_2 2^{19} = 19$. Wir verwenden $J = 8$
 (Abschnitt~\ref{sec:tiefe-J}). Mit $F_{\max} = 360\,\mathrm{Hz}/2 = 180$\,Hz
 ergibt \eqref{eq:frequenzbaender} Tabelle~\ref{tab:baender}.
 
@@ -3569,7 +3493,7 @@ ergibt \eqref{eq:frequenzbaender} Tabelle~\ref{tab:baender}.
 
 Bis auf $\sigma Z$ liegen alle Störungen aus Tabelle~\ref{tab:stoerungen} in
 begrenzten Frequenzbändern und damit nach \eqref{eq:frequenzbaender}
-näherungsweise nur in einigen Stufen; $\sigma Z$ liegt in allen Stufen und
+näherungsweise nur in einigen Stufen. Das Rauschen $\sigma Z$ liegt in allen Stufen und
 fehlt deshalb in Tabelle~\ref{tab:baender}. Welche Stufen gelöscht,
 geschwellt oder unverändert gelassen werden, legen wir in
 Abschnitt~\ref{sec:verfahren} fest.
@@ -3593,7 +3517,7 @@ Castillo et al.\ und Alessio gehen für das Rauschen vom Modell
 \cite[Abschn.~2.2.2, Gl.~(8)]{castillo}, % S. 3
 \cite[Kap.~15.2.1]{alessio}, % S. 717
 und behandeln die Basisliniendrift getrennt davon \cite[Abschn.~2.2.1]{castillo}. % S. 3
-Wir fassen beides in einer Gleichung zusammen; diese Schreibweise ist eigen:
+Wir fassen beides in einer Gleichung zusammen. Diese Schreibweise ist eigen:
 \begin{equation}
 \label{eq:modell-ekg}
   Y_n = f_n + b_n + \sigma Z_n, \qquad n = 0,\dots,N-1 .
@@ -3630,14 +3554,14 @@ Da $A\colon\R^N\to\R^N$ linear ist, folgt aus \eqref{eq:modell-ekg}
 \label{eq:modell-koeff}
   AY = Af + Ab + \sigma AZ .
 \end{equation}
-Nach Lemma~\ref{lem:rauschen-invariant} hat jeder Koeffizient von $\sigma AZ$
-die Varianz $\sigma^2$, gleich in welcher Stufe er liegt; $Ab$ liegt bei
+Nach Satz~\ref{satz:rauschen-orthogonal} hat jeder Koeffizient von $\sigma AZ$
+die Varianz $\sigma^2$, gleich in welcher Stufe er liegt. Dagegen liegt $Ab$ bei
 geeigneter Wahl von $J$ nach \eqref{eq:frequenzbaender} näherungsweise nur in
 $a_J$, für $J = 8$ nach Tabelle~\ref{tab:baender} in $a_8$ und am Rand von
 $d_8$.
 
-Castillo et al.\ gehen in vier Schritten vor \cite[Abschn.~3]{castillo}; % S. 4, Schritte (1)--(4)
-sie schreiben dabei $L$ für unser $J$ und $M$ für unser $J_S$:
+Castillo et al.\ gehen in vier Schritten vor \cite[Abschn.~3]{castillo}. % S. 4, Schritte (1)--(4)
+Sie schreiben dabei $L$ für unser $J$ und $M$ für unser $J_S$:
 \begin{enumerate}
 \item $Y$ bis zur Tiefe $J$ zerlegen,
 \item $a_J$ durch den Nullvektor ersetzen,
@@ -3660,13 +3584,13 @@ Definition~\ref{def:thresholding} komponentenweise angewandt wird.
 \end{Definition}
 
 Da $A$ orthogonal ist, ist $A^\top = A^{-1}$ die Rekonstruktion
-(Abschnitt~\ref{sec:onb-invarianz}); ohne Änderung der Koeffizienten wäre
+(Abschnitt~\ref{sec:onb-invarianz}). Ohne Änderung der Koeffizienten wäre
 $A^\top(AY) = Y$.
 
 Soft- statt Hard-Thresholding verwenden wir wie Castillo et al., weil
 Hard-Thresholding Unstetigkeiten erzeugt, Soft-Thresholding nicht
-\cite[Abschn.~3.1.6]{castillo}; % S. 8: "The hard procedure creates discontinuities, while the soft procedure does not."
-auch Alessio schwellt weich \cite[Kap.~15.2.1]{alessio}. % S. 719
+\cite[Abschn.~3.1.6]{castillo}. % S. 8: "The hard procedure creates discontinuities, while the soft procedure does not."
+Auch Alessio schwellt weich \cite[Kap.~15.2.1]{alessio}. % S. 719
 Hard-Thresholding rechnen wir in Abschnitt~\ref{sec:test} zum Vergleich
 mit. Gegenüber Algorithmus~\ref{alg:visushrink} ändern sich zwei Dinge: $a_J$
 wird nicht geschwellt, sondern gelöscht, und die gröberen Details bleiben
@@ -3680,8 +3604,8 @@ Zu wählen sind noch die Tiefen $J$ und $J_S$ und die Schwelle $T$.
 Da $a_J$ gelöscht wird, soll es die Drift enthalten, aber keinen Anteil des
 EKG. Nach \eqref{eq:frequenzbaender} erfasst $a_J$ die Frequenzen
 $[0, F_{\max}/2^J]$. Die tiefste Frequenz des EKG ist die langsamste
-Herzfrequenz \cite[Kap.~7.1]{sornmo}; % S. 458--459
-die Grenze muss also zwischen Drift und Herzfrequenz liegen:
+Herzfrequenz \cite[Kap.~7.1]{sornmo}. % S. 458--459
+Die Grenze muss also zwischen Drift und Herzfrequenz liegen:
 \begin{equation}
 \label{eq:j-bedingung}
   f_{\mathrm{Drift}} \;<\; \frac{F_{\max}}{2^J} \;<\; f_{\mathrm{Herz}} .
@@ -3695,8 +3619,7 @@ $F_{\max}/2^J \approx f_c$ und erhalten
 wobei $\operatorname{int}$ auf die nächste ganze Zahl rundet
 \cite[Abschn.~3.1.2, Gl.~(9)]{castillo}, % S. 5; dort L_BW
 \cite[Kap.~15.2.4]{alessio}. % S. 730
-Bei Castillo et al.\ ist $F_{\max} = 125$\,Hz und $f_c = 1$\,Hz, also
-$J_{BW} = 7$, und $a_7$ erfasst $0$ bis $0{,}977$\,Hz. % Castillo S. 5
+Bei Castillo et al.\ ergibt $f_c = 1$\,Hz den Wert $J_{BW} = 7$. % Castillo S. 5
 
 \paragraph{Unsere Daten.}
 Die Basisliniendrift entsteht meist durch die Atmung und liegt dann bei
@@ -3710,7 +3633,7 @@ $F_{\max} = 180$\,Hz gilt:
 \item $f_c = 1$\,Hz wie bei Castillo et al.\ ergibt
   $J = \operatorname{int}[\log_2 180] = \operatorname{int}[7{,}49] = 7$ und
   die Grenze $180/2^7 = 1{,}41$\,Hz $> 0{,}88$\,Hz. Die rechte Ungleichung in
-  \eqref{eq:j-bedingung} ist verletzt; $a_7$ enthielte Anteile des EKG.
+  \eqref{eq:j-bedingung} ist verletzt, und $a_7$ enthielte Anteile des EKG.
 \item Sörnmo und Laguna empfehlen eine Grenze etwas unter der langsamsten
   Herzfrequenz, etwa $f_c = 0{,}5$\,Hz, und warnen, dass bei zu hoher
   Grenze eine mit der Herzfrequenz schwingende Störung entsteht
@@ -3728,8 +3651,8 @@ Es kommt dabei nicht genau auf $0{,}5$\,Hz an: Für jedes
 $f_c \in [0{,}50;\,0{,}99]$\,Hz ist $\log_2(180/f_c) \in [7{,}5;\,8{,}5]$,
 also $J = 8$. Die Grenze darf aber nicht zu knapp über der Drift liegen:
 Bei Castillo et al.\ ist für alle drei Abtastraten die Stufe mit der Grenze
-$F_{\max}/2^L \approx 0{,}98$\,Hz am besten \cite[Abschn.~4, Tab.~1]{castillo}; % S. 8 (Tab. 1), S. 10: "adequate decomposition level ... 7, 8, and 9 ... corroborated by Table 1"
-die nächsttiefere mit $0{,}49$\,Hz entfernt Drift bis $0{,}31$\,Hz meist
+$F_{\max}/2^L \approx 0{,}98$\,Hz am besten \cite[Abschn.~4, Tab.~1]{castillo}. % S. 8 (Tab. 1), S. 10: "adequate decomposition level ... 7, 8, and 9 ... corroborated by Table 1"
+Die nächsttiefere mit $0{,}49$\,Hz entfernt Drift bis $0{,}31$\,Hz meist
 deutlich schlechter. Die Grenzfrequenzen sind aus $F_{\max}/2^L$ berechnet.
 Unsere Grenze $0{,}70$\,Hz liegt mehr als doppelt so hoch wie die Drift. In
 Abschnitt~\ref{sec:test} vergleichen wir $J = 7, 8, 9$ am Test-EKG.
@@ -3738,7 +3661,7 @@ Abschnitt~\ref{sec:test} vergleichen wir $J = 7, 8, 9$ am Test-EKG.
 
 $J_S$ legt fest, wie viele der feinsten Stufen geschwellt werden: $d_1$ bis
 $d_{J_S}$ werden geschwellt, $d_{J_S+1}$ bis $d_J$ bleiben unverändert.
-Nach Lemma~\ref{lem:rauschen-invariant} hat jeder Koeffizient von
+Nach Satz~\ref{satz:rauschen-orthogonal} hat jeder Koeffizient von
 $\sigma AZ$ den Erwartungswert $0$ und die Varianz $\sigma^2$. 
 Die erwartete Energie des Rauschens ist damit
 \[
@@ -3792,15 +3715,15 @@ liegen unter $20$\,Hz \cite[Kap.~2.3.1]{rebstadt}. % S. 17
 Da das Rauschen gleichmä\ss ig auf alle Detailkoeffizienten verteilt ist, das
 EKG dagegen durch wenige gro\ss e Koeffizienten dargestellt wird, entfernt
 Schwellen das Rauschen und erhält die Spitzen des QRS-Komplexes
-\cite[Abschn.~2.2.2]{castillo}; % S. 3--4
-diese Stufen werden deshalb geschwellt statt gelöscht.
+\cite[Abschn.~2.2.2]{castillo}. % S. 3--4
+Diese Stufen werden deshalb geschwellt statt gelöscht.
 
 \subsection{Schwelle}
 
 Als Schwelle verwenden wir die universelle Schwelle
 \eqref{eq:universelle-schwelle} mit dem Schätzer \eqref{eq:mad},
 $T = \hat\sigma\sqrt{2\ln N}$, wie Castillo et al.\ und Alessio
-\cite[Abschn.~3.1.4, Gl.~(10); 3.1.5, Gl.~(19), (23)]{castillo}, % S. 6--7; dort 1,4826 = 1/0,6745
+\cite[Abschn.~3.1.4, Gl.~(10), Abschn.~3.1.5, Gl.~(19), (23)]{castillo}, % S. 6--7; dort 1,4826 = 1/0,6745
 \cite[Kap.~15.2.2, 15.2.3]{alessio}. % S. 721--722 
 Geschätzt wird $\hat\sigma$ aus $d_1$: Bei wei\ss em Rauschen kann man die Standardabweichung aus den Koeffizienten
 der ersten Stufe schätzen, die bis auf wenige gro\ss e Werte nur Rauschen
@@ -3939,7 +3862,7 @@ unruhig, die R-Zacken bleiben aber erkennbar.
   \end{tikzpicture}
   \caption[Test-EKG und gestörte Messung]{Ausschnitt von $4$\,s aus dem
   Test-EKG $f$ (oben) und der gestörten Messung $Y$ mit der Drift $b$
-  (gestrichelt, unten) mit $\sigma = 0{,}025$\,mV (Code in
+  (gestrichelt, unten) mit $\sigma = 0{,}025$\,mV (Modell \cite{mcsharry}, Code in
   Anhang~\ref{anh:code-test-abb}).}
   \label{fig:testsignal}
 \end{figure}
@@ -3950,8 +3873,8 @@ Definition~\ref{def:risiko}, wobei $\hat f$ das Ergebnis des Verfahrens aus
 Definition~\ref{def:verfahren} für die Messung $Y$ ist. Sie hängt von der
 Realisierung $Z$ ab, wegen der gro\ss en Länge $N$ aber kaum: Für $10$
 verschiedene Realisierungen weichen alle Werte in Tabelle~\ref{tab:test}
-um höchstens $2{,}2\,\%$ von denen für unser $Z$ ab, und die Reihenfolge der
-Varianten bleibt gleich (eigene Rechnung, Code im Anhang~\ref{lst:kap6-test}).
+um höchstens $2{,}2\,\%$ von denen für unser $Z$ ab (eigene Rechnung, Code
+in Anhang~\ref{anh:code-test}).
 
 \begin{table}[htbp]
   \centering
@@ -4161,14 +4084,13 @@ Varianten bleibt gleich (eigene Rechnung, Code im Anhang~\ref{lst:kap6-test}).
 \paragraph{Ergebnis.}
 Abbildung~\ref{fig:test} zeigt denselben Ausschnitt wie
 Abbildung~\ref{fig:testsignal}, nun $f$ und die Schätzung $\hat f$: Die Drift
-ist vollständig entfernt, und $\hat f$ folgt $f$ in allen vier Herzschlägen
+ist entfernt, und $\hat f$ folgt $f$ in allen vier Herzschlägen
 eng. Abbildung~\ref{fig:test-schlag} vergrö\ss ert einen Schlag: P-Welle,
 QRS-Komplex und T-Welle bleiben in Form und Lage erhalten. $\hat f$ ist nur
-leicht unruhiger als $f$. Der Fehler $\hat f - f$ besteht vor allem aus dem Rauschen in den unveränderten Stufen
-$d_3$ bis $d_8$, dessen erwartete Energie nach
-Abschnitt~\ref{sec:verfahren}
-$(2^{-2} - 2^{-8})\,\sigma^2 N \approx 0{,}246 \cdot 40{,}96 \approx 10{,}1$
-beträgt, also etwa die Hälfte von $\norm{\hat f - f}^2 = 20{,}4$.
+leicht unruhiger als $f$. Etwa die Hälfte des Fehlers
+$\norm{\hat f - f}^2 = 20{,}4$ ist Rauschen in den unveränderten Stufen $d_3$
+bis $d_8$. Seine erwartete Energie ist nach Abschnitt~\ref{sec:verfahren}
+$(2^{-2} - 2^{-8})\,\sigma^2 N \approx 0{,}246 \cdot 40{,}96 \approx 10{,}1$.
 Fehler, die das Thresholding selbst erzeugt, entstehen dort, wo $f$ gro\ss e
 Koeffizienten hat: Jeder geänderte Koeffizient $\scal{f}{\psi_{j,m}}$
 hinterlässt im Fehler ein kurzes Wavelet $\psi_{j,m}$
@@ -4180,8 +4102,9 @@ mit den Koeffizienten von $f$, $Y$ und $\hat f$ im selben Ausschnitt. Die
 Energien sind über das ganze Signal gerechnet (eigene Rechnung,
 Listing~\ref{lst:kap6-test}):
 \begin{itemize}
-\item In $a_8$ liegt bei $Y$ die Drift, bei $f$ fast nichts. In $\hat f$ ist
-  $a_8$ null.
+\item In $a_8$ liegt bei $Y$ die Drift. Auch $f$ hat dort die Energie $8{,}5$,
+  verglichen mit $\norm{f}^2 \approx 3841$ wenig. In $\hat f$ ist $a_8$ null,
+  dieser Anteil fehlt also im Ergebnis.
 \item Auf $d_1$ und $d_2$ hat $f$ fast keine Energie ($0{,}2$ und $0{,}4$),
   $Y$ dort also fast nur Rauschen mit erwarteter Energie $\sigma^2 N/2^j$
   ($20{,}5$ und $10{,}2$). Das Thresholding setzt fast alle Koeffizienten auf
@@ -4322,7 +4245,7 @@ Ergebnis deshalb nur an den Ausschnitten aus Abbildung~\ref{fig:datensaetze}.
   \end{tikzpicture}
   \caption[Ausschnitte vor und nach dem Entrauschen]{Die Ausschnitte aus
   Abbildung~\ref{fig:datensaetze} vor ($Y$, grau) und nach dem Entrauschen
-  ($\hat f$, blau); gestrichelt die Nulllinie (Code in
+  ($\hat f$, blau). Gestrichelt ist die Nulllinie (Code in
   Anhang~\ref{anh:code-vergleich}).}
   \label{fig:vergleich}
 \end{figure}
@@ -4352,14 +4275,14 @@ Ergebnis deshalb nur an den Ausschnitten aus Abbildung~\ref{fig:datensaetze}.
   \end{tikzpicture}
   \caption[Ausschnitte vor und nach dem Entrauschen, vergrö\ss ert]{Je
   $2$\,s aus Abbildung~\ref{fig:vergleich} vergrö\ss ert: vor ($Y$, grau) und
-  nach dem Entrauschen ($\hat f$, blau); gestrichelt die Nulllinie (Code in
+  nach dem Entrauschen ($\hat f$, blau). Gestrichelt ist die Nulllinie (Code in
   Anhang~\ref{anh:code-vergleich}).}
   \label{fig:vergleich-zoom}
 \end{figure}
 
 Abbildung~\ref{fig:vergleich} zeigt die Messwerte $Y$ und darüber $\hat f$.
 Bei Datensatz~$100$ liegt die Grundlinie nach dem Entrauschen
-gleichmä\ss ig bei null; die Anhebung zwischen $395$ und $396$\,s ist
+gleichmä\ss ig bei null. Die Anhebung zwischen $395$ und $396$\,s ist
 entfernt, die Form der Schläge bleibt erhalten. Bei Datensatz~$103$ ist die
 Drift weitgehend entfernt. Nur der schnelle Abfall bei etwa $1090$\,s bleibt
 als Einbruch sichtbar. Abbildung~\ref{fig:vergleich-zoom} vergrö\ss ert je
@@ -4374,7 +4297,7 @@ Datensätzen schwach.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 Am Test-EKG sinkt die Fehlerenergie von $8236{,}4$ auf $20{,}4$, und $J = 8$ ist 
-deutlich besser als $J = 7$ und $J = 9$, wie es\eqref{eq:j-bedingung} erwarten lässt 
+deutlich besser als $J = 7$ und $J = 9$, wie es \eqref{eq:j-bedingung} erwarten lässt 
 (Tabelle~\ref{tab:test}). An den
 Datensätzen $100$ und $103$ ist die Drift sichtbar entfernt, die Form der
 Schläge bleibt erhalten (Abbildung~\ref{fig:vergleich}). Dazu braucht es beide
@@ -4391,7 +4314,7 @@ Die Ergebnisse haben folgende Grenzen.
   eine Sinusdrift und wei\ss es Rauschen, kein Netzbrummen und kein
   Muskelrauschen. Die echten Aufzeichnungen beurteilen wir nur nach Augenschein.
   Ob die Änderungen am EKG klinisch unbedenklich sind, müsste ärztlich
-  beurteilt werden; ohne klinische Erfahrung kann ein Verfahren unzulässige
+  beurteilt werden. Ohne klinische Erfahrung kann ein Verfahren unzulässige
   Verzerrungen einführen \cite[Kap.~1.4.1]{sornmo}. % S. 20
 \item Das Nullsetzen von $a_8$ entfernt alles unter $0{,}70$\,Hz, auch
   langsame Anteile des EKG: Dessen Spektrum reicht nach unten bis
@@ -4399,13 +4322,13 @@ Die Ergebnisse haben folgende Grenzen.
   bei den MIT-BIH-Daten, die auf $0{,}1$ bis $100$\,Hz bandbegrenzt sind,
   bis $0{,}1$\,Hz (Abschnitt~\ref{sec:daten}).
   Bei langsamem Herzschlag unter $42$ Schlägen pro Minute läge die
-  Herzfrequenz selbst unter $0{,}70$\,Hz; Sörnmo und Laguna nennen für
+  Herzfrequenz selbst unter $0{,}70$\,Hz. Sörnmo und Laguna nennen für
   Bradykardie etwa $40$ Schläge pro Minute \cite[Kap.~7.1]{sornmo}. % S. 458
   Dann wäre $J = 9$ zu wählen, mit mehr verbleibender Drift.
 \item Elektrodenbewegung liegt bei $1$ bis $10$\,Hz und damit in den
-  unveränderten Stufen; das Verfahren kann sie nicht entfernen. Ob der Abfall
+  unveränderten Stufen. Das Verfahren kann sie nicht entfernen. Ob der Abfall
   bei $1090$\,s in Datensatz~$103$ von einer Elektrodenbewegung stammt, lässt
-  sich aus den Daten nicht sagen; das Directory markiert den Abschnitt nur als
+  sich aus den Daten nicht sagen. Das Directory markiert den Abschnitt nur als
   verrauscht. Er bleibt als Einbruch sichtbar.
 \item Die Schwelle beruht auf einem einzigen $\hat\sigma$ aus $d_1$ und setzt
   wei\ss es Rauschen voraus. Für Rauschen, das nicht wei\ss{} ist, schätzt man
@@ -4413,21 +4336,21 @@ Die Ergebnisse haben folgende Grenzen.
   \cite[Abschn.~3.1.5]{castillo}. % S. 7
   Muskelrauschen liegt bei $20$ bis $80$\,Hz (Tabelle~\ref{tab:stoerungen}),
   also vor allem in $d_2$ und $d_3$. Auf $d_3$ bleibt es unverändert stehen,
-  und auf $d_2$ ist die aus $d_1$ geschätzte Schwelle womöglich zu klein;
-  das Muskelrauschen wird also nur unvollständig entfernt.
+  und auf $d_2$ ist die aus $d_1$ geschätzte Schwelle womöglich zu klein.
+  Das Muskelrauschen wird also nur unvollständig entfernt.
 \item $J_S = 2$ beruht auf der von Castillo et al.\ übertragenen Grenze
   $f_S = 31{,}25$\,Hz (Abschnitt~\ref{sec:verfahren}) und bestätigt sich am
   Test-EKG. Welches $J_S$ am besten ist, hängt aber vom Verhältnis von EKG
   und Rauschen auf $d_3$ ab: Bei $\sigma = 0{,}01$ und $0{,}05$\,mV ist
   ebenfalls $J_S = 2$ besser ($12{,}0$ statt $14{,}0$ und $50{,}5$ statt
   $55{,}3$), bei $\sigma = 0{,}1$\,mV dagegen $J_S = 3$ ($120{,}2$ statt
-  $170{,}4$; Listing~\ref{lst:kap6-test}).
+  $170{,}4$, Listing~\ref{lst:kap6-test}).
   Bei den Datensätzen $100$ und $103$ ist $\hat\sigma \approx 0{,}006$\,mV
   (Listing~\ref{lst:kap6-vergleich}), das wei\ss e Rauschen also schwächer
-  als im Test; für dieses spricht das ebenfalls für $J_S = 2$.
+  als im Test. Auch das spricht für $J_S = 2$.
 \item Die Datenbank wurde für die Bewertung von Arrhythmie-Detektoren angelegt
   \cite{mitbih}, % S. 45 "test material for evaluation of arrhythmia detectors"
-  nicht für das Entrauschen; eine Datenbank für Fragen zu nutzen, für die sie
+  nicht für das Entrauschen. Eine Datenbank für Fragen zu nutzen, für die sie
   nicht gedacht war, ist ein bekanntes Risiko \cite[Kap.~1.4.1]{sornmo}. % S. 20--21
   Zudem verwenden wir nur zwei Aufzeichnungen. Die Parameter sind allerdings
   aus der Literatur übernommen und nicht an diesen Daten angepasst.
@@ -4439,23 +4362,64 @@ Bewertung müssen aber gemessene Aufzeichnungen tragen
 \cite[Kap.~1.4.2]{sornmo}. % S. 21--22
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\chapter{Fazit und Ausblick}
+\chapter{Fazit}
 \label{chapter:fazit}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\anmerkung{Zusammenfassung des Argumentationsbogens und Ausblick auf translationsinvariantes Thresholding, adaptive Schwellen und konkurrierende Zerlegungen.}
+Diese Arbeit ist der Frage nachgegangen, warum das Thresholding von
+Waveletkoeffizienten Rauschen aus einem EKG entfernt und wie gut das Verfahren
+von Castillo et al.\ an realen Aufzeichnungen funktioniert. Die Antwort der
+Theorie setzt sich aus mehreren Ergebnissen zusammen. Eine Multiskalenanalyse
+liefert eine Orthonormalbasis des $\LZwei$ aus Wavelets
+(Korollar~\ref{kor:wavelet-basis}). Die Daubechies-Wavelets haben kompakten
+Träger und $p$ verschwindende Momente (Satz~\ref{satz:daubechies}). Wo das
+Signal glatt ist, sind ihre Koeffizienten daher klein, und gro\ss e
+Koeffizienten entstehen nur an scharfen Übergängen wie dem QRS-Komplex. Der
+Mallat-Algorithmus berechnet die Koeffizienten mit $O(N)$ Operationen
+(Abschnitt~\ref{sec:mallat}). Weil die Transformation orthogonal ist, bleibt
+Gau\ss'sches wei\ss es Rauschen nach Satz~\ref{satz:rauschen-orthogonal}
+wei\ss es Rauschen derselben Varianz. Jeder Koeffizient trägt also gleich viel
+Rauschen, während das EKG in wenigen gro\ss en Koeffizienten steckt. Eine
+Schwelle knapp über dem Rauschniveau löscht daher vor allem Rauschen, und
+Satz~\ref{satz:donoho-johnstone} schätzt das Risiko bis auf den Faktor
+$2\ln N + 1$ gegen das ideale Risiko ab. Die unbekannte Rauschstärke lässt
+sich dabei über den Median der feinsten Detailkoeffizienten schätzen, den
+wenige gro\ss e Werte kaum verändern (Definition~\ref{def:mad}).
 
-\quellen{
-  \begin{itemize}
-    \item Mallat, „Translation-Invariant Thresholding", S. 632–633 [bestätigt]; S. 639 [bestätigt]
-    \item Mallat, „Multiscale Sure Thresholds", S. 637 [bestätigt]
-    \item LMR, Kap. 2.4.5 „Biorthogonale Wavelets", S. 184–190 [bestätigt]; Kap. 2.4.7.3 „Coiflets", S. 209 [bestätigt] — naheliegende Erweiterungen der Basiswahl
-    \item LMR, Vorwort zur zweiten Auflage, S. 1 [bestätigt] — Multiwavelets und das Lifting-Prinzip als weiterführende Richtungen
-    \item Rebstadt, Kap. 6.2, S. 76–77 [bestätigt]
-    \item Chatterjee, Kap. 5, S. 585–587 [bestätigt]
-  \end{itemize}
-}
+In Kapitel~\ref{chapter:anwendung} wurden die Parameter des Verfahrens über
+die Frequenzbänder der Transformation begründet. Bei einer Abtastrate von
+$360$\,Hz erfasst $a_8$ die Frequenzen bis $0{,}70$\,Hz, also die Drift durch
+die Atmung, aber keine Herzfrequenz der verwendeten Aufzeichnungen. Für die
+Zahl der geschwellten Stufen wurde nicht die Stufenzahl von Castillo et al.\
+übertragen, sondern ihre Frequenzgrenze von $31{,}25$\,Hz. Das ergibt
+$J_S = 2$. Am Test-EKG senkt das Verfahren die Fehlerenergie deutlich, und an
+den Datensätzen $100$ und $103$ ist die Drift nach Augenschein entfernt.
+Ergebnisse und Grenzen sind in Abschnitt~\ref{sec:diskussion}
+zusammengestellt.
+
+Aus diesen Grenzen ergeben sich Richtungen für weitere Arbeiten. Erstens setzt
+die Schwelle wei\ss es Rauschen voraus. Schätzt man $\sigma$ auf jeder Stufe
+einzeln, lie\ss e sich auch Rauschen behandeln, das nicht wei\ss{} ist, etwa
+Muskelrauschen. Zweitens sind $J$ und $J_S$ fest gewählt, obwohl beide von der
+Aufzeichnung abhängen. Bei weniger als $42$ Schlägen pro Minute wäre $J = 9$
+zu wählen, und bei starkem Rauschen war im Test $J_S = 3$ besser. Beide
+Parameter lie\ss en sich daher aus den Daten selbst bestimmen, $J$ aus der
+Herzfrequenz und $J_S$ aus $\hat\sigma$. Drittens beschränkt sich die Arbeit
+auf Daubechies-Wavelets, andere Wavelet-Familien wurden nicht untersucht.
+Schlie\ss lich beruht die Bewertung an realen Daten auf zwei Aufzeichnungen
+und auf Augenschein. Für eine Aussage über die praktische Anwendbarkeit wäre
+eine Bewertung an mehr Aufzeichnungen und mit ärztlicher Beurteilung
+notwendig.
+
+Insgesamt zeigt die Arbeit, wie sich die Bausteine des Verfahrens von
+Castillo et al.\ auf die Theorie zurückführen lassen. Zerlegung,
+Thresholding und Rekonstruktion beruhen auf den Ergebnissen der
+Kapitel~\ref{chapter:mra} bis~\ref{chapter:denoising}, und die Parameter
+lassen sich über die Frequenzbänder der Transformation begründen. Die
+Fehlerschranke aus Satz~\ref{satz:donoho-johnstone} gilt allerdings nur für
+das Schwellen aller Koeffizienten mit bekanntem $\sigma$, nicht für das
+Verfahren als Ganzes.
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % ANHANG
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -4617,10 +4581,10 @@ Das passt zu $\hat f(0)=(2\pi)^{-1/2}\cdot\tfrac72$.
 
 Alle numerischen Werte und die Daten der Abbildungen dieser Arbeit wurden mit
 Python (NumPy, PyWavelets \cite{pywavelets}) berechnet. Gezeichnet sind die
-Abbildungen mit pgfplots. Abgedruckt ist jeweils der rechnende Teil der
-Skripte, die Zeilen zum Speichern der Daten sind weggelassen.
-\anmerkung{Versionen angeben (\texttt{python --version},
-\texttt{pip show numpy pywavelets}).}
+Abbildungen mit pgfplots. Bei einigen Skripten sind Zeilen zum Einlesen von
+Pfaden und zum Speichern der Daten weggelassen.
+
+Verwendet wurden Python~3.13.3, NumPy~2.4.4, PyWavelets~1.8.0 und wfdb~4.3.1.
 
 %------------------------------------------------------------------------------
 \section{Kontinuierliche Wavelet-Transformation}
@@ -4635,7 +4599,7 @@ der Definition von $f$.
 
 \IfFileExists{code/kap3_cwt.py}{%
   \lstinputlisting[caption={Testsignal aus Beispiel~\ref{bsp:testsignal}},
-    label={lst:testsignal}, linerange={1-1,3-3,7-25}]{code/kap3_cwt.py}}{%
+    label={lst:testsignal}, linerange={1-1,3-3,7-24}]{code/kap3_cwt.py}}{%
   \anmerkung{Datei \texttt{code/kap3\_cwt.py} fehlt noch.}}
 
 %------------------------------------------------------------------------------
@@ -4790,8 +4754,7 @@ $1$ das obere und $2$ das untere Signal verrauscht.
 
 \IfFileExists{code/kap6_herzfrequenz.py}{%
   \lstinputlisting[caption={Herzfrequenz und verrauschte Abschnitte},
-    label={lst:kap6-herzfrequenz}, linerange={1-5,9-18},
-    showlines=true]{code/kap6_herzfrequenz.py}}{%
+    label={lst:kap6-herzfrequenz}, showlines=true]{code/kap6_herzfrequenz.py}}{%
   \anmerkung{Datei \texttt{code/kap6\_herzfrequenz.py} fehlt noch.}}
 
 \subsection{Entrauschte Datensätze}
@@ -4803,7 +4766,7 @@ und~\ref{fig:vergleich-zoom} und den Schätzer $\hat\sigma$ aus
 
 \IfFileExists{code/kap6_vergleich.py}{%
   \lstinputlisting[caption={Ausschnitte vor und nach dem Entrauschen},
-    label={lst:kap6-vergleich}, linerange={1-1,3-7,11-22},
+    label={lst:kap6-vergleich}, linerange={1-22},
     showlines=true]{code/kap6_vergleich.py}}{%
   \anmerkung{Datei \texttt{code/kap6\_vergleich.py} fehlt noch.}}
 
@@ -4815,9 +4778,6 @@ dem Modell ECGSYN \cite{mcsharry} aus dem Paket NeuroKit2 \cite{neurokit2} (Vers
 und speichert es in \texttt{data/testekg.dat}. Die Funktion
 \texttt{ableitung\_ohne\_drift} ist die rechte Seite der
 Differentialgleichung aus NeuroKit2 ohne die eingebaute Atmungsdrift. 
-%Die
-%Differentialgleichung wird mit den Toleranzen $10^{-8}$ (relativ) und
-%$10^{-10}$ (absolut) gelöst, damit das Ergebnis nicht vom Rechner abhängt.
 
 \IfFileExists{code/kap6_testekg.py}{%
   \lstinputlisting[caption={Erzeugung des Test-EKG},
@@ -4835,20 +4795,19 @@ Stufe, die Fehlerenergie für verschiedene Schwellen auf $d_3$, die Kontrolle
 
 \IfFileExists{code/kap6_test.py}{%
   \lstinputlisting[caption={Test an einem künstlichen EKG},
-    label={lst:kap6-test}, linerange={1-1,3-6,8-70},
-    showlines=true]{code/kap6_test.py}}{%
+    label={lst:kap6-test}, showlines=true]{code/kap6_test.py}}{%
   \anmerkung{Datei \texttt{code/kap6\_test.py} fehlt noch.}}
 
 \subsection{Abbildungen zum Test}
 \label{anh:code-test-abb}
 
 Der folgende Code berechnet die Daten der Abbildungen~\ref{fig:testsignal}
-bis~\ref{fig:zerlegung-fhat} im Ausschnitt $60$ bis $64$ Sekunden. Der
-Koeffizient $k$ der Stufe $j$ gehört zur Zeit $k \cdot 2^j / f_s$.
+bis~\ref{fig:test-d3} im Ausschnitt $60$ bis $64$\,s. Der Koeffizient
+$k$ der Stufe $j$ gehört zur Zeit $k \cdot 2^j/f_s$.
 
 \IfFileExists{code/kap6_test_abb.py}{%
   \lstinputlisting[caption={Abbildungen zum Test},
-    label={lst:kap6-test-abb}, linerange={1-1,3-7,9-35},
+    label={lst:kap6-test-abb},
     showlines=true]{code/kap6_test_abb.py}}{%
   \anmerkung{Datei \texttt{code/kap6\_test\_abb.py} fehlt noch.}}
   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -4858,7 +4817,6 @@ Koeffizient $k$ der Stufe $j$ gehört zur Zeit $k \cdot 2^j / f_s$.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \bibliographystyle{alpha}
-\nocite{*}
 \bibliography{literature}
 
 \end{document}
