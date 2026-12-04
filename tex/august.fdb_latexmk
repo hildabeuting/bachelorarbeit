@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex august"] 1794767773.04813 "august.aux" "august.bbl" "august" 1794767798.03644 0
+["bibtex august"] 1796398073.12286 "august.aux" "august.bbl" "august" 1796398098.57919 0
   "./literature.bib" 1794767772.83838 6707 64a8aedb7de794264c5a4a7715f528f4 ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/base/alpha.bst" 1292289607 23907 a5f93555796fb564b924339521f10a7c ""
-  "august.aux" 1794767796.51854 73136 12c26c1b3ec12fa01b2b57aa1d493103 "pdflatex"
+  "august.aux" 1796398097.02096 73978 351e7653c6f89525fa51157d792cf78f "pdflatex"
   (generated)
   "august.bbl"
   "august.blg"
   (rewritten before read)
-["pdflatex"] 1794767773.15102 "/Users/hildabeuting/Desktop/bachelorarbeit-hilda-beuting/tex/august.tex" "august.pdf" "august" 1794767798.03664 0
-  "/Users/hildabeuting/Desktop/bachelorarbeit-hilda-beuting/tex/august.tex" 1794763608.91116 233110 b50e7c82a7487bc541bba2501bfd9fb9 ""
+["pdflatex"] 1796398073.20414 "/Users/hildabeuting/Desktop/bachelorarbeit-hilda-beuting/tex/august.tex" "august.pdf" "august" 1796398098.57941 0
+  "/Users/hildabeuting/Desktop/bachelorarbeit-hilda-beuting/tex/august.tex" 1796397996.25571 239033 c89e7e1967036bf7a044fac777ff2387 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -316,10 +316,10 @@
   "abbildungen/kap6_zerlegung_Y.dat" 1794759793.80297 68410 03f966cee36c165d26239bb4d1315e63 ""
   "abbildungen/kap6_zerlegung_f.dat" 1794759793.80071 68452 ad35a5ed648d57050e4a796c7ed5a603 ""
   "abbildungen/kap6_zerlegung_fdach.dat" 1794759793.80496 68427 714121abb7b8b017365cbdb55002ff63 ""
-  "august.aux" 1794767796.51854 73136 12c26c1b3ec12fa01b2b57aa1d493103 "pdflatex"
-  "august.bbl" 1794767773.14217 4366 99fe732591fa1956c1f4aa7858bf0453 "bibtex august"
-  "august.tex" 1794763608.91116 233110 b50e7c82a7487bc541bba2501bfd9fb9 ""
-  "august.toc" 1794767796.52669 7796 0edb231740f55d767d4d1a03807cecc0 "pdflatex"
+  "august.aux" 1796398097.02096 73978 351e7653c6f89525fa51157d792cf78f "pdflatex"
+  "august.bbl" 1796398073.20118 4366 99fe732591fa1956c1f4aa7858bf0453 "bibtex august"
+  "august.tex" 1796397996.25571 239033 c89e7e1967036bf7a044fac777ff2387 ""
+  "august.toc" 1796398097.0292 7975 18a188229f0eade99454536d5af386ce "pdflatex"
   "code/kap3_cwt.py" 1794752398.90618 1191 125547bb2a8686544b6378ea77176ee3 ""
   "code/kap4_daubechies.py" 1794138980.68918 443 3dba0af08bae07076f972c4badfb41c5 ""
   "code/kap5_entrauscht.py" 1794756724.5379 1154 ab95b631592a59295b15f8806aaa0210 ""

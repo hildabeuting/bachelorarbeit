@@ -187,7 +187,7 @@
     \vskip 1cm%
     {\LARGE B~\Large A~C~H~E~L~O~R~A~R~B~E~I~T}
     \vskip 8mm
-    {\huge\bfseries\color{change}Die diskrete Wavelet-Transformation \\[1ex]
+    {\huge\bfseries Die diskrete Wavelet-Transformation \\[1ex]
       {\LARGE ~Konstruktion und Anwendung \\[1ex] zur Entrauschung von EKG-Signalen~}}
     \vskip 1cm
     \large
@@ -199,20 +199,20 @@
     \vskip0.75cm
     unter der Anleitung von
     \vskip0.75cm
-    {\Large\bfseries\color{change}Prof. Dr. Philip Lederer}\\[1ex]
+    {\Large\bfseries Prof. Dr. Philip Lederer}\\[1ex]
     \vskip 0.5cm
     durch
     \vskip 0.5cm
-    {\Large\bfseries\color{change}Hilda Beuting}\\[1ex]
-    Matrikelnummer: {\color{change}7732108}\\[1ex]
-    {\color{change}Lindnersweg 5}\\[1ex]
-    {\color{change}22083 Hamburg}
+    {\Large\bfseries Hilda Beuting}\\[1ex]
+    Matrikelnummer: 7732108\\[1ex]
+    Lindnersweg 5\\[1ex]
+    22083 Hamburg
   \end{center}
 
   \vfill
 
   \small
-  Hamburg, am 14.~November 2026 %\today
+  Hamburg, am 4.~Dezember 2026 %\today
   \vspace*{-15mm}
 \end{titlepage}
 
@@ -228,7 +228,63 @@
 \tableofcontents
 
 \cleardoublepage
-\pagenumbering{arabic}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% EIDESSTATTLICHE ERKLAERUNG [OBLIGATORISCH]
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter*{Eidesstattliche Versicherung}
+\thispagestyle{empty}
+
+Hiermit versichere ich an Eides statt, dass ich die vorliegende Arbeit im
+Bachelorstudiengang Wirtschaftsmathematik selbstst\"andig verfasst und keine
+anderen als die angegebenen Hilfsmittel -- insbesondere keine im
+Quellenverzeichnis nicht benannten Internet-Quellen -- benutzt habe. Alle
+Stellen, die w\"ortlich oder sinngem\"a\ss{} aus Ver\"offentlichungen
+entnommen wurden, sind als solche kenntlich gemacht. Ich versichere
+weiterhin, dass ich die Arbeit vorher nicht in einem anderen
+Pr\"ufungsverfahren eingereicht habe. Sofern im Zuge der Erstellung der
+vorliegenden Abschlussarbeit gKI-basierte elektronische Hilfsmittel
+verwendet wurden, versichere ich, dass meine eigene Leistung im Vordergrund
+stand und dass eine vollst\"andige Dokumentation aller verwendeten
+Hilfsmittel gem\"a\ss{} der Guten Wissenschaftlichen Praxis vorliegt. Ich
+trage die Verantwortung f\"ur eventuell durch die gKI generierte
+fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verst\"o\ss{}e
+gegen das Datenschutz- und Urheberrecht oder Plagiate.
+
+\vspace*{3cm}
+\noindent
+Hamburg, den 4.~Dezember 2026
+\hfill
+\begin{minipage}[t]{5cm}
+  \centering
+  \underline{\hspace*{5cm}}\\
+  \small Unterschrift
+\end{minipage}
+
+\cleardoublepage
+
+\chapter*{Dokumentation der Nutzung von KI-Werkzeugen}
+\thispagestyle{empty}
+
+Bei der Erstellung dieser Arbeit habe ich das Sprachmodell Claude
+(Anthropic), unter anderem in der Version Claude Opus~5.5, im Zeitraum
+von August~2026 bis Dezember~2026 als Hilfsmittel genutzt. Die Auswahl
+der Literatur, der Aufbau der Arbeit, die Herleitungen und die Auswertung
+der Ergebnisse stammen von mir. Das Werkzeug habe ich f\"ur folgende
+Aufgaben eingesetzt:
+\begin{itemize}
+\item Sprachliche \"Uberarbeitung einzelner
+  Sätze in allen Kapiteln.
+\item R\"uckfragen zum Verst\"andnis mathematischer Zusammenh\"ange sowie
+  Kontrolle eigener Rechnungen und Beweisschritte.
+\item Erstellung und Fehlersuche von LaTeX-Code f\"ur Abbildungen und
+  Tabellen sowie Überarbeitung von Python-Code f\"ur die numerischen Rechnungen
+  (Kapitel~\ref{chapter:denoising} und~\ref{chapter:anwendung},
+  Anhang~\ref{chapter:anhang-code}).
+\end{itemize}
+Alle Vorschl\"age habe ich gepr\"uft und gegebenenfalls ver\"andert. Jede
+inhaltliche Aussage habe ich anhand der angegebenen Literatur, jedes
+numerische Ergebnis durch eigene Ausf\"uhrung des Codes \"uberpr\"uft.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -240,6 +296,10 @@
 Das Elektrokardiogramm (EKG) zeichnet die elektrische Aktivität des Herzens
 auf und gehört zu den am besten erforschten biomedizinischen Signalen mit
 hohem diagnostischem Wert \cite[Kap.~2.1]{gacek}. % S. 22
+Jeder Herzschlag zeigt im EKG dieselbe Folge von Ausschlägen
+(Abbildung~\ref{fig:muster}). P- und T-Welle sind niederfrequent. Der
+QRS-Komplex enthält zusätzlich hochfrequente, zeitlich lokalisierte Anteile
+\cite[Kap.~2.3]{rebstadt}. % S. 16--17
 Jede Aufzeichnung ist jedoch gestört
 \cite[Kap.~2.3]{gacek}: % S. 25
 Bewegung und Atmung verschieben die Grundlinie, Muskelaktivität und das
@@ -247,6 +307,28 @@ Stromnetz überlagern zusätzliche Schwingungen, und die Messung selbst
 erzeugt Rauschen (Abschnitt~\ref{sec:ekg}). Ein Teil dieser Störungen liegt im
 selben Frequenzbereich wie das EKG. Sie lassen sich daher nicht entfernen,
 ohne diagnostische Information zu beschädigen \cite[Kap.~2.3]{gacek}. % S. 26
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[declare function={g(\x,\a,\m,\s)=\a*exp(-((\x-\m)/\s)^2/2);}]
+    \begin{axis}[width=0.8\textwidth, height=5cm, hide axis,
+        xmin=0, xmax=800, ymin=-0.5, ymax=1.45]
+      \draw[gray, dashed] (axis cs:0,0) -- (axis cs:800,0);
+      \addplot[uhh_blue, line width=0.8pt, domain=0:800, samples=600]
+        {g(x,0.15,130,22) + g(x,-0.12,275,8) + g(x,1.2,300,9)
+         + g(x,-0.25,322,9) + g(x,0.3,600,45) + g(x,0.06,740,15)};
+      \node[above, font=\footnotesize] at (axis cs:130,0.15) {P};
+      \node[below, font=\footnotesize] at (axis cs:272,-0.10) {Q};
+      \node[above, font=\footnotesize] at (axis cs:300,1.19) {R};
+      \node[below, font=\footnotesize] at (axis cs:323,-0.23) {S};
+      \node[above, font=\footnotesize] at (axis cs:600,0.30) {T};
+    \end{axis}
+  \end{tikzpicture}
+  \caption[Schematischer Herzschlag]{Schematischer Herzschlag mit P-, Q-, R-,
+  S- und T-Welle in Anlehnung an \cite[Abb.~2.2]{rebstadt}, Amplituden und
+  Dauern frei gewählt.}
+  \label{fig:muster}
+\end{figure}
 
 Die Fourier-Analyse stellt ein Signal durch Schwingungen dar, die über die
 ganze Zeitachse ausgedehnt sind. Hanke-Bourgeois approximiert ein EKG mit
@@ -319,7 +401,7 @@ $\mathcal H$, so hei\ss t $\mathcal H$ Hilbertraum.
 
 \begin{Definition}[Der Raum $\LZwei$, {\cite[Kap.~25]{serov}}] % S. 253--254, Beispiel (4) mit Omega = R
 \label{def:l2}
-$\LZwei$ ist der Raum der messbaren Funktionen $f\colon\R\to\C$, deren Betrag
+Der Raum $\LZwei$ besteht aus den messbaren Funktionen $f\colon\R\to\C$, deren Betrag
 quadratisch integrierbar ist\footnote{Funktionen, die sich nur auf einer
 Nullmenge unterscheiden, werden dabei als gleich angesehen
 \cite[Kap.~2.1--2.2]{blatter}.}, % S. 26 (Nullmenge), S. 31 (gilt analog für L^2(R))
@@ -333,7 +415,7 @@ mit
 
 \begin{Satz}[{\cite[Kap.~25, Übung~25.3]{serov}}] % S. 251, 254 (Satz von Riesz-Fischer)
 \label{satz:l2-hilbert}
-$\LZwei$ ist ein Hilbertraum. Für alle $f,g\in\LZwei$ gilt die
+Der Raum $\LZwei$ ist ein Hilbertraum. Für alle $f,g\in\LZwei$ gilt die
 Cauchy-Schwarz-Ungleichung
 \[
   \abs{\scal{f}{g}} \;\le\; \norm{f}\,\norm{g} .
@@ -1011,26 +1093,43 @@ Abschnitt~\ref{sec:mra-axiome} aufgegriffen.
 Daraus folgt, dass $f$ durch $W_\psi f$ eindeutig bestimmt ist
 \cite[Satz~(3.3)]{blatter}. % S. 62
 Ist nämlich $W_\psi f = W_\psi g$, so ist $W_\psi(f-g) = 0$. Nach
-\eqref{eq:plancherel-cwt} folgt $\norm{f-g} = 0$, also $f = g$.
+\eqref{eq:plancherel-cwt} folgt $\norm{f-g} = 0$, also $f = g$. 
+Bei der CWT geht also keine Information verloren.
 
 \begin{Bemerkung}[Redundanz der CWT]
 \label{bem:redundanz}
-Bei der CWT geht also keine Information verloren. Blatter gibt auch eine Formel an, mit der sich $f$ aus
-$W_\psi f$ zurückgewinnen lässt \cite[Kap.~3.3]{blatter}. % S. 65--68
-Die Werte $W_\psi f(a,b)$ sind aber nicht frei. Nicht jede Funktion auf
-$\R^*_\square$ ist die Transformierte eines Signals
+Blatter gibt auch eine
+Formel an, mit der sich $f$ aus $W_\psi f$ zurückgewinnen lässt
+\cite[Kap.~3.3]{blatter}. % S. 65--68
+Die Werte $W_\psi f(a,b)$ hängen aber voneinander ab. Nicht jede Funktion
+auf $\R^*_\square$ ist die Transformierte eines Signals
 \cite[Kap.~3.4]{blatter}. % S. 69--70
-Diese Eigenschaft hei\ss{}t Redundanz. Anschaulich hängt $f$ von einer
-Variablen ab, $W_\psi f$ von zweien.
+Diese Eigenschaft hei\ss{}t Redundanz.
 
-Im Endlichdimensionalen sieht man das direkt. Für ein Signal $x \in \R^N$
-liefern $N$ Skalen und $N$ Verschiebungen $N^2$ Koeffizienten. Jeder ist ein
-Skalarprodukt mit $x$. Zusammengefasst gilt daher $c = Ax$ mit einer Matrix
-$A \in \R^{N^2 \times N}$. Der Vektor $c$ liegt also in einem Teilraum des
-$\R^{N^2}$ der Dimension höchstens $N$.
+Was damit gemeint ist, zeigt ein Beispiel im $\R^2$. Beschreibt man
+$x = (x_0, x_1)$ statt durch zwei durch drei Zahlen,
+\[
+  c \;=\; (x_0,\; x_1,\; x_0 + x_1)^\top \;=\; Ax,
+  \qquad
+  A = \begin{pmatrix} 1 & 0 \\ 0 & 1 \\ 1 & 1 \end{pmatrix},
+\]
+so ist die dritte Zahl überflüssig, denn sie folgt aus den ersten beiden.
+Deshalb gehört auch nicht jeder Vektor des $\R^3$ zu einem $x$. Zu
+$(1,1,2)^\top$ gehört $x = (1,1)$, zu $(1,1,5)^\top$ gibt es kein $x$. Alle
+Vektoren $c$ liegen in einer Ebene im $\R^3$, dem Bild von $A$.
 
-Das Thresholding in Kapitel~\ref{chapter:denoising} arbeitet dagegen mit den
-Koeffizienten bezüglich einer Orthonormalbasis \cite[Kap.~11.2]{mallat}. % S. 548--549
+Bei der CWT ist es ebenso, nur in grö\ss erem Ma\ss stab. Das Signal $f$
+hängt von einer Variablen ab, die Transformierte $W_\psi f$ von zweien.
+Berechnet man für ein Signal mit $N$ Werten die Koeffizienten zu $N$ Skalen
+und $N$ Verschiebungen, erhält man $N^2$ Zahlen. Jede davon ist ein
+Skalarprodukt mit dem Signal. Wie im Beispiel liegen sie daher in einem
+Teilraum des $\R^{N^2}$ der Dimension höchstens $N$. Für die $N = 2048$
+Werte aus Kapitel~\ref{chapter:denoising} sind das über vier Millionen
+Koeffizienten.
+
+Das Thresholding in Kapitel~\ref{chapter:denoising} arbeitet dagegen mit
+den Koeffizienten bezüglich einer Orthonormalbasis
+\cite[Kap.~11.2]{mallat}. % S. 548--549
 Gesucht ist daher eine abzählbare Auswahl von Parametern $(a,b)$, für die
 $\{\psi_{a,b}\}$ eine Orthonormalbasis von $\LZwei$ ist.
 \end{Bemerkung}
@@ -1043,8 +1142,8 @@ $\{\psi_{a,b}\}$ eine Orthonormalbasis von $\LZwei$ ist.
 Einen Anhaltspunkt für die Wahl der Punkte gibt die Plancherel-Formel
 \eqref{eq:plancherel-cwt}. Dort geht jeder Punkt $(a,b)$ mit dem Gewicht
 $a^{-2}$ ein. Ersetzt man das Integral durch eine Summe über Gitterpunkte,
-sollte jeder Gitterpunkt eine Zelle mit gleichem Gewicht vertreten
-\cite[Kap.~4.3]{blatter}. % S. 91--93
+sollte jeder Gitterpunkt eine Zelle mit gleichem gewichteten Flächeninhalt
+vertreten \cite[Kap.~4.3]{blatter}. % S. 91--93
 
 Das leistet das Gitter $a = 2^j$, $b = k2^j$ mit $j,k \in \Z$. Der Punkt
 $(2^j, k2^j)$ vertritt die Zelle
@@ -1052,14 +1151,14 @@ $(2^j, k2^j)$ vertritt die Zelle
   Z_{j,k} := [2^j,\,2^{j+1}] \times [k2^j,\,(k+1)2^j] .
 \]
 In $a$ reicht sie über eine Verdopplung der Skala, in $b$ über die Länge
-$2^j$. Für ihr Gewicht gilt
+$2^j$. Für ihren mit $a^{-2}$ gewichteten Flächeninhalt gilt
 \begin{equation}
 \label{eq:zellengewicht}
   \int_{k2^j}^{(k+1)2^j}\int_{2^j}^{2^{j+1}} \frac{da\,db}{a^2}
   \;=\; 2^j\Bigl(\frac{1}{2^j} - \frac{1}{2^{j+1}}\Bigr)
   \;=\; \frac12 .
 \end{equation}
-Das Gewicht hängt weder von $j$ noch von $k$ ab
+Der gewichtete Flächeninhalt hängt weder von $j$ noch von $k$ ab
 (Abbildung~\ref{fig:dyadisches-gitter}). Ob die zugehörigen Funktionen
 $\psi_{2^j,k2^j}$ eine Orthonormalbasis bilden, hängt aber von $\psi$ ab.
 
@@ -1113,8 +1212,9 @@ Blatter und Louis/Maa\ss{}/Rieder. Hanke-Bourgeois zählt umgekehrt
   Verschiebung $b = k2^j$. Jeder Punkt $(2^j,k2^j)$ vertritt die Zelle
   $Z_{j,k}$ rechts oberhalb von ihm. Hervorgehoben sind
   $Z_{-1,0} = [\tfrac12,1]\times[0,\tfrac12]$ und $Z_{2,1} = [4,8]\times[4,8]$.
-  Ihre gewöhnlichen Flächen sind $\tfrac14$ und $16$. Ihr Gewicht ist nach
-  \eqref{eq:zellengewicht} in beiden Fällen $\tfrac12$.}
+  Ihre Flächeninhalte sind $\tfrac14$ und $16$. Ihre mit $a^{-2}$
+  gewichteten Flächeninhalte sind nach \eqref{eq:zellengewicht} in beiden
+  Fällen $\tfrac12$.}
   \label{fig:dyadisches-gitter}
 \end{figure}
  
@@ -1277,7 +1377,7 @@ einzeln prüfen.
     = \int_{5/16}^{1/3} 1\,dt = \tfrac13 - \tfrac5{16} = \tfrac1{48} .
   \]
   Mit feineren Stufen wird er beliebig klein.
-\item (M4): $f$ ist genau dann auf allen Intervallen $[k2^j,(k+1)2^j[$
+\item (M4): Eine Funktion $f$ ist genau dann auf allen Intervallen $[k2^j,(k+1)2^j[$
   konstant, wenn $t \mapsto f(2^j t)$ auf allen Intervallen $[k,k+1[$ konstant
   ist. Etwa ist $f = \mathbf 1_{[0,2[} \in V_1$. Für $g(t) := f(2t)$ gilt
   $g(t) = 1$ genau für $0 \le 2t < 2$, also für $0 \le t < 1$. Somit ist
@@ -1321,7 +1421,7 @@ Für $a \in \R^*$ hei\ss{}t $D_a \colon \LZwei \to \LZwei$,
 der Dilatationsoperator.
 \end{Definition}
 
-$D_a$ ist linear. Mit der Substitution aus Bemerkung~\ref{bem:normierung} für
+Der Operator $D_a$ ist linear. Mit der Substitution aus Bemerkung~\ref{bem:normierung} für
 $b = 0$ folgt $\norm{D_a f} = \norm{f}$ für alle
 $f \in \LZwei$. Au\ss{}erdem ist $D_a$ surjektiv. Für $g \in \LZwei$ ist nämlich
 $(D_{1/a}\,g)(t) = \lvert a\rvert^{1/2}\,g(at)$ und daher
@@ -1409,7 +1509,7 @@ $a_{j,k} = \scal{f}{\varphi_{j,k}} = 2^{-j/2}\int_{I_{j,k}} f(t)\,dt$, also
   \;=\; \Bigl(\frac{1}{2^{j}}\int_{I_{j,k}} f(t)\,dt\Bigr)\,\mathbf 1_{I_{j,k}} .
 \]
 Da $I_{j,k}$ die Länge $2^j$ hat, steht in der Klammer der Mittelwert von $f$
-auf $I_{j,k}$. $P_j$ ersetzt $f$ also auf jedem $I_{j,k}$ durch diesen
+auf $I_{j,k}$. Der Operator $P_j$ ersetzt $f$ also auf jedem $I_{j,k}$ durch diesen
 Mittelwert. Das ist die Aussage aus Beispiel~\ref{bsp:haar-mittelung}.
 \end{Beispiel}
 
@@ -1450,22 +1550,45 @@ Für $j \in \Z$ sei $W_j$ das orthogonale Komplement von $V_j$ in $V_{j-1}$,
   V_{j-1} \;=\; V_j \oplus W_j,
   \qquad W_j \perp V_j ,
 \end{equation}
-und $Q_j := P_{j-1} - P_j$.
+und $Q_j := P_{j-1} - P_j$. Der Raum $W_j$ hei\ss t Detailraum zur Skala $j$.
 \end{Definition}
 
-$Q_j$ ist die Orthogonalprojektion auf $W_j$ \cite[Kap.~5.1]{blatter}, % S. 109
+Der Operator $Q_j$ ist die Orthogonalprojektion auf $W_j$
+\cite[Kap.~5.1]{blatter}, % S. 109
 \cite[Gl.~(2.2.9)]{lmr}. % S. 113
 Denn $Q_j f = (f - P_j f) - (f - P_{j-1} f)$ liegt in $V_{j-1}$, und beide
 Klammern stehen senkrecht auf $V_j$. Also liegt $Q_j f$ in $W_j$. Ferner steht
 $f - Q_j f = (f - P_{j-1}f) + P_j f$ senkrecht auf $W_j$.
 
-Da $D_{2^j}$ unitär ist und nach \eqref{eq:vj-d2j} $V_0$ auf $V_j$ und
-$V_{-1}$ auf $V_{j-1}$ abbildet, gilt
+Die Detailräume sind gestreckte Kopien von $W_0$,
 \begin{equation}
 \label{eq:wj-d2j}
   W_j \;=\; D_{2^{j}}(W_0) \qquad\text{für alle } j \in \Z
 \end{equation}
 \cite[Kap.~5.1, Gl.~(9)]{blatter}. % S. 107
+Das sieht man in zwei Schritten. Erstens ist $D_aD_b = D_{ab}$ für
+$a,b \in \R^*$, denn
+\[
+  (D_aD_bf)(t) \;=\; \lvert a\rvert^{-1/2}\,(D_bf)\Bigl(\frac ta\Bigr)
+  \;=\; \lvert ab\rvert^{-1/2}\,f\Bigl(\frac{t}{ab}\Bigr)
+  \;=\; (D_{ab}f)(t) .
+\]
+Mit \eqref{eq:vj-d2j} folgt
+\[
+  D_{2^j}(V_0) = V_j, \qquad
+  D_{2^j}(V_{-1}) = D_{2^j}D_{2^{-1}}(V_0) = D_{2^{j-1}}(V_0) = V_{j-1} .
+\]
+Zweitens erhält $D_{2^j}$ als unitärer Operator Skalarprodukte
+(Abschnitt~\ref{sec:unitaer}). Aus $V_{-1} = V_0 \oplus W_0$ mit
+$W_0 \perp V_0$ wird daher
+\[
+  V_{j-1} \;=\; D_{2^j}(V_0) \oplus D_{2^j}(W_0) \;=\; V_j \oplus D_{2^j}(W_0)
+  \qquad\text{mit } D_{2^j}(W_0) \perp V_j .
+\]
+Nach \eqref{eq:vw-zerlegung} ist $W_j$ genau das orthogonale Komplement von
+$V_j$ in $V_{j-1}$. Also ist $W_j = D_{2^j}(W_0)$. Anschaulich entsteht jede
+Funktion in $W_j$ aus einer Funktion in $W_0$ durch Streckung um den Faktor
+$2^j$.
 Für $i > j$ ist $W_i \subset V_{i-1}$ nach \eqref{eq:vw-zerlegung} und
 $V_{i-1} \subset V_j$ nach (M1). Da $V_j \perp W_j$ gilt,
 folgt $W_i \perp W_j$. Die Detailräume sind also paarweise orthogonal
@@ -1493,15 +1616,20 @@ Für jedes feste $J \in \Z$ gilt ferner
 \end{equation}
 \end{Satz}
 
-Nach Definition von $Q_j$ ist
-$\sum_{j=J_1+1}^{J_2} Q_j f = P_{J_1} f - P_{J_2} f$. Nach
-Proposition~\ref{prop:approximation} strebt das für $J_1 \to -\infty$ und
-$J_2 \to +\infty$ gegen $f$. Mit $J_2 = J$ folgt
-\eqref{eq:l2-zerlegung-endlich}. Gleichung~\eqref{eq:energie-skalen} folgt aus
-der Orthogonalität der Summanden \cite[Prop.~(5.1)]{blatter}, % S. 108--109
-\cite[Gl.~(2.2.11), (2.2.12)]{lmr}. % S. 114
-
-In der Anwendung wird die endliche Fassung \eqref{eq:l2-zerlegung-endlich}
+Der Beweis steht bei \cite[Prop.~(5.1)]{blatter}. % S. 108--109
+%Die Idee zeigt der Fall $J_1 = 0$, $J_2 = 3$. Wegen $Q_j = P_{j-1} - P_j$ ist
+%\[
+%  Q_1 f + Q_2 f + Q_3 f
+%  \;=\; (P_0 f - P_1 f) + (P_1 f - P_2 f) + (P_2 f - P_3 f)
+%  \;=\; P_0 f - P_3 f .
+%\]
+%Allgemein ist $\sum_{j=J_1+1}^{J_2} Q_j f = P_{J_1}f - P_{J_2}f$ für
+%$J_1 < J_2$. Für $J_1 \to -\infty$ strebt $P_{J_1}f$ gegen $f$ und für
+%$J_2 \to +\infty$ strebt $P_{J_2}f$ gegen $0$
+%(Proposition~\ref{prop:approximation}).
+Jedes Signal ist also die Summe einer groben Näherung $P_Jf$ und seiner
+Details auf allen feineren Skalen, wie in Beispiel~\ref{bsp:haar-mittelung}.
+In der Anwendung wird diese endliche Fassung \eqref{eq:l2-zerlegung-endlich}
 benutzt \cite[Kap.~2.2]{lmr}. % S. 114
  
 %-------------------------------------------------------------------------------
@@ -1786,7 +1914,6 @@ begründet Abschnitt~\ref{sec:fourier-bedingungen}.
 Damit ist die erste Frage vom Anfang des Kapitels beantwortet. Das Wavelet $\psi$
 entsteht nach \eqref{eq:g-aus-h} aus $\varphi$ und der Hochpassfolge
 $g_k = (-1)^k h_{1-k}$.
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Der Mallat-Algorithmus}
 \label{sec:mallat}
@@ -1863,7 +1990,9 @@ $2^{J-j} + L - 2$ Einträge \cite[Kap.~5.4]{blatter}. % S. 134, aus (7) auf S. 1
 Wendet man \eqref{eq:analyse} Stufe für Stufe an, so erhält man aus den
 Startwerten $a_0$ alle Folgen $a_1,\dots,a_J$ und $d_1,\dots,d_J$ bis zu einer
 Tiefe $J$. Das ist die schnelle Wavelet-Transformation
-(Algorithmus~\ref{alg:mallat}, Abbildung~\ref{fig:mallat-schema}).
+(Algorithmus~\ref{alg:mallat}, Abbildung~\ref{fig:mallat-schema}). Das Wort
+schnell bezieht sich auf den Rechenaufwand, der im Anschluss an
+Beispiel~\ref{bsp:mallat-haar} bestimmt wird.
 
 \begin{algorithm}[H]
 \caption[Schnelle Wavelet-Transformation]{Schnelle Wavelet-Transformation,
@@ -1942,7 +2071,13 @@ Der Aufwand ist gering. Hat der Filter die Länge $L$, kostet eine Stufe mit $N$
 Eingangswerten etwa $LN$ Multiplikationen. Da sich die Anzahl der Werte von
 Stufe zu Stufe ungefähr halbiert, sind es insgesamt etwa
 $L\,(N + N/2 + N/4 + \cdots) \approx 2LN$, also $O(N)$ Operationen
-\cite[Kap.~5.4]{blatter}. % S. 134--135
+\cite[Kap.~5.4]{blatter}. % S. 134
+Zum Vergleich kostet die diskrete Fourier-Transformation als
+Matrix-Vektor-Produkt $N^2$ Multiplikationen, die schnelle
+Fourier-Transformation (FFT) nur $O(N\log N)$ Operationen
+\cite[\S~53]{hankebourgeois}. % S. 405
+Die schnelle Wavelet-Transformation ist also noch schneller als die FFT
+\cite[Kap.~2.3]{lmr}. % S. 136
 
 Jeder Schritt lässt sich exakt rückgängig machen.
 
@@ -1992,18 +2127,31 @@ dass die ersten Momente des Wavelets verschwinden \cite[Kap.~2.4.4]{lmr}. % S. 1
 \begin{Definition}[Verschwindende Momente, vgl.\ {\cite[Kap.~3.5]{blatter}}] % S. 74 (dort "Ordnung N" mit M_N != 0)
 \label{def:momente}
 Ein Wavelet $\psi$ mit kompaktem Träger hat $p$ verschwindende
-Momente,\footnote{Wie bei Mallat bezeichnet $p$ die Zahl der Momente. $N$
-  bleibt der Signallänge vorbehalten.} falls
+Momente,\footnote{Wie bei Mallat bezeichnet $p$ die Zahl der Momente. Der Buchstabe $N$ bleibt der Signallänge vorbehalten.} 
+falls
 \[
   \int_\R t^m\,\psi(t)\,dt \;=\; 0 \qquad\text{für } m = 0,1,\dots,p-1 .
 \]
 \end{Definition}
 
 Das Moment $m=0$ ist die Zulässigkeitsbedingung aus
-Satz~\ref{satz:zulaessigkeit-mittelwert}. Allgemein ist
-$\int_\R q(t)\,\psi_{j,k}(t)\,dt = 0$ für jedes Polynom $q$ vom Grad $<p$. Das
-Wavelet sieht Polynome niedrigen Grades also nicht. Wie sich das im
-Mallat-Algorithmus auswirkt, zeigt das folgende Beispiel.
+Satz~\ref{satz:zulaessigkeit-mittelwert}. Hat das Wavelet $\psi$ $p$ verschwindende
+Momente, so gilt für jedes Polynom $q$ vom Grad kleiner $p$ und alle
+$j,k \in \Z$
+\[
+  \int_\R q(t)\,\psi_{j,k}(t)\,dt \;=\; 0 .
+\]
+Mit der Substitution $s = t/2^j - k$, also $t = 2^j(s+k)$ und
+$dt = 2^j\,ds$, ist nämlich
+\[
+  \int_\R q(t)\,\psi_{j,k}(t)\,dt
+  \;=\; 2^{j/2}\int_\R q\bigl(2^j(s+k)\bigr)\,\psi(s)\,ds .
+\]
+Die Funktion $s \mapsto q\bigl(2^j(s+k)\bigr)$ ist wieder ein Polynom vom
+Grad kleiner $p$, also eine Linearkombination von $1, s, \dots, s^{p-1}$.
+Nach Definition~\ref{def:momente} ist das Integral jedes dieser Terme mit
+$\psi$ null. Das Wavelet sieht Polynome niedrigen Grades also nicht. Wie
+sich das im Mallat-Algorithmus auswirkt, zeigt das folgende Beispiel.
 
 \begin{Beispiel}[Ein lineares Signal]
 \label{bsp:momente}
@@ -2044,7 +2192,7 @@ mit $\lvert f^{(p)}\rvert \le M$, so gilt
 
 Der Beweis verläuft wie bei \cite[Beweis von Lemma~2.4.30]{lmr}, % S. 176
 dort für global glattes $f$. Man entwickelt $f$ nach Taylor. Der Polynomanteil
-vom Grad $<p$ trägt wegen der verschwindenden Momente nichts zu $d_{j,k}$ bei,
+vom Grad kleiner $p$ trägt wegen der verschwindenden Momente nichts zu $d_{j,k}$ bei,
 es bleibt nur das Restglied. Wegen $\alpha\le0\le\beta$ liegt die
 Zwischenstelle des Restglieds in $\supp\psi_{j,k}$, sodass dort die Schranke
 $M$ genügt.
@@ -2233,12 +2381,12 @@ Die Gleichung $H(0) = 1$ ist \eqref{eq:H0}, die zweite Gleichung in
 \eqref{eq:qmf} ist Lemma~\ref{lem:h-orthogonal} im Frequenzbereich. Aus
 \eqref{eq:qmf} und \eqref{eq:G-aus-H} folgt:
 \begin{enumerate}
-\item[(a)] $H(0) = 1$ und $H(\pi) = 0$. Der Filter $(h_k)$ lässt konstante
+\item[(a)] Es gilt $H(0) = 1$ und $H(\pi) = 0$. Der Filter $(h_k)$ lässt konstante
   Signale vollständig durch und löscht die schnellste Schwingung aus. Er ist ein
   Tiefpass.
-\item[(b)] $G(0) = 0$ und $\lvert G(\pi)\rvert = 1$. Der Filter $(g_k)$ ist ein
+\item[(b)] Es gilt $G(0) = 0$ und $\lvert G(\pi)\rvert = 1$. Der Filter $(g_k)$ ist ein
   Hochpass. Insbesondere ist $\sum_k g_k = \sqrt2\,G(0) = 0$.
-\item[(c)] $\lvert H(\omega)\rvert^2 + \lvert G(\omega)\rvert^2 = 1$. Jede
+\item[(c)] Es gilt $\lvert H(\omega)\rvert^2 + \lvert G(\omega)\rvert^2 = 1$. Jede
   Frequenz wird vollständig auf beide Filter aufgeteilt
   \cite[Bem.~2.4.19]{lmr}. % S. 165
 \end{enumerate}
@@ -2560,7 +2708,7 @@ Im mittleren Schritt von Abbildung~\ref{fig:dreischritt} wird aus den
 Koeffizienten $\tilde Y_m = \theta_m + \sigma\tilde Z_m$ eine Schätzung
 $\hat\theta_m$ von $\theta_m$ gebildet. Dazu wird jeder Koeffizient
 $\tilde Y_m$ für sich mit einem Faktor $\lambda_m$ multipliziert, der angibt,
-wie viel von ihm übrig bleibt. $\lambda_m = 1$ behält ihn, $\lambda_m = 0$
+wie viel von ihm übrig bleibt. Der Faktor $\lambda_m = 1$ behält ihn, $\lambda_m = 0$
 löscht ihn, ein Wert dazwischen verkleinert ihn. 
  
 \begin{Definition}[Diagonaler Schätzer, {\cite[Kap.~11.2.1, Gl.~(11.27)]{mallat}}] % S. 549; dort a_m(X_B[m]) statt lambda_m, g_m statt v_m
@@ -2859,7 +3007,7 @@ Für jede Stufe zeigt die Tabelle (Code in Anhang~\ref{code:kap5-signal}):
 \item Anzahl: wie viele Koeffizienten die Stufe hat,
 \item grö\ss ter Betrag ($u$): den betragsgrö\ss ten Koeffizienten des Sinus auf
   dieser Stufe,
-\item $\ge\sigma$ ($u$) und $\ge\sigma$ ($f$): wie viele Koeffizienten von $u$
+\item mind.\ $\sigma$ ($u$) und mind.\ $\sigma$ ($f$): wie viele Koeffizienten von $u$
   bzw.\ $f$ betragsmä\ss ig mindestens $\sigma = 0{,}3$ sind. Genau diese
   behält die ideale Auswahl (Definition~\ref{def:ideale-auswahl}). Ihre Summe
   ist die Zahl $M$ aus dem vorigen Absatz.
@@ -2867,7 +3015,7 @@ Für jede Stufe zeigt die Tabelle (Code in Anhang~\ref{code:kap5-signal}):
 \begin{center}
 \begin{tabular}{lrrrr}
   \hline
-  Stufe & Anzahl & grö\ss ter Betrag ($u$) & $\ge\sigma$ ($u$) & $\ge\sigma$ ($f$)\\
+  Stufe & Anzahl & grö\ss ter Betrag ($u$) & mind.\ $\sigma$ ($u$) & mind.\ $\sigma$ ($f$)\\
   \hline
   $a_5$          &   $64$ & $5{,}4$    & $64$ & $64$\\
   $d_5$ (grob)   &   $64$ & $0{,}36$    & $32$ & $33$\\
@@ -2951,7 +3099,7 @@ $\tilde Y_m = \sigma\tilde Z_m$. Damit alle gelöscht werden, muss $T$ grö\ss e
 sein als der grö\ss te Rauschanteil
 $\max_{m=0,\dots,N-1}\lvert\sigma\tilde Z_m\rvert$. Ist $f\neq0$, darf $T$
 nicht viel grö\ss er sein, sonst gehen auch Koeffizienten mit gro\ss em
-Signalanteil verloren. $T$ soll also knapp über dem grö\ss ten Rauschanteil
+Signalanteil verloren. Die Schwelle $T$ soll also knapp über dem grö\ss ten Rauschanteil
 liegen \cite[Kap.~11.2.2]{mallat}. % S. 555--556, "Choice of Threshold"
 Dieses Maximum ist unbekannt. Für $N$ unabhängige Rauschanteile liegt es aber
 mit hoher Wahrscheinlichkeit knapp unter
@@ -3211,33 +3359,11 @@ bekannt ist, und beurteilen die realen Aufzeichnungen nach Augenschein.
 Ein EKG-Signal ist die Differenz elektrischer Potentiale an zwei Punkten des
 Körpers, die durch die Erregung des Herzmuskels entsteht
 \cite[Kap.~2.2]{gacek}. % S. 24--25
-Jeder Herzschlag erzeugt dieselbe Folge von Ausschlägen
-(Abbildung~\ref{fig:muster}): die P-Welle bei der Erregung der Vorhöfe, den
-QRS-Komplex bei der Erregung der Kammern und die T-Welle bei deren
-Repolarisation \cite[Abb.~2.1]{gacek}, % S. 24--25
+Die Ausschläge eines Herzschlags (Abbildung~\ref{fig:muster}) entstehen
+nacheinander: die P-Welle bei der Erregung der Vorhöfe, der QRS-Komplex bei
+der Erregung der Kammern und die T-Welle bei deren Repolarisation, also der
+Rückbildung ihrer Erregung \cite[Abb.~2.1]{gacek}, % S. 24--25
 \cite[Kap.~2.1]{rebstadt}. % S. 9
-
-\begin{figure}[htbp]
-  \centering
-  \begin{tikzpicture}[declare function={g(\x,\a,\m,\s)=\a*exp(-((\x-\m)/\s)^2/2);}]
-    \begin{axis}[width=0.8\textwidth, height=5cm, hide axis,
-        xmin=0, xmax=800, ymin=-0.5, ymax=1.45]
-      \draw[gray, dashed] (axis cs:0,0) -- (axis cs:800,0);
-      \addplot[uhh_blue, line width=0.8pt, domain=0:800, samples=600]
-        {g(x,0.15,130,22) + g(x,-0.12,275,8) + g(x,1.2,300,9)
-         + g(x,-0.25,322,9) + g(x,0.3,600,45) + g(x,0.06,740,15)};
-      \node[above, font=\footnotesize] at (axis cs:130,0.15) {P};
-      \node[below, font=\footnotesize] at (axis cs:272,-0.10) {Q};
-      \node[above, font=\footnotesize] at (axis cs:300,1.19) {R};
-      \node[below, font=\footnotesize] at (axis cs:323,-0.23) {S};
-      \node[above, font=\footnotesize] at (axis cs:600,0.30) {T};
-    \end{axis}
-  \end{tikzpicture}
-  \caption[Schematischer Herzschlag]{Schematischer Herzschlag mit P-, Q-, R-,
-  S- und T-Welle in Anlehnung an \cite[Abb.~2.2]{rebstadt}, Amplituden und
-  Dauern frei gewählt.}
-  \label{fig:muster}
-\end{figure}
 
 Ein gemessenes EKG enthält neben dem Signal des Herzens Störungen
 \cite[Abschn.~1]{castillo}. % S. 1
@@ -3529,7 +3655,7 @@ Elektrodenbewegung, Netzbrummen und Muskelrauschen aus
 Tabelle~\ref{tab:stoerungen} sind darin nicht enthalten.
 Es bezeichne $A$ die periodisierte DWT der Tiefe $J$ aus
 Abschnitt~\ref{sec:onb-invarianz} mit dem Filter \eqref{eq:db6-koeff} des
-Wavelets $\psi_6$ (Beispiel~\ref{bsp:db6}). $AY$ ist die Zerlegung des
+Wavelets $\psi_6$ (Beispiel~\ref{bsp:db6}). Der Vektor $AY$ ist die Zerlegung des 
 Signals in die Stufen, also die Approximation $a_J$ und die Details
 $d_J, \dots, d_1$:
 \[
@@ -3563,8 +3689,8 @@ $d_8$.
 Castillo et al.\ gehen in vier Schritten vor \cite[Abschn.~3]{castillo}. % S. 4, Schritte (1)--(4)
 Sie schreiben dabei $L$ für unser $J$ und $M$ für unser $J_S$:
 \begin{enumerate}
-\item $Y$ bis zur Tiefe $J$ zerlegen,
-\item $a_J$ durch den Nullvektor ersetzen,
+\item die Messwerte $Y$ bis zur Tiefe $J$ zerlegen,
+\item die Approximation $a_J$ durch den Nullvektor ersetzen,
 \item die Details $d_1, \dots, d_{J_S}$ schwellen, $J_S < J$,
 \item aus dem Nullvektor, den unveränderten $d_{J_S+1}, \dots, d_J$ und den
   geschwellten $d_1, \dots, d_{J_S}$ rekonstruieren.
@@ -3630,9 +3756,9 @@ $f_{\mathrm{Herz}} > 53/60\,\mathrm{Hz} \approx 0{,}88$\,Hz
 (Code in Anhang~\ref{anh:code-herzfrequenz}). Mit
 $F_{\max} = 180$\,Hz gilt:
 \begin{itemize}
-\item $f_c = 1$\,Hz wie bei Castillo et al.\ ergibt
+\item Die Grenze $f_c = 1$\,Hz wie bei Castillo et al.\ ergibt
   $J = \operatorname{int}[\log_2 180] = \operatorname{int}[7{,}49] = 7$ und
-  die Grenze $180/2^7 = 1{,}41$\,Hz $> 0{,}88$\,Hz. Die rechte Ungleichung in
+  die Grenze $180/2^7 = 1{,}41$\,Hz, also mehr als $0{,}88$\,Hz. Die rechte Ungleichung in
   \eqref{eq:j-bedingung} ist verletzt, und $a_7$ enthielte Anteile des EKG.
 \item Sörnmo und Laguna empfehlen eine Grenze etwas unter der langsamsten
   Herzfrequenz, etwa $f_c = 0{,}5$\,Hz, und warnen, dass bei zu hoher
@@ -3659,7 +3785,7 @@ Abschnitt~\ref{sec:test} vergleichen wir $J = 7, 8, 9$ am Test-EKG.
 
 \subsection{Anzahl $J_S$ der geschwellten Stufen}
 
-$J_S$ legt fest, wie viele der feinsten Stufen geschwellt werden: $d_1$ bis
+Der Parameter $J_S$ legt fest, wie viele der feinsten Stufen geschwellt werden: $d_1$ bis
 $d_{J_S}$ werden geschwellt, $d_{J_S+1}$ bis $d_J$ bleiben unverändert.
 Nach Satz~\ref{satz:rauschen-orthogonal} hat jeder Koeffizient von
 $\sigma AZ$ den Erwartungswert $0$ und die Varianz $\sigma^2$. 
@@ -4086,8 +4212,8 @@ Abbildung~\ref{fig:test} zeigt denselben Ausschnitt wie
 Abbildung~\ref{fig:testsignal}, nun $f$ und die Schätzung $\hat f$: Die Drift
 ist entfernt, und $\hat f$ folgt $f$ in allen vier Herzschlägen
 eng. Abbildung~\ref{fig:test-schlag} vergrö\ss ert einen Schlag: P-Welle,
-QRS-Komplex und T-Welle bleiben in Form und Lage erhalten. $\hat f$ ist nur
-leicht unruhiger als $f$. Etwa die Hälfte des Fehlers
+QRS-Komplex und T-Welle bleiben in Form und Lage erhalten. Die Schätzung $\hat f$ ist nur leicht unruhiger
+als $f$. Etwa die Hälfte des Fehlers
 $\norm{\hat f - f}^2 = 20{,}4$ ist Rauschen in den unveränderten Stufen $d_3$
 bis $d_8$. Seine erwartete Energie ist nach Abschnitt~\ref{sec:verfahren}
 $(2^{-2} - 2^{-8})\,\sigma^2 N \approx 0{,}246 \cdot 40{,}96 \approx 10{,}1$.
@@ -4122,13 +4248,13 @@ Der Code steht in Listing~\ref{lst:kap6-test} (Tabelle~\ref{tab:test}) und
 Listing~\ref{lst:kap6-test-abb} (Abbildungen) im Anhang.
 Aus Tabelle~\ref{tab:test} folgt:
 \begin{itemize}
-\item $J = 8$ ist deutlich besser als $J = 7$ und $J = 9$. Das bestätigt
+\item Die Tiefe $J = 8$ ist deutlich besser als $J = 7$ und $J = 9$. Das bestätigt
   \eqref{eq:j-bedingung}: Mit $J = 7$ wird ein Teil des EKG gelöscht, mit
   $J = 9$ bleibt Drift stehen.
 \item Das Thresholding von $d_1$ und $d_2$ senkt die Fehlerenergie gegenüber
   dem blo\ss en Entfernen der Drift von $51{,}1$ auf $20{,}4$, also auf zwei
   Fünftel.
-\item $J_S = 1$ ist deutlich schlechter, weil das Rauschen auf $d_2$
+\item Die Wahl $J_S = 1$ ist deutlich schlechter, weil das Rauschen auf $d_2$
   stehen bleibt. Auch $J_S = 3$ ist schlechter, weil das Schwellen von $d_3$
   mehr vom EKG entfernt als vom Rauschen. Da $A$ orthogonal ist, gilt
   \[
@@ -4338,7 +4464,7 @@ Die Ergebnisse haben folgende Grenzen.
   also vor allem in $d_2$ und $d_3$. Auf $d_3$ bleibt es unverändert stehen,
   und auf $d_2$ ist die aus $d_1$ geschätzte Schwelle womöglich zu klein.
   Das Muskelrauschen wird also nur unvollständig entfernt.
-\item $J_S = 2$ beruht auf der von Castillo et al.\ übertragenen Grenze
+\item Die Wahl $J_S = 2$ beruht auf der von Castillo et al.\ übertragenen Grenze
   $f_S = 31{,}25$\,Hz (Abschnitt~\ref{sec:verfahren}) und bestätigt sich am
   Test-EKG. Welches $J_S$ am besten ist, hängt aber vom Verhältnis von EKG
   und Rauschen auf $d_3$ ab: Bei $\sigma = 0{,}01$ und $0{,}05$\,mV ist

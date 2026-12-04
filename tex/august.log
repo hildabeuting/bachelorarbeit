@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.29)  15 NOV 2026 19:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.29)  4 DEC 2026 16:27
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -937,122 +937,271 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 LaTeX Font Info:    Trying to load font information for U+msb on input line 6.
  (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-) [1
+)
+Overfull \hbox (0.81548pt too wide) detected at line 21
+ []\T1/cmss/m/n/10.95 xxiii
+ []
 
 
+Overfull \hbox (0.66449pt too wide) detected at line 22
+ []\T1/cmss/m/n/10.95 xxiv
+ []
 
 
-])
-\tf@toc=\write5
-\openout5 = `august.toc'.
+Overfull \hbox (2.52223pt too wide) detected at line 23
+ []\T1/cmss/bx/n/10.95 xxvi
+ []
 
-Package babel Info: 'ngerman' activates 'german' shorthands.
-(babel)             Reported on input line 230.
- [2]
-chapter 1.
+
+Overfull \hbox (0.66449pt too wide) detected at line 24
+ []\T1/cmss/m/n/10.95 xxvi
+ []
+
+
+Overfull \hbox (3.23328pt too wide) detected at line 25
+ []\T1/cmss/m/n/10.95 xxvii
+ []
+
+
+Overfull \hbox (5.80206pt too wide) detected at line 26
+ []\T1/cmss/m/n/10.95 xxviii
+ []
+
+
+Overfull \hbox (5.80206pt too wide) detected at line 28
+ []\T1/cmss/m/n/10.95 xxxiii
+ []
+
+
+Overfull \hbox (8.03893pt too wide) detected at line 29
+ []\T1/cmss/bx/n/10.95 xxxvi
+ []
+
+
+Overfull \hbox (5.65108pt too wide) detected at line 30
+ []\T1/cmss/m/n/10.95 xxxvi
+ []
+
+
+Overfull \hbox (5.65108pt too wide) detected at line 35
+ []\T1/cmss/m/n/10.95 xxxix
+ []
+
 [1
 
 
 
 
 ]
+Overfull \hbox (2.67796pt too wide) detected at line 63
+ []\T1/cmss/bx/n/10.95 lxvii
+ []
+
+
+Overfull \hbox (5.51418pt too wide) detected at line 65
+ []\T1/cmss/bx/n/10.95 lxviii
+ []
+
+
+Overfull \hbox (3.38426pt too wide) detected at line 66
+ []\T1/cmss/m/n/10.95 lxviii
+ []
+
+
+Overfull \hbox (3.38426pt too wide) detected at line 67
+ []\T1/cmss/m/n/10.95 lxviii
+ []
+
+
+Overfull \hbox (0.81548pt too wide) detected at line 75
+ []\T1/cmss/m/n/10.95 lxxii
+ []
+
+
+Overfull \hbox (0.81548pt too wide) detected at line 76
+ []\T1/cmss/m/n/10.95 lxxii
+ []
+
+
+Overfull \hbox (0.81548pt too wide) detected at line 77
+ []\T1/cmss/m/n/10.95 lxxii
+ []
+
+
+Overfull \hbox (3.38426pt too wide) detected at line 78
+ []\T1/cmss/m/n/10.95 lxxiii
+ []
+
+
+Overfull \hbox (3.23328pt too wide) detected at line 79
+ []\T1/cmss/m/n/10.95 lxxiv
+ []
+
+
+Overfull \hbox (3.23328pt too wide) detected at line 80
+ []\T1/cmss/m/n/10.95 lxxiv
+ []
+
+
+Overfull \hbox (0.66449pt too wide) detected at line 81
+ []\T1/cmss/m/n/10.95 lxxv
+ []
+
+
+Overfull \hbox (0.66449pt too wide) detected at line 82
+ []\T1/cmss/m/n/10.95 lxxv
+ []
+
+
+Overfull \hbox (3.23328pt too wide) detected at line 83
+ []\T1/cmss/m/n/10.95 lxxvi
+ []
+
+
+Overfull \hbox (3.23328pt too wide) detected at line 84
+ []\T1/cmss/m/n/10.95 lxxvi
+ []
+
+
+Overfull \hbox (5.80206pt too wide) detected at line 85
+ []\T1/cmss/m/n/10.95 lxxvii
+ []
+
+
+Overfull \hbox (5.80206pt too wide) detected at line 86
+ []\T1/cmss/m/n/10.95 lxxvii
+ []
+
+
+Overfull \hbox (8.37085pt too wide) detected at line 87
+ []\T1/cmss/m/n/10.95 lxxviii
+ []
+
+
+Overfull \hbox (3.23328pt too wide) detected at line 88
+ []\T1/cmss/m/n/10.95 lxxix
+ []
+
+
+Overfull \hbox (5.35844pt too wide) detected at line 89
+ []\T1/cmss/bx/n/10.95 lxxxi
+ []
+
+)
+\tf@toc=\write5
+\openout5 = `august.toc'.
+
+Package babel Info: 'ngerman' activates 'german' shorthands.
+(babel)             Reported on input line 230.
+ [2] [3
+
+
+
+
+] [4
+
+
+
+
+{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
+chapter 1.
+[5
+
+
+] [6]
 chapter 2.
 
-Overfull \hbox (4.60658pt too wide) in paragraph at lines 343--349
+Overfull \hbox (4.60658pt too wide) in paragraph at lines 425--431
 []\T1/cmss/m/n/10.95 Ebenso sind der $\U/msb/m/n/10.95 R[]$ \T1/cmss/m/n/10.95 mit $\OMS/cmsy/m/n/10.95 h\OML/cmm/m/it/10.95 x; y\OMS/cmsy/m/n/10.95 i \OT1/cmr/m/n/10.95 := [][] \OML/cmm/m/it/10.95 x[]y[]$ \T1/cmss/m/n/10.95 und der Fol-gen-raum $\OML/cmm/m/it/10.95 `[]\OT1/cmr/m/n/10.95 (\U/msb/m/n/10.95 Z\OT1/cmr/m/n/10.95 )$ \T1/cmss/m/n/10.95 mit $\OMS/cmsy/m/n/10.95 h\OML/cmm/m/it/10.95 c; d\OMS/cmsy/m/n/10.95 i \OT1/cmr/m/n/10.95 := [][] \OML/cmm/m/it/10.95 c[] []$
  []
 
-[2
+[7
 
 
-] [3]
-Overfull \hbox (19.33934pt too wide) in paragraph at lines 523--526
+] [8]
+Overfull \hbox (19.33934pt too wide) in paragraph at lines 605--608
 []\T1/cmss/m/it/10.95 Ist $\OMS/cmsy/m/n/10.95 f\OML/cmm/m/it/10.95 g[]\OMS/cmsy/m/n/10.95 g[]$ \T1/cmss/m/it/10.95 ei-ne Or-tho-nor-mal-ba-sis des $\U/msb/m/n/10.95 R[]$\T1/cmss/m/it/10.95 , so sind die Ko-ef-fi-zi-en-ten $\OMS/cmsy/m/n/10.95 h\OML/cmm/m/it/10.95 Z; g[]\OMS/cmsy/m/n/10.95 i\OML/cmm/m/it/10.95 ; [] ; \OMS/cmsy/m/n/10.95 h\OML/cmm/m/it/10.95 Z; g[]\OMS/cmsy/m/n/10.95 i$
  []
 
 
-Overfull \hbox (22.59998pt too wide) in paragraph at lines 533--535
+Overfull \hbox (22.59998pt too wide) in paragraph at lines 615--617
 [][]\T1/cmss/bx/n/10.95 Definition 2.16 \T1/cmss/m/n/10.95 (Wei-ÿes Rau-schen, [[], Kap. 11.2.1])\T1/cmss/bx/n/10.95 . []\T1/cmss/m/n/10.95 Ein Zu-falls-vek-tor $\OML/cmm/m/it/10.95 W \OT1/cmr/m/n/10.95 = (\OML/cmm/m/it/10.95 W[]; [] ; W[]\OT1/cmr/m/n/10.95 )[]$
  []
 
-[4] [5]
+[9] [10]
 chapter 3.
-[6
+[11
 
 
-] [7]
-Overfull \hbox (0.71785pt too wide) in paragraph at lines 846--852
+] [12]
+Overfull \hbox (0.71785pt too wide) in paragraph at lines 928--934
 [][]\T1/cmss/bx/n/10.95 Bemerkung 3.6 \T1/cmss/m/n/10.95 (Be-deu-tung der bei-den Pa-ra-me-ter)\T1/cmss/bx/n/10.95 . []\T1/cmss/m/n/10.95 Ist $\OML/cmm/m/it/10.95  $ \T1/cmss/m/n/10.95 kom-pakt ge-tra-gen, so gilt $[] \OML/cmm/m/it/10.95  [] \OT1/cmr/m/n/10.95 =
  []
 
-[8]
+[13]
 PGFPlots: reading {abbildungen/kap3_fourier.dat}
- [9] [10]
-Package pgfplots info on input line 964: Using 'lua backend=false' for axis: ymode=log unsupported (yet).
-<abbildungen/kap3_cwt.png, id=374, 722.7pt x 433.62pt>
+ [14] [15]
+Package pgfplots info on input line 1046: Using 'lua backend=false' for axis: ymode=log unsupported (yet).
+<abbildungen/kap3_cwt.png, id=397, 722.7pt x 433.62pt>
 File: abbildungen/kap3_cwt.png Graphic file (type png)
 <use abbildungen/kap3_cwt.png>
-Package pdftex.def Info: abbildungen/kap3_cwt.png  used on input line 967.
+Package pdftex.def Info: abbildungen/kap3_cwt.png  used on input line 1049.
 (pdftex.def)             Requested size: 321.39647pt x 125.71349pt.
- [11 <./abbildungen/kap3_cwt.png>] [12]
+ [16 <./abbildungen/kap3_cwt.png>] [17] [18]
 
-Package pgfplots Warning: You have an axis with empty range (in direction y). Replacing it with a default range and clearing all plots. on input line 1169.
+Package pgfplots Warning: You have an axis with empty range (in direction y). Replacing it with a default range and clearing all plots. on input line 1269.
 
  [warning /pgfplots/warning/empty range cleared axis]
 
-Overfull \hbox (8.97989pt too wide) in paragraph at lines 1200--1204
+Overfull \hbox (8.97989pt too wide) in paragraph at lines 1300--1304
 \T1/cmss/m/n/10.95 Nochmalige Mit-te-lung lie-fert $\OML/cmm/m/it/10.95 P[]f \OT1/cmr/m/n/10.95 = (4[]5\OML/cmm/m/it/10.95 ;  \OT1/cmr/m/n/10.95 4[]5\OML/cmm/m/it/10.95 ;  \OT1/cmr/m/n/10.95 4[]5\OML/cmm/m/it/10.95 ;  \OT1/cmr/m/n/10.95 4[]5)$\T1/cmss/m/n/10.95 . Da-bei geht $\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 P[]f \OMS/cmsy/m/n/10.95 ^^@ \OML/cmm/m/it/10.95 P[]f\OT1/cmr/m/n/10.95 )(\OML/cmm/m/it/10.95 t\OT1/cmr/m/n/10.95 ) = \OMS/cmsy/m/n/10.95 ^^@\OT1/cmr/m/n/10.95 1[]5 \OML/cmm/m/it/10.95  [][][][]$
  []
 
-[13] [14]
-Overfull \hbox (2.85324pt too wide) in paragraph at lines 1220--1222
+
+Overfull \hbox (2.85324pt too wide) in paragraph at lines 1320--1322
 [][]\T1/cmss/bx/n/10.95 Definition 3.12 \T1/cmss/m/n/10.95 (Mul-tis-ka-len-ana-ly-se, [[], Kap. 5.1, (a)--(c)])\T1/cmss/bx/n/10.95 . []\T1/cmss/m/n/10.95 Ei-ne Mul-tis-ka-len-ana-ly-se (MSA)
  []
 
-[15] [16{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
-Overfull \hbox (1.60716pt too wide) in paragraph at lines 1384--1388
+[19] [20] [21]
+Overfull \hbox (1.60716pt too wide) in paragraph at lines 1484--1488
 []\T1/cmss/m/n/10.95 Da $\OMS/cmsy/m/n/10.95 f\OML/cmm/m/it/10.95 '[]\OMS/cmsy/m/n/10.95 g[]$ \T1/cmss/m/n/10.95 ei-ne Or-tho-nor-mal-ba-sis von $\OML/cmm/m/it/10.95 V[]$ \T1/cmss/m/n/10.95 ist, kon-ver-giert [] in $\OML/cmm/m/it/10.95 L[]\OT1/cmr/m/n/10.95 (\U/msb/m/n/10.95 R\OT1/cmr/m/n/10.95 )$\T1/cmss/m/n/10.95 , und es gilt $\OMS/cmsy/m/n/10.95 k\OML/cmm/m/it/10.95 P[]f\OMS/cmsy/m/n/10.95 k[] \OT1/cmr/m/n/10.95 =
  []
 
-[17] [18] [19] [20]
+[22] [23] [24] [25]
 chapter 4.
-[21
+[26
 
 
-] [22] [23]
-Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on input line 1870.
- [24]
-Overfull \hbox (11.39694pt too wide) in paragraph at lines 2002--2007
-[]\T1/cmss/m/n/10.95 Das Mo-ment $\OML/cmm/m/it/10.95 m \OT1/cmr/m/n/10.95 = 0$ \T1/cmss/m/n/10.95 ist die Zu-läs-sig-keits-be-din-gung aus Satz [][]3.2[][]. All-ge-mein ist $[][] \OML/cmm/m/it/10.95 q\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 t\OT1/cmr/m/n/10.95 ) \OML/cmm/m/it/10.95  []\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 t\OT1/cmr/m/n/10.95 ) \OML/cmm/m/it/10.95 dt \OT1/cmr/m/n/10.95 =
- []
-
-[25] [26]
+] [27] [28]
+Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on input line 1999.
+ [29] [30] [31]
 PGFPlots: reading {abbildungen/kap4_db2.dat}
 PGFPlots: reading {abbildungen/kap4_db2.dat}
+ [32]
 PGFPlots: reading {abbildungen/kap4_db6.dat}
 PGFPlots: reading {abbildungen/kap4_db6.dat}
- [27] [28] [29]
+ [33] [34] [35]
 chapter 5.
-[30
+[36
 
 
 ]
-Overfull \hbox (17.26706pt too wide) in paragraph at lines 2425--2427
+Overfull \hbox (17.26706pt too wide) in paragraph at lines 2573--2575
 []\T1/cmss/m/n/10.95 Ebenso lie-fert ei-ne Ma-trix $\OML/cmm/m/it/10.95 G \OMS/cmsy/m/n/10.95 2 \U/msb/m/n/10.95 R[]$ \T1/cmss/m/n/10.95 aus den $\OML/cmm/m/it/10.95 g[]$ \T1/cmss/m/n/10.95 die De-tails $\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 d[]; [] ; d[]\OT1/cmr/m/n/10.95 )[] = \OML/cmm/m/it/10.95 G \OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 a[]; [] ; a[]\OT1/cmr/m/n/10.95 )[]$\T1/cmss/m/n/10.95 . 
  []
 
-[31] [32]
+[37] [38]
 PGFPlots: reading {abbildungen/kap5_sinus.dat}
 PGFPlots: reading {abbildungen/kap5_sinus.dat}
- [33]
-Overfull \hbox (23.07758pt too wide) in paragraph at lines 2658--2663
+ [39]
+Overfull \hbox (23.07758pt too wide) in paragraph at lines 2806--2811
 \OML/cmm/m/it/10.95 d[] \OT1/cmr/m/n/10.95 = ([]\OML/cmm/m/it/10.95 ;  \OMS/cmsy/m/n/10.95 ^^@[]\OT1/cmr/m/n/10.95 )[]$\T1/cmss/m/n/10.95 , die zwei-te $\OML/cmm/m/it/10.95 a[] \OT1/cmr/m/n/10.95 = 9$ \T1/cmss/m/n/10.95 und $\OML/cmm/m/it/10.95 d[] \OT1/cmr/m/n/10.95 = \OMS/cmsy/m/n/10.95 ^^@\OT1/cmr/m/n/10.95 3$\T1/cmss/m/n/10.95 . Al-so ist $[] \OT1/cmr/m/n/10.95 = \OML/cmm/m/it/10.95 AY \OT1/cmr/m/n/10.95 = (\OML/cmm/m/it/10.95 a[];  d[];  d[];  d[]\OT1/cmr/m/n/10.95 )[] =
  []
 
-[34] [35]
+[40] [41]
 PGFPlots: reading {abbildungen/kap5_signal.dat}
 PGFPlots: reading {abbildungen/kap5_signal.dat}
- [36] [37]
+ [42] [43]
 PGFPlots: reading {abbildungen/kap5_koeffizienten.dat}
 
 NOTE: coordinate (nan,nan) has been dropped because it is unbounded (in y). (see also unbounded coords=jump). 
@@ -5156,7 +5305,7 @@ NOTE: coordinate (nan,nan) has been dropped because it is unbounded (in y). (see
 NOTE: coordinate (nan,nan) has been dropped because it is unbounded (in y). (see also unbounded coords=jump). 
 NOTE: coordinate (nan,nan) has been dropped because it is unbounded (in y). (see also unbounded coords=jump). 
 PGFPlots: reading {abbildungen/kap5_koeffizienten.dat}
-[38] [39]
+[44] [45]
 PGFPlots: reading {abbildungen/kap5_koeffizienten_Y.dat}
 
 NOTE: coordinate (nan,nan) has been dropped because it is unbounded (in y). (see also unbounded coords=jump). 
@@ -9267,46 +9416,46 @@ PGFPlots: reading {abbildungen/kap5_entrauscht.dat}
 PGFPlots: reading {abbildungen/kap5_entrauscht.dat}
 PGFPlots: reading {abbildungen/kap5_entrauscht.dat}
 PGFPlots: reading {abbildungen/kap5_entrauscht.dat}
-[40] [41] [42]
+[46] [47] [48]
 chapter 6.
-[43
+[49
 
 
-] [44]
+]
 PGFPlots: reading {abbildungen/kap6_datensaetze.dat}
 PGFPlots: reading {abbildungen/kap6_datensaetze.dat}
- [45] [46] [47]
+ [50] [51] [52] [53]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 3601.
+(hyperref)                removing `math shift' on input line 3727.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 3601.
+(hyperref)                removing `math shift' on input line 3727.
 
 
-Overfull \hbox (9.62889pt too wide) in paragraph at lines 3618--3623
+Overfull \hbox (9.62889pt too wide) in paragraph at lines 3744--3749
 \T1/cmss/m/n/10.95 wobei $[]$ auf die nächs-te gan-ze Zahl run-det [[], Ab-schn. 3.1.2, Gl. (9)], [[], Kap. 15.2.4].
  []
 
-[48]
-Overfull \hbox (2.0303pt too wide) detected at line 3647
+[54]
+Overfull \hbox (2.0303pt too wide) detected at line 3773
 \OML/cmm/m/it/10.95 J \OT1/cmr/m/n/10.95 = [][[][] 360] = 8 ([][] 360 \OMS/cmsy/m/n/10.95 ^^Y \OT1/cmr/m/n/10.95 8[]49)\OML/cmm/m/it/10.95 ;  \OT1/cmr/m/n/10.95 0[]3 []  \OML/cmm/m/it/10.95 <  [] [] \OMS/cmsy/m/n/10.95 ^^Y \OT1/cmr/m/n/10.95 0[]70 []  \OML/cmm/m/it/10.95 <  \OT1/cmr/m/n/10.95 0[]88 []\OML/cmm/m/it/10.95 ;
  []
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 3660.
+(hyperref)                removing `math shift' on input line 3786.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 3660.
+(hyperref)                removing `subscript' on input line 3786.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 3660.
+(hyperref)                removing `math shift' on input line 3786.
 
-[49] [50] [51]
+[55] [56] [57]
 PGFPlots: reading {abbildungen/kap6_test.dat}
 PGFPlots: reading {abbildungen/kap6_test.dat}
 PGFPlots: reading {abbildungen/kap6_test.dat}
@@ -24468,7 +24617,7 @@ NOTE: coordinate (nan,nan) has been dropped because it is unbounded (in y). (see
 NOTE: coordinate (nan,nan) has been dropped because it is unbounded (in y). (see also unbounded coords=jump). 
 NOTE: coordinate (nan,nan) has been dropped because it is unbounded (in y). (see also unbounded coords=jump). 
 NOTE: coordinate (nan,nan) has been dropped because it is unbounded (in y). (see also unbounded coords=jump). 
-[52] [53] [54] [55] [56]
+[58] [59] [60] [61] [62]
 PGFPlots: reading {abbildungen/kap6_test.dat}
 PGFPlots: reading {abbildungen/kap6_test.dat}
 PGFPlots: reading {abbildungen/kap6_test.dat}
@@ -24482,50 +24631,50 @@ PGFPlots: reading {abbildungen/kap6_vergleich.dat}
 PGFPlots: reading {abbildungen/kap6_vergleich.dat}
 PGFPlots: reading {abbildungen/kap6_vergleich.dat}
 PGFPlots: reading {abbildungen/kap6_vergleich.dat}
- [57] [58] [59] [60]
+ [63] [64] [65] [66]
 chapter 7.
-[61
+[67
 
 
 ]
 chapter A.
-[62
+[68
 
 
-] [63] [64]
+] [69] [70]
 chapter B.
-(./code/kap3_cwt.py) (./code/kap4_daubechies.py [65
+(./code/kap3_cwt.py) (./code/kap4_daubechies.py [71
 
 
-]) (./code/kap5_sinus.py) [66] (./code/kap5_signal.py) (./code/kap5_koeffizienten.py) [67] (./code/kap5_koeffizienten_Y.py) (./code/kap5_entrauscht.py [68]) (./code/kap6_verfahren.py) [69] (./code/kap6_datensaetze.py) (./code/kap6_herzfrequenz.py) [70] (./code/kap6_vergleich.py)
-Overfull \hbox (29.92099pt too wide) in paragraph at lines 4776--4781
+]) (./code/kap5_sinus.py) [72] (./code/kap5_signal.py) (./code/kap5_koeffizienten.py) [73] (./code/kap5_koeffizienten_Y.py) (./code/kap5_entrauscht.py [74]) (./code/kap6_verfahren.py) [75] (./code/kap6_datensaetze.py) (./code/kap6_herzfrequenz.py) [76] (./code/kap6_vergleich.py)
+Overfull \hbox (29.92099pt too wide) in paragraph at lines 4902--4907
 \T1/cmss/m/n/10.95 [[]] aus dem Pa-ket Neu-ro-Kit2 [[]] (Ver-si-on $\OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 3\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 0$\T1/cmss/m/n/10.95 ) und spei-chert es in \T1/cmtt/m/n/10.95 data/testekg.dat\T1/cmss/m/n/10.95 .
  []
 
-(./code/kap6_testekg.py [71]) (./code/kap6_test.py [72]) (./code/kap6_test_abb.py [73]) (./august.bbl [74]
+(./code/kap6_testekg.py [77]) (./code/kap6_test.py [78]) (./code/kap6_test_abb.py [79]) (./august.bbl [80]
 chapter without number
-[75
+[81
 
 
-]) [76] (./august.aux)
+]) [82] (./august.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2020/03/25>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 47647 strings out of 467525
- 1068991 string characters out of 5418982
- 3689982 words of memory out of 5000000
- 75157 multiletter control sequences out of 15000+600000
+ 47655 strings out of 467525
+ 1069262 string characters out of 5418982
+ 3690492 words of memory out of 5000000
+ 75159 multiletter control sequences out of 15000+600000
  657534 words of font info for 116 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  108i,19n,107p,11270b,3041s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msam7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfsi1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfss0800.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfss0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfss1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfss1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfss1200.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfss1440.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfss1728.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfsx1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfsx1200.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfsx1440.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfsx1728.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfsx2074.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sftt0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sftt1095.pfb>
-Output written on august.pdf (79 pages, 1790220 bytes).
+Output written on august.pdf (83 pages, 1797501 bytes).
 PDF statistics:
- 2454 PDF objects out of 2487 (max. 8388607)
- 2187 compressed objects within 22 object streams
- 714 named destinations out of 1000 (max. 500000)
+ 2483 PDF objects out of 2487 (max. 8388607)
+ 2211 compressed objects within 23 object streams
+ 720 named destinations out of 1000 (max. 500000)
  533 words of extra memory for PDF output out of 10000 (max. 10000000)
 

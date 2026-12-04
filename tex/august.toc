@@ -1,90 +1,90 @@
 \babel@toc {ngerman}{}\relax 
 \babel@toc {ngerman}{}\relax 
 \babel@toc {ngerman}{}\relax 
-\contentsline {chapter}{\numberline {1}Einleitung}{1}{chapter.1}%
-\contentsline {chapter}{\numberline {2}Mathematische Grundlagen}{2}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Der Hilbertraum $L^2(\mathbb {R})$ und Orthonormalbasen}{2}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Unitäre Operatoren}{3}{section.2.2}%
-\contentsline {section}{\numberline {2.3}Fourier-Transformation}{4}{section.2.3}%
-\contentsline {section}{\numberline {2.4}Grundbegriffe der Wahrscheinlichkeitsrechnung}{4}{section.2.4}%
-\contentsline {chapter}{\numberline {3}Von der kontinuierlichen Wavelet-Transformation zur Multiskalenanalyse}{6}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Die kontinuierliche Wavelet-Transformation}{6}{section.3.1}%
-\contentsline {subsection}{\numberline {3.1.1}Wavelets und die Zulässigkeitsbedingung}{6}{subsection.3.1.1}%
-\contentsline {subsection}{\numberline {3.1.2}Die Wavelet-Familie und die Transformation}{8}{subsection.3.1.2}%
-\contentsline {paragraph}{\nonumberline Fourier-Transformierte.}{9}{paragraph*.6}%
-\contentsline {paragraph}{\nonumberline Wavelet-Transformierte.}{11}{paragraph*.8}%
-\contentsline {subsection}{\numberline {3.1.3}Die Plancherel-Formel}{11}{subsection.3.1.3}%
-\contentsline {section}{\numberline {3.2}Das dyadische Gitter und die Multiskalenanalyse}{12}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Skalierungsfunktion und Orthonormalbasis der Räume $V_j$}{16}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}Die Orthonormalbasis auf allen Skalen}{16}{subsection.3.3.1}%
-\contentsline {subsection}{\numberline {3.3.2}Die Approximationsoperatoren}{17}{subsection.3.3.2}%
-\contentsline {section}{\numberline {3.4}Detailräume $W_j$ und die Zerlegung von $L^2(\mathbb {R})$}{18}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Die Wavelet-Basis}{19}{subsection.3.4.1}%
-\contentsline {chapter}{\numberline {4}Konstruktion der diskreten Wavelet-Transformation}{21}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Die Skalierungsgleichung}{21}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Filterkoeffizienten: Tiefpass und Hochpass}{22}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Der Mallat-Algorithmus}{23}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Daubechies-Wavelets}{25}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Die Filter im Frequenzbereich}{28}{section.4.5}%
-\contentsline {chapter}{\numberline {5}Entrauschung durch Thresholding}{30}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Rauschmodell und diskrete Wavelet-Transformation}{30}{section.5.1}%
-\contentsline {paragraph}{\nonumberline Das Modell.}{30}{paragraph*.17}%
-\contentsline {paragraph}{\nonumberline Die DWT eines endlichen Signals.}{31}{paragraph*.18}%
-\contentsline {paragraph}{\nonumberline Die DWT als orthogonale Matrix.}{32}{paragraph*.19}%
-\contentsline {paragraph}{\nonumberline Was mit dem Rauschen geschieht.}{32}{paragraph*.20}%
-\contentsline {section}{\numberline {5.2}Diagonale Schätzer und Thresholding}{33}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Die Wahl der Schwelle}{38}{section.5.3}%
-\contentsline {section}{\numberline {5.4}Schätzung der Rauschstärke}{39}{section.5.4}%
-\contentsline {paragraph}{\nonumberline Das vollständige Verfahren.}{40}{paragraph*.26}%
-\contentsline {chapter}{\numberline {6}Anwendung: Entrauschung von EKG-Signalen}{43}{chapter.6}%
-\contentsline {section}{\numberline {6.1}EKG-Signale und ihre Störquellen}{43}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Die Datensätze}{44}{section.6.2}%
-\contentsline {paragraph}{\nonumberline Aufzeichnung und Digitalisierung.}{44}{paragraph*.31}%
-\contentsline {paragraph}{\nonumberline Annotationen.}{44}{paragraph*.32}%
-\contentsline {paragraph}{\nonumberline Datensätze 100 und 103.}{45}{paragraph*.33}%
-\contentsline {paragraph}{\nonumberline Länge.}{45}{paragraph*.35}%
-\contentsline {section}{\numberline {6.3}Skalen als Frequenzbänder}{46}{section.6.3}%
-\contentsline {paragraph}{\nonumberline Höchste Frequenz.}{46}{paragraph*.36}%
-\contentsline {paragraph}{\nonumberline Halbierung des Bandes.}{46}{paragraph*.37}%
-\contentsline {paragraph}{\nonumberline Unsere Daten.}{46}{paragraph*.38}%
-\contentsline {section}{\numberline {6.4}Das Verfahren}{47}{section.6.4}%
-\contentsline {subsection}{\numberline {6.4.1}Modell und Ein-Schritt-Verfahren}{47}{subsection.6.4.1}%
-\contentsline {subsection}{\numberline {6.4.2}Tiefe $J$ für die Drift}{48}{subsection.6.4.2}%
-\contentsline {paragraph}{\nonumberline Unsere Daten.}{49}{paragraph*.40}%
-\contentsline {subsection}{\numberline {6.4.3}Anzahl $J_S$ der geschwellten Stufen}{49}{subsection.6.4.3}%
-\contentsline {subsection}{\numberline {6.4.4}Schwelle}{50}{subsection.6.4.4}%
-\contentsline {paragraph}{\nonumberline Zusammenfassung.}{50}{paragraph*.41}%
-\contentsline {section}{\numberline {6.5}Test an einem künstlichen EKG}{51}{section.6.5}%
-\contentsline {paragraph}{\nonumberline Gütema\ss .}{52}{paragraph*.43}%
-\contentsline {paragraph}{\nonumberline Ergebnis.}{52}{paragraph*.50}%
-\contentsline {paragraph}{\nonumberline Kleinere Schwelle auf $d_3$.}{56}{paragraph*.51}%
-\contentsline {section}{\numberline {6.6}Anwendung auf die Datensätze 100 und 103}{57}{section.6.6}%
-\contentsline {section}{\numberline {6.7}Diskussion}{59}{section.6.7}%
-\contentsline {chapter}{\numberline {7}Fazit}{61}{chapter.7}%
+\contentsline {chapter}{\numberline {1}Einleitung}{v}{chapter.1}%
+\contentsline {chapter}{\numberline {2}Mathematische Grundlagen}{vii}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Der Hilbertraum $L^2(\mathbb {R})$ und Orthonormalbasen}{vii}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Unitäre Operatoren}{viii}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Fourier-Transformation}{ix}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Grundbegriffe der Wahrscheinlichkeitsrechnung}{ix}{section.2.4}%
+\contentsline {chapter}{\numberline {3}Von der kontinuierlichen Wavelet-Transformation zur Multiskalenanalyse}{xi}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Die kontinuierliche Wavelet-Transformation}{xi}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Wavelets und die Zulässigkeitsbedingung}{xi}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Die Wavelet-Familie und die Transformation}{xiii}{subsection.3.1.2}%
+\contentsline {paragraph}{\nonumberline Fourier-Transformierte.}{xiv}{paragraph*.9}%
+\contentsline {paragraph}{\nonumberline Wavelet-Transformierte.}{xvi}{paragraph*.11}%
+\contentsline {subsection}{\numberline {3.1.3}Die Plancherel-Formel}{xvi}{subsection.3.1.3}%
+\contentsline {section}{\numberline {3.2}Das dyadische Gitter und die Multiskalenanalyse}{xvii}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Skalierungsfunktion und Orthonormalbasis der Räume $V_j$}{xxi}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Die Orthonormalbasis auf allen Skalen}{xxi}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Die Approximationsoperatoren}{xxii}{subsection.3.3.2}%
+\contentsline {section}{\numberline {3.4}Detailräume $W_j$ und die Zerlegung von $L^2(\mathbb {R})$}{xxiii}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Die Wavelet-Basis}{xxiv}{subsection.3.4.1}%
+\contentsline {chapter}{\numberline {4}Konstruktion der diskreten Wavelet-Transformation}{xxvi}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Die Skalierungsgleichung}{xxvi}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Filterkoeffizienten: Tiefpass und Hochpass}{xxvii}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Der Mallat-Algorithmus}{xxviii}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Daubechies-Wavelets}{xxx}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Die Filter im Frequenzbereich}{xxxiii}{section.4.5}%
+\contentsline {chapter}{\numberline {5}Entrauschung durch Thresholding}{xxxvi}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Rauschmodell und diskrete Wavelet-Transformation}{xxxvi}{section.5.1}%
+\contentsline {paragraph}{\nonumberline Das Modell.}{xxxvi}{paragraph*.20}%
+\contentsline {paragraph}{\nonumberline Die DWT eines endlichen Signals.}{xxxvii}{paragraph*.21}%
+\contentsline {paragraph}{\nonumberline Die DWT als orthogonale Matrix.}{xxxviii}{paragraph*.22}%
+\contentsline {paragraph}{\nonumberline Was mit dem Rauschen geschieht.}{xxxviii}{paragraph*.23}%
+\contentsline {section}{\numberline {5.2}Diagonale Schätzer und Thresholding}{xxxix}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Die Wahl der Schwelle}{xliv}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Schätzung der Rauschstärke}{xlv}{section.5.4}%
+\contentsline {paragraph}{\nonumberline Das vollständige Verfahren.}{xlvi}{paragraph*.29}%
+\contentsline {chapter}{\numberline {6}Anwendung: Entrauschung von EKG-Signalen}{xlix}{chapter.6}%
+\contentsline {section}{\numberline {6.1}EKG-Signale und ihre Störquellen}{xlix}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Die Datensätze}{l}{section.6.2}%
+\contentsline {paragraph}{\nonumberline Aufzeichnung und Digitalisierung.}{l}{paragraph*.33}%
+\contentsline {paragraph}{\nonumberline Annotationen.}{l}{paragraph*.34}%
+\contentsline {paragraph}{\nonumberline Datensätze 100 und 103.}{l}{paragraph*.35}%
+\contentsline {paragraph}{\nonumberline Länge.}{li}{paragraph*.37}%
+\contentsline {section}{\numberline {6.3}Skalen als Frequenzbänder}{li}{section.6.3}%
+\contentsline {paragraph}{\nonumberline Höchste Frequenz.}{li}{paragraph*.38}%
+\contentsline {paragraph}{\nonumberline Halbierung des Bandes.}{lii}{paragraph*.39}%
+\contentsline {paragraph}{\nonumberline Unsere Daten.}{lii}{paragraph*.40}%
+\contentsline {section}{\numberline {6.4}Das Verfahren}{lii}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}Modell und Ein-Schritt-Verfahren}{liii}{subsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.4.2}Tiefe $J$ für die Drift}{liv}{subsection.6.4.2}%
+\contentsline {paragraph}{\nonumberline Unsere Daten.}{lv}{paragraph*.42}%
+\contentsline {subsection}{\numberline {6.4.3}Anzahl $J_S$ der geschwellten Stufen}{lv}{subsection.6.4.3}%
+\contentsline {subsection}{\numberline {6.4.4}Schwelle}{lvi}{subsection.6.4.4}%
+\contentsline {paragraph}{\nonumberline Zusammenfassung.}{lvi}{paragraph*.43}%
+\contentsline {section}{\numberline {6.5}Test an einem künstlichen EKG}{lvii}{section.6.5}%
+\contentsline {paragraph}{\nonumberline Gütema\ss .}{lviii}{paragraph*.45}%
+\contentsline {paragraph}{\nonumberline Ergebnis.}{lviii}{paragraph*.52}%
+\contentsline {paragraph}{\nonumberline Kleinere Schwelle auf $d_3$.}{lxii}{paragraph*.53}%
+\contentsline {section}{\numberline {6.6}Anwendung auf die Datensätze 100 und 103}{lxiii}{section.6.6}%
+\contentsline {section}{\numberline {6.7}Diskussion}{lxv}{section.6.7}%
+\contentsline {chapter}{\numberline {7}Fazit}{lxvii}{chapter.7}%
 \def \@chapapp {\appendixname }
-\contentsline {chapter}{\numberline {A}Ergänzende Rechnungen}{62}{appendix.A}%
-\contentsline {section}{\numberline {A.1}Zulässigkeitskonstante des Haar-Wavelets}{62}{section.A.1}%
-\contentsline {section}{\numberline {A.2}Fourier-Transformierte des Testsignals}{62}{section.A.2}%
-\contentsline {paragraph}{\nonumberline Die langsame Komponente.}{62}{paragraph*.55}%
-\contentsline {paragraph}{\nonumberline Die schnelle Komponente.}{63}{paragraph*.56}%
-\contentsline {paragraph}{\nonumberline Ergebnis.}{63}{paragraph*.57}%
-\contentsline {section}{\numberline {A.3}Stammfunktion des Testsignals}{63}{section.A.3}%
-\contentsline {chapter}{\numberline {B}Python-Code}{65}{appendix.B}%
-\contentsline {section}{\numberline {B.1}Kontinuierliche Wavelet-Transformation}{65}{section.B.1}%
-\contentsline {section}{\numberline {B.2}Daubechies-Wavelets}{65}{section.B.2}%
-\contentsline {section}{\numberline {B.3}Entrauschung durch Thresholding}{66}{section.B.3}%
-\contentsline {subsection}{\numberline {B.3.1}Verrauschter Sinus}{66}{subsection.B.3.1}%
-\contentsline {subsection}{\numberline {B.3.2}Sinus mit Spitzen}{66}{subsection.B.3.2}%
-\contentsline {subsection}{\numberline {B.3.3}Detailkoeffizienten des Testsignals}{67}{subsection.B.3.3}%
-\contentsline {subsection}{\numberline {B.3.4}Detailkoeffizienten der Messwerte}{68}{subsection.B.3.4}%
-\contentsline {subsection}{\numberline {B.3.5}Entrauschtes Testsignal}{68}{subsection.B.3.5}%
-\contentsline {section}{\numberline {B.4}Entrauschung von EKG-Signalen}{69}{section.B.4}%
-\contentsline {subsection}{\numberline {B.4.1}Verfahren}{69}{subsection.B.4.1}%
-\contentsline {subsection}{\numberline {B.4.2}Datensätze}{70}{subsection.B.4.2}%
-\contentsline {subsection}{\numberline {B.4.3}Annotationen}{70}{subsection.B.4.3}%
-\contentsline {subsection}{\numberline {B.4.4}Entrauschte Datensätze}{71}{subsection.B.4.4}%
-\contentsline {subsection}{\numberline {B.4.5}Test-EKG}{71}{subsection.B.4.5}%
-\contentsline {subsection}{\numberline {B.4.6}Test}{72}{subsection.B.4.6}%
-\contentsline {subsection}{\numberline {B.4.7}Abbildungen zum Test}{73}{subsection.B.4.7}%
-\contentsline {chapter}{\nonumberline Literaturverzeichnis}{75}{chapter*.58}%
+\contentsline {chapter}{\numberline {A}Ergänzende Rechnungen}{lxviii}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Zulässigkeitskonstante des Haar-Wavelets}{lxviii}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Fourier-Transformierte des Testsignals}{lxviii}{section.A.2}%
+\contentsline {paragraph}{\nonumberline Die langsame Komponente.}{lxviii}{paragraph*.57}%
+\contentsline {paragraph}{\nonumberline Die schnelle Komponente.}{lxix}{paragraph*.58}%
+\contentsline {paragraph}{\nonumberline Ergebnis.}{lxix}{paragraph*.59}%
+\contentsline {section}{\numberline {A.3}Stammfunktion des Testsignals}{lxix}{section.A.3}%
+\contentsline {chapter}{\numberline {B}Python-Code}{lxxi}{appendix.B}%
+\contentsline {section}{\numberline {B.1}Kontinuierliche Wavelet-Transformation}{lxxi}{section.B.1}%
+\contentsline {section}{\numberline {B.2}Daubechies-Wavelets}{lxxi}{section.B.2}%
+\contentsline {section}{\numberline {B.3}Entrauschung durch Thresholding}{lxxii}{section.B.3}%
+\contentsline {subsection}{\numberline {B.3.1}Verrauschter Sinus}{lxxii}{subsection.B.3.1}%
+\contentsline {subsection}{\numberline {B.3.2}Sinus mit Spitzen}{lxxii}{subsection.B.3.2}%
+\contentsline {subsection}{\numberline {B.3.3}Detailkoeffizienten des Testsignals}{lxxiii}{subsection.B.3.3}%
+\contentsline {subsection}{\numberline {B.3.4}Detailkoeffizienten der Messwerte}{lxxiv}{subsection.B.3.4}%
+\contentsline {subsection}{\numberline {B.3.5}Entrauschtes Testsignal}{lxxiv}{subsection.B.3.5}%
+\contentsline {section}{\numberline {B.4}Entrauschung von EKG-Signalen}{lxxv}{section.B.4}%
+\contentsline {subsection}{\numberline {B.4.1}Verfahren}{lxxv}{subsection.B.4.1}%
+\contentsline {subsection}{\numberline {B.4.2}Datensätze}{lxxvi}{subsection.B.4.2}%
+\contentsline {subsection}{\numberline {B.4.3}Annotationen}{lxxvi}{subsection.B.4.3}%
+\contentsline {subsection}{\numberline {B.4.4}Entrauschte Datensätze}{lxxvii}{subsection.B.4.4}%
+\contentsline {subsection}{\numberline {B.4.5}Test-EKG}{lxxvii}{subsection.B.4.5}%
+\contentsline {subsection}{\numberline {B.4.6}Test}{lxxviii}{subsection.B.4.6}%
+\contentsline {subsection}{\numberline {B.4.7}Abbildungen zum Test}{lxxix}{subsection.B.4.7}%
+\contentsline {chapter}{\nonumberline Literaturverzeichnis}{lxxxi}{chapter*.60}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 
