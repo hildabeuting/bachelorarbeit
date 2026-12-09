@@ -2349,8 +2349,9 @@ Stufen, mit der wir die Parameter des Verfahrens wählen.
 
 \begin{Definition}[Fourier-Filter, {\cite[Gl.~(2.2.24)]{lmr}}] % S. 121, dort nur H, G analog wie im Beweis von Korollar 2.2.12 (S. 123--124)
 \label{def:fourier-filter}
-Seien $(h_k)$ und $(g_k)$ die Filter aus Abschnitt~\ref{sec:filter} mit
-$\sum_k\lvert h_k\rvert<\infty$. Die $2\pi$-periodischen Funktionen
+Sei $(h_k)$ die Skalierungsfolge einer MSA (Satz~\ref{satz:skalierungsgleichung})
+mit $\sum_k\lvert h_k\rvert<\infty$ und $(g_k)$ die zugehörige Hochpassfolge
+\eqref{eq:g-aus-h}. Die $2\pi$-periodischen Funktionen
 \begin{equation}
 \label{eq:symbol-H}
   H(\omega) \;:=\; \frac{1}{\sqrt2}\sum_{k\in\Z} h_k\,e^{-ik\omega},
@@ -2376,7 +2377,8 @@ $e^{i\pi n} = (-1)^n$ bei jedem Schritt das Vorzeichen.
 
 \begin{Satz}[vgl.\ {\cite[Satz~2.2.9, Korollar~2.2.12]{lmr}}] % S. 121, 123--124. Korollar 2.2.12 sagt das für psi-Dach, die Formel für G steht im Beweis (S. 124) mit derselben Konvention e^{-ik omega}. In Kap. 2.4 (S. 168, 174) nutzt LMR e^{+ik omega}
 \label{satz:qmf}
-Für alle $\omega\in\R$ gilt
+Seien $H$ und $G$ die Fourier-Filter aus Definition~\ref{def:fourier-filter}
+zur Skalierungsfolge $(h_k)$ einer MSA. Dann gilt für alle $\omega\in\R$
 \begin{equation}
 \label{eq:qmf}
   H(0) = 1, \qquad
@@ -2462,11 +2464,15 @@ Ziel dieses Kapitels ist, aus verrauschten Messwerten das ursprüngliche Signal
 möglichst genau zurückzugewinnen. Dafür verwenden wir die diskrete
 Wavelet-Transformation aus Kapitel~\ref{chapter:dwt}. Die Idee: Eine geeignet
 gewählte Orthonormalbasis stellt das Signal mit wenigen Koeffizienten dar
-\cite[Kap.~11.3]{mallat}, % S. 562
-während sich das Rauschen gleichmä\ss ig auf alle Koeffizienten verteilt
+\cite[Kap.~11.3]{mallat}. % S. 562
+Das Rauschen verteilt sich dagegen gleichmä\ss ig auf alle Koeffizienten
 \cite[Kap.~11.2.1]{mallat}. % S. 548--549
-Setzt man die kleinen Koeffizienten auf null, verschwindet vor allem Rauschen,
-während gro\ss e Waveletkoeffizienten und damit scharfe Kanten erhalten bleiben
+In jedem Koeffizienten ist es normalverteilt mit Erwartungswert $0$ und
+Standardabweichung $\sigma$ und liegt damit meist in der Grö\ss enordnung von
+$\sigma$. Die gro\ss en Koeffizienten gehören also zum Signal, etwa zu scharfen
+Kanten. Seine übrigen Koeffizienten sind fast null. Setzt man die
+kleinen Koeffizienten auf null, entfernt man also vor allem Rauschen. Die
+gro\ss en Koeffizienten bleiben erhalten und mit ihnen die Kanten des Signals
 \cite[Kap.~11.3.1]{mallat}. % S. 563
 Donoho und Johnstone haben gezeigt, dass dieses einfache Thresholding fast
 optimale Schätzer liefert \cite[Kap.~11.2]{mallat}. % S. 548, Satz 11.7 S. 553
@@ -3591,12 +3597,14 @@ an der Grenze $\lvert H(\pi/2)\rvert = \lvert G(\pi/2)\rvert = 1/\sqrt2$:
 Eine Frequenz genau auf einer Bandgrenze verteilt ihre Energie je zur Hälfte
 auf beide benachbarten Stufen, Frequenzen nahe der Grenze auf beide.
 
-\paragraph{Unsere Daten.}
+\paragraph{Tiefe der Zerlegung.}
 Die Tiefe $J$ ist die Anzahl der Stufen. Sie ist eine positive ganze Zahl mit
 $J \le \log_2 N$ \cite[Abschn.~3.1.2]{castillo}, % S. 4: "not greater than log2(L_s)"
-bei uns also $J \le \log_2 2^{19} = 19$. Wir verwenden $J = 8$
-(Abschnitt~\ref{sec:tiefe-J}). Mit $F_{\max} = 360\,\mathrm{Hz}/2 = 180$\,Hz
-ergibt \eqref{eq:frequenzbaender} Tabelle~\ref{tab:baender}.
+bei uns also $J \le \log_2 2^{19} = 19$. Wir verwenden $J = 8$, weil dann die
+Approximation $a_8$ die Basisliniendrift enthält, aber nicht die
+Herzfrequenz. Die genaue Begründung folgt in Abschnitt~\ref{sec:tiefe-J}. Mit
+$F_{\max} = 360\,\mathrm{Hz}/2 = 180$\,Hz ergibt \eqref{eq:frequenzbaender}
+Tabelle~\ref{tab:baender}.
 
 \begin{table}[htbp]
   \centering
@@ -4001,11 +4009,14 @@ unruhig, die R-Zacken bleiben aber erkennbar.
 \paragraph{Gütema\ss.}
 Als Gütema\ss{} dient die Fehlerenergie $\norm{\hat f - f}^2$ aus
 Definition~\ref{def:risiko}, wobei $\hat f$ das Ergebnis des Verfahrens aus
-Definition~\ref{def:verfahren} für die Messung $Y$ ist. Sie hängt von der
-Realisierung $Z$ ab, wegen der gro\ss en Länge $N$ aber kaum: Für $10$
-verschiedene Realisierungen weichen alle Werte in Tabelle~\ref{tab:test}
-um höchstens $2{,}2\,\%$ von denen für unser $Z$ ab (eigene Rechnung, Code
-in Anhang~\ref{anh:code-test}).
+Definition~\ref{def:verfahren} für die Messung $Y$ ist.
+\footnote{Nach \eqref{eq:modell-ekg} enthält $Y$ die Realisierung $Z$ des
+Rauschens. Deshalb ist auch die Fehlerenergie zufällig.
+Tabelle~\ref{tab:test} gibt ihren Wert für eine feste Realisierung an. Für
+$10$ verschiedene Realisierungen weichen alle Werte um höchstens $2{,}2\,\%$
+davon ab (Code in Anhang~\ref{anh:code-test}). Das liegt an der gro\ss en
+Länge $N$. Die Fehlerenergie ist eine Summe über viele Koeffizienten, deren
+zufällige Schwankungen sich weitgehend ausgleichen.}
 
 \begin{table}[htbp]
   \centering
@@ -4212,44 +4223,39 @@ in Anhang~\ref{anh:code-test}).
 \end{figure}
 
 \paragraph{Ergebnis.}
-Abbildung~\ref{fig:test} zeigt denselben Ausschnitt wie
-Abbildung~\ref{fig:testsignal}, nun $f$ und die Schätzung $\hat f$: Die Drift
-ist entfernt, und $\hat f$ folgt $f$ in allen vier Herzschlägen
-eng. Abbildung~\ref{fig:test-schlag} vergrö\ss ert einen Schlag: P-Welle,
-QRS-Komplex und T-Welle bleiben in Form und Lage erhalten. Die Schätzung $\hat f$ ist nur leicht unruhiger
-als $f$. Etwa die Hälfte des Fehlers
-$\norm{\hat f - f}^2 = 20{,}4$ ist Rauschen in den unveränderten Stufen $d_3$
-bis $d_8$. Seine erwartete Energie ist nach Abschnitt~\ref{sec:verfahren}
+Abbildung~\ref{fig:test} zeigt $f$ und die Schätzung $\hat f$ im selben
+Ausschnitt wie Abbildung~\ref{fig:testsignal}. Die Drift ist entfernt, und
+$\hat f$ folgt $f$ in allen vier Herzschlägen eng. Abbildung~\ref{fig:test-schlag} vergrö\ss ert einen Schlag: P-Welle,
+QRS-Komplex und T-Welle bleiben in Form und Lage erhalten. Die Schätzung
+$\hat f$ ist nur leicht unruhiger als $f$.
+
+Der Fehler $\norm{\hat f - f}^2 = 20{,}4$ setzt sich aus drei Teilen zusammen.
+Etwa $10{,}1$ ist Rauschen in den unveränderten Stufen $d_3$ bis $d_8$. So
+gro\ss{} ist nach Abschnitt~\ref{sec:verfahren} seine erwartete Energie
 $(2^{-2} - 2^{-8})\,\sigma^2 N \approx 0{,}246 \cdot 40{,}96 \approx 10{,}1$.
-Fehler, die das Thresholding selbst erzeugt, entstehen dort, wo $f$ gro\ss e
-Koeffizienten hat: Jeder geänderte Koeffizient $\scal{f}{\psi_{j,m}}$
-hinterlässt im Fehler ein kurzes Wavelet $\psi_{j,m}$
-\cite[Kap.~11.3.1]{mallat}. % S. 566; Absatz "Translation Invariance": "setting a coefficient ... to zero ... introduces oscillations"
-Auf $d_1$ und $d_2$ hat $f$ aber kaum solche Koeffizienten.
+Weitere $8{,}5$ entstehen durch das Nullsetzen von $a_8$, das neben der Drift
+auch den Anteil von $f$ auf dieser Stufe löscht. Der kleine Rest entsteht beim
+Thresholding von $d_1$ und $d_2$. Dort bleibt
+etwas Rauschen, das über der Schwelle liegt, stehen und der geringe Anteil von $f$ wird
+mit gelöscht oder verkleinert. 
 
 Das zeigen die Abbildungen~\ref{fig:zerlegung-f} bis~\ref{fig:zerlegung-fhat}
 mit den Koeffizienten von $f$, $Y$ und $\hat f$ im selben Ausschnitt. Die
-Energien sind über das ganze Signal gerechnet (eigene Rechnung,
-Listing~\ref{lst:kap6-test}):
+Energien sind über das ganze Signal gerechnet (Code in Anhang~\ref{anh:code-test}):
 \begin{itemize}
-\item In $a_8$ liegt bei $Y$ die Drift. Auch $f$ hat dort die Energie $8{,}5$,
-  verglichen mit $\norm{f}^2 \approx 3841$ wenig. In $\hat f$ ist $a_8$ null,
-  dieser Anteil fehlt also im Ergebnis.
-\item Auf $d_1$ und $d_2$ hat $f$ fast keine Energie ($0{,}2$ und $0{,}4$),
-  $Y$ dort also fast nur Rauschen mit erwarteter Energie $\sigma^2 N/2^j$
-  ($20{,}5$ und $10{,}2$). Das Thresholding setzt fast alle Koeffizienten auf
-  null und entfernt so das Rauschen.
-\item Wie Abbildung~\ref{fig:zerlegung-f} zeigt, hat $f$ auf $d_3$ noch
-  gro\ss e Koeffizienten, die zum QRS-Komplex gehören und erhalten bleiben
-  sollen. In $Y$ liegt auf $d_3$ zusätzlich Rauschen
-  (Abbildung~\ref{fig:zerlegung-Y}). Das Verfahren nach
-  Definition~\ref{def:verfahren} lässt $d_3$ unverändert und nimmt damit in
-  Kauf, dass dieses Rauschen in $\hat f$ erhalten bleibt
-  (Abbildung~\ref{fig:zerlegung-fhat}).
-\item Auch $d_4$ bis $d_8$ bleiben unverändert, mit dem kleinen Rauschanteil.
+\item Auf $a_8$ liegt bei $Y$ vor allem die Drift. Der Anteil von $f$ ist
+  dort mit $8{,}5$ klein gegenüber $\norm{f}^2 \approx 3841$.
+\item Auf $d_1$ und $d_2$ hat $f$ fast keine Energie ($0{,}2$ und $0{,}4$).
+  Die Koeffizienten von $Y$ bestehen dort also fast nur aus Rauschen mit
+  erwarteter Energie $\sigma^2 N/2^j$ ($20{,}5$ und $10{,}2$). Das
+  Thresholding setzt fast alle davon auf null und entfernt so das Rauschen.
+\item Auf $d_3$ hat $f$ noch gro\ss e Koeffizienten, die zum QRS-Komplex
+  gehören. Zusätzlich liegt dort Rauschen. Das Verfahren lässt $d_3$
+  unverändert, damit der QRS-Komplex erhalten bleibt. Das Rauschen auf $d_3$
+  bleibt deshalb ebenfalls in $\hat f$.
+\item Auch $d_4$ bis $d_8$ bleiben unverändert. Ihr kleiner Rauschanteil
+  bleibt ebenfalls in $\hat f$.
 \end{itemize}
-Der Code steht in Listing~\ref{lst:kap6-test} (Tabelle~\ref{tab:test}) und
-Listing~\ref{lst:kap6-test-abb} (Abbildungen) im Anhang.
 Aus Tabelle~\ref{tab:test} folgt:
 \begin{itemize}
 \item Die Tiefe $J = 8$ ist deutlich besser als $J = 7$ und $J = 9$. Das bestätigt
