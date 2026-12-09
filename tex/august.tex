@@ -212,7 +212,7 @@
   \vfill
 
   \small
-  Hamburg, am 4.~Dezember 2026 %\today
+  Hamburg, am 9.~Dezember 2026 %\today
   \vspace*{-15mm}
 \end{titlepage}
 
@@ -235,25 +235,22 @@
 \chapter*{Eidesstattliche Versicherung}
 \thispagestyle{empty}
 
-Hiermit versichere ich an Eides statt, dass ich die vorliegende Arbeit im
-Bachelorstudiengang Wirtschaftsmathematik selbstst\"andig verfasst und keine
-anderen als die angegebenen Hilfsmittel -- insbesondere keine im
-Quellenverzeichnis nicht benannten Internet-Quellen -- benutzt habe. Alle
-Stellen, die w\"ortlich oder sinngem\"a\ss{} aus Ver\"offentlichungen
-entnommen wurden, sind als solche kenntlich gemacht. Ich versichere
-weiterhin, dass ich die Arbeit vorher nicht in einem anderen
-Pr\"ufungsverfahren eingereicht habe. Sofern im Zuge der Erstellung der
-vorliegenden Abschlussarbeit gKI-basierte elektronische Hilfsmittel
-verwendet wurden, versichere ich, dass meine eigene Leistung im Vordergrund
-stand und dass eine vollst\"andige Dokumentation aller verwendeten
-Hilfsmittel gem\"a\ss{} der Guten Wissenschaftlichen Praxis vorliegt. Ich
-trage die Verantwortung f\"ur eventuell durch die gKI generierte
-fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, Verst\"o\ss{}e
-gegen das Datenschutz- und Urheberrecht oder Plagiate.
+Hiermit versichere ich an Eides statt, dass ich die vorliegende Arbeit im Bachelorstudiengang Wirtschaftsmathematik
+selbstständig verfasst und keine anderen als die angegebenen Hilfsmittel – 
+insbesondere keine im Quellenverzeichnis nicht benannten Internet-Quellen – 
+benutzt habe. Alle Stellen, die wörtlich oder sinngemä\ss  aus Veröffentlichungen 
+entnommen wurden, sind als solche kenntlich gemacht. Ich versichere weiterhin, 
+dass ich die Arbeit vorher nicht in einem anderen Prüfungsverfahren eingereicht habe.
+Sofern im Zuge der Erstellung der vorliegenden Abschlussarbeit gKI-basierte elektronische 
+Hilfsmittel verwendet wurden, versichere ich, dass meine eigene Leistung im Vordergrund 
+stand und dass eine vollständige Dokumentation aller verwendeten Hilfsmittel gemä\ss  der 
+Guten Wissenschaftlichen Praxis vorliegt. Ich trage die Verantwortung für eventuell 
+durch die gKI generierte fehlerhafte oder verzerrte Inhalte, fehlerhafte Referenzen, 
+Verstö\ss e gegen das Datenschutz- und Urheberrecht oder Plagiate.
 
 \vspace*{3cm}
 \noindent
-Hamburg, den 4.~Dezember 2026
+Hamburg, den 9.~Dezember 2026
 \hfill
 \begin{minipage}[t]{5cm}
   \centering
@@ -285,6 +282,9 @@ Aufgaben eingesetzt:
 Alle Vorschl\"age habe ich gepr\"uft und gegebenenfalls ver\"andert. Jede
 inhaltliche Aussage habe ich anhand der angegebenen Literatur, jedes
 numerische Ergebnis durch eigene Ausf\"uhrung des Codes \"uberpr\"uft.
+
+\cleardoublepage
+\pagenumbering{arabic}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -2067,7 +2067,7 @@ genau die Koeffizienten aus Beispiel~\ref{bsp:haar-wavelet-koeff}, nun ohne
 Integral berechnet.
 \end{Beispiel}
 
-Der Aufwand ist gering. Hat der Filter die Länge $L$, kostet eine Stufe mit $N$
+Der Aufwand ist gering. Hat das Filter die Länge $L$, kostet eine Stufe mit $N$
 Eingangswerten etwa $LN$ Multiplikationen. Da sich die Anzahl der Werte von
 Stufe zu Stufe ungefähr halbiert, sind es insgesamt etwa
 $L\,(N + N/2 + N/4 + \cdots) \approx 2LN$, also $O(N)$ Operationen
@@ -2121,8 +2121,14 @@ Abschnitt~\ref{sec:onb-invarianz}.
 Die Formeln des Mallat-Algorithmus gelten für die Skalierungsfolge jeder MSA.
 Offen ist, welche man wählen soll. Das Haar-Filter erzeugt selbst auf glatten
 Signalabschnitten von null verschiedene Detailkoeffizienten
-(Beispiel~\ref{bsp:momente}). Für Approximationsprobleme ist es oft wichtig,
-dass die ersten Momente des Wavelets verschwinden \cite[Kap.~2.4.4]{lmr}. % S. 173
+(Beispiel~\ref{bsp:momente}). Für das Entrauschen in
+Kapitel~\ref{chapter:denoising} ist das ungünstig, denn dort sollen glatte
+Abschnitte möglichst kleine Detailkoeffizienten haben. Abhilfe schaffen
+verschwindende Momente (Definition~\ref{def:momente}). Hat ein Wavelet $p$
+verschwindende Momente, so sind die Detailkoeffizienten jedes Polynoms vom
+Grad kleiner $p$ null. Ein glattes Signal ist lokal fast ein Polynom, nämlich
+sein Taylorpolynom. Seine Detailkoeffizienten sind deshalb klein
+(Lemma~\ref{lem:abklingen}).
 
 \begin{Definition}[Verschwindende Momente, vgl.\ {\cite[Kap.~3.5]{blatter}}] % S. 74 (dort "Ordnung N" mit M_N != 0)
 \label{def:momente}
@@ -2332,8 +2338,14 @@ Wir übernehmen es in Kapitel~\ref{chapter:anwendung}.
 \label{sec:fourier-bedingungen}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-Abschnitt~\ref{sec:frequenzbaender} ordnet jeder Stufe der Transformation ein
-Frequenzband zu. Dafür beschreiben wir die Filter im Frequenzbereich.
+Bisher wurden $h$ und $g$ nur als Zahlenfolgen betrachtet. Die Namen Tief- und
+Hochpass beziehen sich aber auf Frequenzen. Ein Tiefpass lässt langsame
+Schwingungen durch und unterdrückt schnelle, ein Hochpass umgekehrt. Um zu
+zeigen, dass $h$ und $g$ genau das tun, beschreiben wir die Filter im
+Frequenzbereich. Es zeigt sich, dass jede Stufe der DWT die Frequenzen eines
+Signals in eine untere und eine obere Hälfte aufteilt. Darauf beruht in
+Abschnitt~\ref{sec:frequenzbaender} die Zuordnung von Frequenzbändern zu den
+Stufen, mit der wir die Parameter des Verfahrens wählen.
 
 \begin{Definition}[Fourier-Filter, {\cite[Gl.~(2.2.24)]{lmr}}] % S. 121, dort nur H, G analog wie im Beweis von Korollar 2.2.12 (S. 123--124)
 \label{def:fourier-filter}
@@ -2381,10 +2393,10 @@ Die Gleichung $H(0) = 1$ ist \eqref{eq:H0}, die zweite Gleichung in
 \eqref{eq:qmf} ist Lemma~\ref{lem:h-orthogonal} im Frequenzbereich. Aus
 \eqref{eq:qmf} und \eqref{eq:G-aus-H} folgt:
 \begin{enumerate}
-\item[(a)] Es gilt $H(0) = 1$ und $H(\pi) = 0$. Der Filter $(h_k)$ lässt konstante
-  Signale vollständig durch und löscht die schnellste Schwingung aus. Er ist ein
+\item[(a)] Es gilt $H(0) = 1$ und $H(\pi) = 0$. Das Filter $(h_k)$ lässt konstante
+  Signale vollständig durch und löscht die schnellste Schwingung aus. Es ist ein
   Tiefpass.
-\item[(b)] Es gilt $G(0) = 0$ und $\lvert G(\pi)\rvert = 1$. Der Filter $(g_k)$ ist ein
+\item[(b)] Es gilt $G(0) = 0$ und $\lvert G(\pi)\rvert = 1$. Das Filter $(g_k)$ ist ein
   Hochpass. Insbesondere ist $\sum_k g_k = \sqrt2\,G(0) = 0$.
 \item[(c)] Es gilt $\lvert H(\omega)\rvert^2 + \lvert G(\omega)\rvert^2 = 1$. Jede
   Frequenz wird vollständig auf beide Filter aufgeteilt
@@ -2549,7 +2561,8 @@ etwa
 \[
   a_{1,3} \;=\; h_0a_{0,6} + h_1a_{0,7} + h_2a_{0,8} + h_3a_{0,9},
 \]
-und $a_{0,8}$, $a_{0,9}$ gibt es nicht. Man setzt das Signal daher periodisch
+die Indizes $8$ und $9$ liegen aber au\ss erhalb von $0,\dots,7$. Für
+$a_{0,8}$ und $a_{0,9}$ gibt es also keine Messwerte. Man setzt das Signal daher periodisch
 fort, $a_{0,8} := a_{0,0}$, $a_{0,9} := a_{0,1}$ \cite[Kap.~2.4.7.2]{lmr}. % S. 206
 Das ist der einfachste von drei Wegen, die Mallat beschreibt. Die anderen
 spiegeln das Signal am Rand oder verwenden eigene Randwavelets
@@ -2616,9 +2629,9 @@ für $N = 8$, $J = 3$ etwa
 \[
   A = \begin{pmatrix} S_2 & 0\\ 0 & I_6\end{pmatrix}
       \begin{pmatrix} S_4 & 0\\ 0 & I_4\end{pmatrix} S_8,
-  \qquad AY = (a_3, d_3, d_2, d_1)^\top
+  \qquad AY = (a_3, d_3, d_2, d_1)^\top .
 \]
-mit $1, 1, 2$ und $4$ Einträgen. Jeder Faktor ist nach
+Dabei bestehen $a_3$ und $d_3$ aus je einem Eintrag, $d_2$ aus zwei und $d_1$ aus vier Einträgen, damit ist $AY \in \R^8$. Jeder Faktor ist nach 
 Lemma~\ref{lem:dwt-orthogonal} orthogonal, also auch $A$. Wegen $A^\top A = I$ ist $A$ invertierbar mit $A^{-1} = A^\top$
 (Definition~\ref{def:orthogonale-matrix}). Die Rücktransformation ist also
 einfach die Multiplikation mit $A^\top$. Wir bezeichnen die
@@ -2971,11 +2984,11 @@ Zeitpunkten $t_n = n/256$ aus Beispiel~\ref{bsp:sinus} drei schmale Spitzen um
 die Stellen $c_1 = 1{,}3$, $c_2 = 3{,}7$ und $c_3 = 6{,}2$ hinzu:
 \[
   s_n := \sum_{i=1}^{3} 3\max\Bigl(0,\ 1-\frac{\lvert t_n-c_i\rvert}{0{,}03}\Bigr),
-  \qquad f := u + s ,
+  \qquad f := u + s .
 \]
-also drei Dreiecke der Höhe $3$ und halben Breite $0{,}03$
-(Abbildung~\ref{fig:bsp-signal}). Der Sinus ist glatt, die Spitzen sind scharfe
-Übergänge an drei Stellen.
+Jeder Summand ist eine Dreiecksfunktion. Sie hat an der Stelle $c_i$ den Wert $3$, fällt nach beiden Seiten linear ab und verschwindet au\ss erhalb von
+$[c_i - 0{,}03,\, c_i + 0{,}03]$ (Abbildung~\ref{fig:bsp-signal}). Der Sinus ist
+glatt, die Spitzen sind scharfe Übergänge an drei Stellen.
  
 \begin{figure}[htbp]
   \centering
@@ -3218,7 +3231,7 @@ Wir entrauschen jetzt die Messwerte $Y = f + 0{,}3\,Z$ aus
 Beispiel~\ref{bsp:spitzen}.
 
 Zuerst wird die Schwelle bestimmt. Der Schätzer \eqref{eq:mad} liefert
-$\hat\sigma = 0{,}300$ und trifft das wahre $\sigma = 0{,}3$ also sehr genau.
+$\hat\sigma = 0{,}3002$. Das stimmt auf drei Nachkommastellen mit dem wahren $\sigma = 0{,}3$ überein.
 Damit ist $T = \hat\sigma\sqrt{2\ln N} = 1{,}17$ (Code in
 Anhang~\ref{anh:code-koeffizienten-Y}).
 
@@ -3311,7 +3324,7 @@ darauf kommt Kapitel~\ref{chapter:anwendung} zurück.
       \addplot[black, dotted, line width=0.8pt] table[x=t, y=f] {abbildungen/kap5_entrauscht.dat};
       \addplot table[x=t, y=hart] {abbildungen/kap5_entrauscht.dat};
       \addplot[uhh_red, line width=0.6pt] table[x=t, y=weich] {abbildungen/kap5_entrauscht.dat};
-      \legend{$f$, hart, weich}
+      \legend{$f$, Hard, Soft}
     \end{axis}
   \end{tikzpicture}\\[2ex]
   \begin{tikzpicture}
@@ -3321,7 +3334,7 @@ darauf kommt Kapitel~\ref{chapter:anwendung} zurück.
         legend columns=2, legend cell align=left]
       \addplot[gray, line width=0.4pt] table[x=t, y=Y] {abbildungen/kap5_entrauscht.dat};
       \addplot table[x=t, y=hart] {abbildungen/kap5_entrauscht.dat};
-      \legend{$Y$, hart}
+      \legend{$Y$, Hard}
     \end{axis}
   \end{tikzpicture}
   \caption[Entrauschtes Testsignal]{Schätzungen aus $Y$ mit
@@ -3349,7 +3362,7 @@ die beide EKG-Signale mit der DWT von Drift und Rauschen befreien. Alessio
 stellt dort das Verfahren von Castillo et al.\ als Beispiel dar.
 Ein ungestörtes Vergleichssignal gibt es für reale Aufzeichnungen nicht. Wir
 testen das Verfahren deshalb zuerst an einem künstlichen EKG, bei dem es
-bekannt ist, und beurteilen die realen Aufzeichnungen nach Augenschein.
+bekannt ist. Die realen Aufzeichnungen beurteilen wir anschlie\ss end anhand der Erkenntnisse, die wir am Test-EKG gewonnen haben.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{EKG-Signale und ihre Störquellen}
@@ -3643,7 +3656,7 @@ Castillo et al.\ und Alessio gehen für das Rauschen vom Modell
 \cite[Abschn.~2.2.2, Gl.~(8)]{castillo}, % S. 3
 \cite[Kap.~15.2.1]{alessio}, % S. 717
 und behandeln die Basisliniendrift getrennt davon \cite[Abschn.~2.2.1]{castillo}. % S. 3
-Wir fassen beides in einer Gleichung zusammen. Diese Schreibweise ist eigen:
+Wir fassen beides in einer Gleichung zusammen:
 \begin{equation}
 \label{eq:modell-ekg}
   Y_n = f_n + b_n + \sigma Z_n, \qquad n = 0,\dots,N-1 .
@@ -3708,10 +3721,6 @@ Zu Tiefen $1 \le J_S < J$ und einer Schwelle $T > 0$ sei
 wobei das Soft-Thresholding $\rho^{\mathrm S}_T$ aus
 Definition~\ref{def:thresholding} komponentenweise angewandt wird.
 \end{Definition}
-
-Da $A$ orthogonal ist, ist $A^\top = A^{-1}$ die Rekonstruktion
-(Abschnitt~\ref{sec:onb-invarianz}). Ohne Änderung der Koeffizienten wäre
-$A^\top(AY) = Y$.
 
 Soft- statt Hard-Thresholding verwenden wir wie Castillo et al., weil
 Hard-Thresholding Unstetigkeiten erzeugt, Soft-Thresholding nicht
@@ -3907,13 +3916,9 @@ Als Grundlage dient ein EKG $f_{\mathrm{syn}}\in\R^N$ aus dem dynamischen
 Modell von McSharry et al.\ \cite{mcsharry}, berechnet mit der Funktion
 \texttt{ecg\_simulate} (Methode \texttt{ecgsyn}) aus NeuroKit2
 \cite{neurokit2} für $f_s = 360$\,Hz, eine Herzfrequenz von $70$ Schlägen
-pro Minute und $N = 2^{16}$ Abtastwerte, also etwa $3$\,min. Das Modell
-enthält von sich aus eine Atmungsdrift \cite[Abschn.~IV, Gl.~(2)]{mcsharry}. % S. 291
-Diese haben wir abgeschaltet, damit das Test-EKG selbst keine Drift enthält.
-Die Differentialgleichung des Modells lösen wir mit der relativen Toleranz
-$10^{-8}$ statt der voreingestellten $10^{-3}$, da das Ergebnis sonst von der
-Rechenumgebung abhängt (eigene Festlegung, Code in
-Anhang~\ref{anh:code-testekg}).
+pro Minute und $N = 2^{16}$ Abtastwerte, also etwa $3$\,min. Das Modell enthält von sich aus eine Atmungsdrift \cite[Abschn.~IV, Gl.~(2)]{mcsharry}. % S. 291
+Diese haben wir herausgenommen, damit das Test-EKG selbst keine Drift enthält
+(Code in Anhang~\ref{anh:code-testekg}).
 
 Für $x\in\R^N$ sei $\bar x = \frac1N\sum_{n=0}^{N-1} x_n$ der Mittelwert und
 $\mathbf 1 = (1,\dots,1)\in\R^N$, also $\scal{x}{\mathbf 1} = N\bar x$.
@@ -4009,7 +4014,7 @@ in Anhang~\ref{anh:code-test}).
     \toprule
     Variante & $\norm{\hat f - f}^2$ in mV$^2$ \\
     \midrule
-    vorher (Messung $Y$)                 & $8236{,}4$ \\
+    $\hat f = Y$ (ohne Entrauschung)     & $8236{,}4$ \\
     $J = 8$, $J_S = 2$, Soft (Verfahren) & $20{,}4$ \\
     Hard statt Soft                      & $20{,}4$ \\
     $J_S = 1$                            & $30{,}5$ \\
@@ -4021,8 +4026,7 @@ in Anhang~\ref{anh:code-test}).
     \bottomrule
   \end{tabular}
   \caption[Fehlerenergie am Test-EKG]{Fehlerenergie $\norm{\hat f - f}^2$
-  am Test-EKG, zum Vergleich $\norm{f}^2 \approx 3841$. In der Zeile
-  \glqq vorher\grqq{} ist $\hat f = Y$. In jeder Zeile ist nur der genannte
+  am Test-EKG, zum Vergleich $\norm{f}^2 \approx 3841$. In jeder Zeile ist nur der genannte 
   Parameter gegenüber dem Verfahren geändert ($J = 8$, $J_S = 2$, Soft, db6,
   universelle Schwelle). Code in Anhang~\ref{anh:code-test}.}
   \label{tab:test}
@@ -4281,7 +4285,7 @@ Nach den Abbildungen~\ref{fig:zerlegung-f} und~\ref{fig:zerlegung-Y} liegt
 auf $d_3$ neben den gro\ss en Koeffizienten des QRS-Komplexes auch Rauschen,
 das das Verfahren unverändert lässt. Mit der universellen Schwelle
 $T \approx 0{,}118$\,mV entfernt das Schwellen von $d_3$ aber mehr vom EKG
-als vom Rauschen. Da am Test-EKG $f$
+als vom Rauschen. Da beim Test-EKG das Ursprungssignal $f$
 bekannt ist, probieren wir aus, ob sich $f$ mit einer kleineren Schwelle auf
 $d_3$ noch besser rekonstruieren lässt. Wir schwellen $d_3$ dazu mit $cT$ für 
 $c$ von $0$ bis $1$ in Schritten von $0{,}05$ und wählen das $c$ mit der
@@ -4749,7 +4753,7 @@ gehört.
 %------------------------------------------------------------------------------
 \section{Entrauschung durch Thresholding}
 
-Die Skripte zu Kapitel~\ref{chapter:denoising} verwenden durchgehend den
+Die Skripte zu Kapitel~\ref{chapter:denoising} verwenden durchgehend das
 Filter \eqref{eq:db2-koeff}, die periodisierte Transformation
 (Abschnitt~\ref{sec:onb-invarianz}) mit $J = 5$ Stufen und $N = 2048$
 Abtastwerte. Der feste Startwert $93$ des Zufallsgenerators sorgt dafür, dass

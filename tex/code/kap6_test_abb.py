@@ -1,4 +1,4 @@
-# Abschnitt 6.5: Daten der Abbildungen 6.3 bis 6.9 zum Test-EKG
+# Abschnitt 6.5: Daten der Abbildungen 6.2 bis 6.8 zum Test-EKG
 import os
 import numpy as np
 import pywt

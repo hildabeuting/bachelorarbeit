@@ -23,7 +23,7 @@ sigma_dach = np.median(np.abs(c[-1])) / 0.6745
 T = sigma_dach * np.sqrt(2 * np.log(N))
 koeff = pywt.wavedec(Z, "db2", mode="periodization", level=J)
 Z_tilde = np.concatenate(koeff)
-print(f"sigma_dach = {sigma_dach:.3f}")
+print(f"sigma_dach = {sigma_dach:.4f}")
 print(f"T = {T:.2f}")
 print(f"max |sigma Z_tilde| = {sigma * np.max(np.abs(Z_tilde)):.2f}")
 print(f"behalten: {np.sum(np.abs(np.concatenate(c)) > T)} von {N}")

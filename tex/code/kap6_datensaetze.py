@@ -1,4 +1,4 @@
-# Abschnitt 6.2: Ausschnitte aus den Datensätzen 100 und 103, Abbildung 6.2
+# Abschnitt 6.2: Ausschnitte aus den Datensätzen 100 und 103, Abbildung 6.1
 import os
 import numpy as np
 import wfdb
