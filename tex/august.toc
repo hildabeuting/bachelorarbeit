@@ -50,7 +50,7 @@
 \contentsline {section}{\numberline {6.4}Das Verfahren}{48}{section.6.4}%
 \contentsline {subsection}{\numberline {6.4.1}Modell und Ein-Schritt-Verfahren}{49}{subsection.6.4.1}%
 \contentsline {subsection}{\numberline {6.4.2}Tiefe $J$ für die Drift}{50}{subsection.6.4.2}%
-\contentsline {paragraph}{\nonumberline Unsere Daten.}{50}{paragraph*.42}%
+\contentsline {paragraph}{\nonumberline Wahl von $J$ für die Datensätze 100 und 103.}{50}{paragraph*.42}%
 \contentsline {subsection}{\numberline {6.4.3}Anzahl $J_S$ der geschwellten Stufen}{51}{subsection.6.4.3}%
 \contentsline {subsection}{\numberline {6.4.4}Schwelle}{52}{subsection.6.4.4}%
 \contentsline {paragraph}{\nonumberline Zusammenfassung.}{52}{paragraph*.43}%

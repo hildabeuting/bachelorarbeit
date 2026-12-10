@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.29)  9 DEC 2026 16:01
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.29)  10 DEC 2026 17:44
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -773,8 +773,8 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 28
 )
 \Hy@SectionHShift=\skip79
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 134.
-Package hyperref Info: Option `unicode' set `true' on input line 134.
+Package hyperref Info: Option `colorlinks' set `true' on input line 135.
+Package hyperref Info: Option `unicode' set `true' on input line 135.
 
 
 Package typearea Warning: Bad type area settings!
@@ -792,31 +792,6 @@ Package typearea Info: These are the values describing the layout:
 (typearea)              DIV departure   = -23%
 (typearea)              \evensidemargin = 2.4185pt
 (typearea)              \oddsidemargin  = 2.4185pt
-(typearea)             \paperheight     = 845.04694pt
-(typearea)              \textheight     = 609.40027pt
-(typearea)              \topmargin      = -1.84941pt
-(typearea)              \headheight     = 17.0pt
-(typearea)              \headsep        = 20.40001pt
-(typearea)              \topskip        = 11.0pt
-(typearea)              \footskip       = 47.6pt
-(typearea)              \baselineskip   = 13.6pt
-(typearea)              on input line 142.
-
-Package typearea Warning: Bad type area settings!
-(typearea)                The detected line width is about 19%
-(typearea)                larger than the heuristically estimated maximum
-(typearea)                limit of typographical good line width.
-(typearea)                You should e.g. decrease DIV, increase fontsize
-(typearea)                or change papersize.
-
-Package typearea Info: These are the values describing the layout:
-(typearea)             DIV  = 12
-(typearea)             BCOR = 22.76219pt
-(typearea)             \paperwidth      = 597.50793pt
-(typearea)              \textwidth      = 431.05931pt
-(typearea)              DIV departure   = -19%
-(typearea)              \evensidemargin = 22.33542pt
-(typearea)              \oddsidemargin  = 22.33542pt
 (typearea)             \paperheight     = 845.04694pt
 (typearea)              \textheight     = 609.40027pt
 (typearea)              \topmargin      = -1.84941pt
@@ -850,7 +825,32 @@ Package typearea Info: These are the values describing the layout:
 (typearea)              \topskip        = 11.0pt
 (typearea)              \footskip       = 47.6pt
 (typearea)              \baselineskip   = 13.6pt
-(typearea)              on input line 146.
+(typearea)              on input line 144.
+
+Package typearea Warning: Bad type area settings!
+(typearea)                The detected line width is about 19%
+(typearea)                larger than the heuristically estimated maximum
+(typearea)                limit of typographical good line width.
+(typearea)                You should e.g. decrease DIV, increase fontsize
+(typearea)                or change papersize.
+
+Package typearea Info: These are the values describing the layout:
+(typearea)             DIV  = 12
+(typearea)             BCOR = 22.76219pt
+(typearea)             \paperwidth      = 597.50793pt
+(typearea)              \textwidth      = 431.05931pt
+(typearea)              DIV departure   = -19%
+(typearea)              \evensidemargin = 22.33542pt
+(typearea)              \oddsidemargin  = 22.33542pt
+(typearea)             \paperheight     = 845.04694pt
+(typearea)              \textheight     = 609.40027pt
+(typearea)              \topmargin      = -1.84941pt
+(typearea)              \headheight     = 17.0pt
+(typearea)              \headsep        = 20.40001pt
+(typearea)              \topskip        = 11.0pt
+(typearea)              \footskip       = 47.6pt
+(typearea)              \baselineskip   = 13.6pt
+(typearea)              on input line 147.
 Class scrbook Info: loading recommended package `bookmark'.
 (scrbook)           Using `bookmark' together with `hyperref' is recommended,
 (scrbook)           because of handling of possible bookmark level gaps.
@@ -858,7 +858,7 @@ Class scrbook Info: loading recommended package `bookmark'.
 (scrbook)           `bookmarkpackage=false' before \begin{document} and
 (scrbook)           you can avoid this message adding:
 (scrbook)             \usepackage{bookmark}
-(scrbook)           before \begin{document} on input line 176.
+(scrbook)           before \begin{document} on input line 177.
 (/usr/local/texlive/2026/texmf-dist/tex/latex/bookmark/bookmark.sty
 Package: bookmark 2023-12-10 v1.31 PDF bookmarks (HO)
  (/usr/local/texlive/2026/texmf-dist/tex/latex/bookmark/bkm-pdftex.def
@@ -870,24 +870,24 @@ Package babel Info: 'ngerman' activates 'german' shorthands.
 )
 \openout1 = `august.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 176.
-LaTeX Font Info:    ... okay on input line 176.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 176.
-LaTeX Font Info:    ... okay on input line 176.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 176.
-LaTeX Font Info:    ... okay on input line 176.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 176.
-LaTeX Font Info:    ... okay on input line 176.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 176.
-LaTeX Font Info:    ... okay on input line 176.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 176.
-LaTeX Font Info:    ... okay on input line 176.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 176.
-LaTeX Font Info:    ... okay on input line 176.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 176.
-LaTeX Font Info:    ... okay on input line 176.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 176.
-LaTeX Font Info:    ... okay on input line 176.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 177.
+LaTeX Font Info:    ... okay on input line 177.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 177.
+LaTeX Font Info:    ... okay on input line 177.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 177.
+LaTeX Font Info:    ... okay on input line 177.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 177.
+LaTeX Font Info:    ... okay on input line 177.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 177.
+LaTeX Font Info:    ... okay on input line 177.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 177.
+LaTeX Font Info:    ... okay on input line 177.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 177.
+LaTeX Font Info:    ... okay on input line 177.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 177.
+LaTeX Font Info:    ... okay on input line 177.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 177.
+LaTeX Font Info:    ... okay on input line 177.
  (/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count376
@@ -915,13 +915,13 @@ Package caption Info: hyperref package is loaded.
 Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
 \c@lstlisting=\count382
-Package tocbasic Info: setting babel extension for `lol' on input line 176.
+Package tocbasic Info: setting babel extension for `lol' on input line 177.
 \scr@dte@lstlisting@maxnumwidth=\skip80
-Package hyperref Info: Link coloring ON on input line 176.
+Package hyperref Info: Link coloring ON on input line 177.
 <uhh-logo.png, id=7, 3777.11125pt x 1275.76625pt>
 File: uhh-logo.png Graphic file (type png)
 <use uhh-logo.png>
-Package pdftex.def Info: uhh-logo.png  used on input line 186.
+Package pdftex.def Info: uhh-logo.png  used on input line 187.
 (pdftex.def)             Requested size: 193.97537pt x 65.50511pt.
 [1
 Non-PDF special ignored!
@@ -947,7 +947,7 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 \openout5 = `august.toc'.
 
 Package babel Info: 'ngerman' activates 'german' shorthands.
-(babel)             Reported on input line 230.
+(babel)             Reported on input line 231.
  [2] [3
 
 
@@ -967,60 +967,55 @@ chapter 1.
 
 ] [2]
 chapter 2.
-
-Overfull \hbox (4.60658pt too wide) in paragraph at lines 425--431
-[]\T1/cmss/m/n/10.95 Ebenso sind der $\U/msb/m/n/10.95 R[]$ \T1/cmss/m/n/10.95 mit $\OMS/cmsy/m/n/10.95 h\OML/cmm/m/it/10.95 x; y\OMS/cmsy/m/n/10.95 i \OT1/cmr/m/n/10.95 := [][] \OML/cmm/m/it/10.95 x[]y[]$ \T1/cmss/m/n/10.95 und der Fol-gen-raum $\OML/cmm/m/it/10.95 `[]\OT1/cmr/m/n/10.95 (\U/msb/m/n/10.95 Z\OT1/cmr/m/n/10.95 )$ \T1/cmss/m/n/10.95 mit $\OMS/cmsy/m/n/10.95 h\OML/cmm/m/it/10.95 c; d\OMS/cmsy/m/n/10.95 i \OT1/cmr/m/n/10.95 := [][] \OML/cmm/m/it/10.95 c[] []$
- []
-
 [3
 
 
 ] [4]
-Overfull \hbox (19.33934pt too wide) in paragraph at lines 605--608
+Overfull \hbox (5.20952pt too wide) in paragraph at lines 619--622
 []\T1/cmss/m/it/10.95 Ist $\OMS/cmsy/m/n/10.95 f\OML/cmm/m/it/10.95 g[]\OMS/cmsy/m/n/10.95 g[]$ \T1/cmss/m/it/10.95 ei-ne Or-tho-nor-mal-ba-sis des $\U/msb/m/n/10.95 R[]$\T1/cmss/m/it/10.95 , so sind die Ko-ef-fi-zi-en-ten $\OMS/cmsy/m/n/10.95 h\OML/cmm/m/it/10.95 Z; g[]\OMS/cmsy/m/n/10.95 i\OML/cmm/m/it/10.95 ; [] ; \OMS/cmsy/m/n/10.95 h\OML/cmm/m/it/10.95 Z; g[]\OMS/cmsy/m/n/10.95 i$
  []
 
-
-Overfull \hbox (22.59998pt too wide) in paragraph at lines 615--617
-[][]\T1/cmss/bx/n/10.95 Definition 2.16 \T1/cmss/m/n/10.95 (Wei-ÿes Rau-schen, [[], Kap. 11.2.1])\T1/cmss/bx/n/10.95 . []\T1/cmss/m/n/10.95 Ein Zu-falls-vek-tor $\OML/cmm/m/it/10.95 W \OT1/cmr/m/n/10.95 = (\OML/cmm/m/it/10.95 W[]; [] ; W[]\OT1/cmr/m/n/10.95 )[]$
+[5]
+Overfull \hbox (22.59998pt too wide) in paragraph at lines 629--631
+[][]\T1/cmss/bx/n/10.95 Definition 2.17 \T1/cmss/m/n/10.95 (Wei-ÿes Rau-schen, [[], Kap. 11.2.1])\T1/cmss/bx/n/10.95 . []\T1/cmss/m/n/10.95 Ein Zu-falls-vek-tor $\OML/cmm/m/it/10.95 W \OT1/cmr/m/n/10.95 = (\OML/cmm/m/it/10.95 W[]; [] ; W[]\OT1/cmr/m/n/10.95 )[]$
  []
 
-[5] [6]
+[6]
 chapter 3.
 [7
 
 
 ] [8]
-Overfull \hbox (0.71785pt too wide) in paragraph at lines 928--934
+Overfull \hbox (0.71785pt too wide) in paragraph at lines 949--955
 [][]\T1/cmss/bx/n/10.95 Bemerkung 3.6 \T1/cmss/m/n/10.95 (Be-deu-tung der bei-den Pa-ra-me-ter)\T1/cmss/bx/n/10.95 . []\T1/cmss/m/n/10.95 Ist $\OML/cmm/m/it/10.95  $ \T1/cmss/m/n/10.95 kom-pakt ge-tra-gen, so gilt $[] \OML/cmm/m/it/10.95  [] \OT1/cmr/m/n/10.95 =
  []
 
 [9]
 PGFPlots: reading {abbildungen/kap3_fourier.dat}
  [10] [11]
-Package pgfplots info on input line 1046: Using 'lua backend=false' for axis: ymode=log unsupported (yet).
-<abbildungen/kap3_cwt.png, id=397, 722.7pt x 433.62pt>
+Package pgfplots info on input line 1067: Using 'lua backend=false' for axis: ymode=log unsupported (yet).
+<abbildungen/kap3_cwt.png, id=404, 722.7pt x 433.62pt>
 File: abbildungen/kap3_cwt.png Graphic file (type png)
 <use abbildungen/kap3_cwt.png>
-Package pdftex.def Info: abbildungen/kap3_cwt.png  used on input line 1049.
+Package pdftex.def Info: abbildungen/kap3_cwt.png  used on input line 1070.
 (pdftex.def)             Requested size: 321.39647pt x 125.71349pt.
- [12 <./abbildungen/kap3_cwt.png>] [13] [14]
+ [12 <./abbildungen/kap3_cwt.png>] [13]
 
-Package pgfplots Warning: You have an axis with empty range (in direction y). Replacing it with a default range and clearing all plots. on input line 1269.
+Package pgfplots Warning: You have an axis with empty range (in direction y). Replacing it with a default range and clearing all plots. on input line 1287.
 
  [warning /pgfplots/warning/empty range cleared axis]
-
-Overfull \hbox (8.97989pt too wide) in paragraph at lines 1300--1304
-\T1/cmss/m/n/10.95 Nochmalige Mit-te-lung lie-fert $\OML/cmm/m/it/10.95 P[]f \OT1/cmr/m/n/10.95 = (4[]5\OML/cmm/m/it/10.95 ;  \OT1/cmr/m/n/10.95 4[]5\OML/cmm/m/it/10.95 ;  \OT1/cmr/m/n/10.95 4[]5\OML/cmm/m/it/10.95 ;  \OT1/cmr/m/n/10.95 4[]5)$\T1/cmss/m/n/10.95 . Da-bei geht $\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 P[]f \OMS/cmsy/m/n/10.95 ^^@ \OML/cmm/m/it/10.95 P[]f\OT1/cmr/m/n/10.95 )(\OML/cmm/m/it/10.95 t\OT1/cmr/m/n/10.95 ) = \OMS/cmsy/m/n/10.95 ^^@\OT1/cmr/m/n/10.95 1[]5 \OML/cmm/m/it/10.95  [][][][]$
+[14] [15]
+Overfull \hbox (8.97989pt too wide) in paragraph at lines 1318--1322
+\T1/cmss/m/n/10.95 Nochmalige Mit-te-lung lie-fert $\OML/cmm/m/it/10.95 P[]f \OT1/cmr/m/n/10.95 = (4\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 5\OML/cmm/m/it/10.95 ;  \OT1/cmr/m/n/10.95 4\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 5\OML/cmm/m/it/10.95 ;  \OT1/cmr/m/n/10.95 4\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 5\OML/cmm/m/it/10.95 ;  \OT1/cmr/m/n/10.95 4\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 5)$\T1/cmss/m/n/10.95 . Da-bei geht $\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 P[]f \OMS/cmsy/m/n/10.95 ^^@ \OML/cmm/m/it/10.95 P[]f\OT1/cmr/m/n/10.95 )(\OML/cmm/m/it/10.95 t\OT1/cmr/m/n/10.95 ) = \OMS/cmsy/m/n/10.95 ^^@\OT1/cmr/m/n/10.95 1\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 5 \OML/cmm/m/it/10.95  [][][][]$
  []
 
 
-Overfull \hbox (2.85324pt too wide) in paragraph at lines 1320--1322
+Overfull \hbox (2.85324pt too wide) in paragraph at lines 1338--1340
 [][]\T1/cmss/bx/n/10.95 Definition 3.12 \T1/cmss/m/n/10.95 (Mul-tis-ka-len-ana-ly-se, [[], Kap. 5.1, (a)--(c)])\T1/cmss/bx/n/10.95 . []\T1/cmss/m/n/10.95 Ei-ne Mul-tis-ka-len-ana-ly-se (MSA)
  []
 
-[15] [16] [17]
-Overfull \hbox (1.60716pt too wide) in paragraph at lines 1484--1488
+[16] [17]
+Overfull \hbox (1.60716pt too wide) in paragraph at lines 1502--1506
 []\T1/cmss/m/n/10.95 Da $\OMS/cmsy/m/n/10.95 f\OML/cmm/m/it/10.95 '[]\OMS/cmsy/m/n/10.95 g[]$ \T1/cmss/m/n/10.95 ei-ne Or-tho-nor-mal-ba-sis von $\OML/cmm/m/it/10.95 V[]$ \T1/cmss/m/n/10.95 ist, kon-ver-giert [] in $\OML/cmm/m/it/10.95 L[]\OT1/cmr/m/n/10.95 (\U/msb/m/n/10.95 R\OT1/cmr/m/n/10.95 )$\T1/cmss/m/n/10.95 , und es gilt $\OMS/cmsy/m/n/10.95 k\OML/cmm/m/it/10.95 P[]f\OMS/cmsy/m/n/10.95 k[] \OT1/cmr/m/n/10.95 =
  []
 
@@ -1030,7 +1025,7 @@ chapter 4.
 
 
 ] [23] [24]
-Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on input line 1999.
+Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on input line 2017.
  [25] [26] [27]
 PGFPlots: reading {abbildungen/kap4_db2.dat}
 PGFPlots: reading {abbildungen/kap4_db2.dat}
@@ -1043,7 +1038,7 @@ chapter 5.
 
 
 ]
-Overfull \hbox (17.26706pt too wide) in paragraph at lines 2592--2594
+Overfull \hbox (17.26706pt too wide) in paragraph at lines 2610--2612
 []\T1/cmss/m/n/10.95 Ebenso lie-fert ei-ne Ma-trix $\OML/cmm/m/it/10.95 G \OMS/cmsy/m/n/10.95 2 \U/msb/m/n/10.95 R[]$ \T1/cmss/m/n/10.95 aus den $\OML/cmm/m/it/10.95 g[]$ \T1/cmss/m/n/10.95 die De-tails $\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 d[]; [] ; d[]\OT1/cmr/m/n/10.95 )[] = \OML/cmm/m/it/10.95 G \OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 a[]; [] ; a[]\OT1/cmr/m/n/10.95 )[]$\T1/cmss/m/n/10.95 . 
  []
 
@@ -1051,7 +1046,7 @@ Overfull \hbox (17.26706pt too wide) in paragraph at lines 2592--2594
 PGFPlots: reading {abbildungen/kap5_sinus.dat}
 PGFPlots: reading {abbildungen/kap5_sinus.dat}
  [35]
-Overfull \hbox (23.07758pt too wide) in paragraph at lines 2825--2830
+Overfull \hbox (23.07758pt too wide) in paragraph at lines 2843--2848
 \OML/cmm/m/it/10.95 d[] \OT1/cmr/m/n/10.95 = ([]\OML/cmm/m/it/10.95 ;  \OMS/cmsy/m/n/10.95 ^^@[]\OT1/cmr/m/n/10.95 )[]$\T1/cmss/m/n/10.95 , die zwei-te $\OML/cmm/m/it/10.95 a[] \OT1/cmr/m/n/10.95 = 9$ \T1/cmss/m/n/10.95 und $\OML/cmm/m/it/10.95 d[] \OT1/cmr/m/n/10.95 = \OMS/cmsy/m/n/10.95 ^^@\OT1/cmr/m/n/10.95 3$\T1/cmss/m/n/10.95 . Al-so ist $[] \OT1/cmr/m/n/10.95 = \OML/cmm/m/it/10.95 AY \OT1/cmr/m/n/10.95 = (\OML/cmm/m/it/10.95 a[];  d[];  d[];  d[]\OT1/cmr/m/n/10.95 )[] =
  []
 
@@ -9284,34 +9279,33 @@ PGFPlots: reading {abbildungen/kap6_datensaetze.dat}
  [46] [47] [48] [49]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 3744.
+(hyperref)                removing `math shift' on input line 3762.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 3744.
+(hyperref)                removing `math shift' on input line 3762.
 
 
-Overfull \hbox (9.62889pt too wide) in paragraph at lines 3761--3766
+Overfull \hbox (9.62889pt too wide) in paragraph at lines 3779--3784
 \T1/cmss/m/n/10.95 wobei $[]$ auf die nächs-te gan-ze Zahl run-det [[], Ab-schn. 3.1.2, Gl. (9)], [[], Kap. 15.2.4].
  []
 
-
-Overfull \hbox (2.0303pt too wide) detected at line 3790
-\OML/cmm/m/it/10.95 J \OT1/cmr/m/n/10.95 = [][[][] 360] = 8 ([][] 360 \OMS/cmsy/m/n/10.95 ^^Y \OT1/cmr/m/n/10.95 8[]49)\OML/cmm/m/it/10.95 ;  \OT1/cmr/m/n/10.95 0[]3 []  \OML/cmm/m/it/10.95 <  [] [] \OMS/cmsy/m/n/10.95 ^^Y \OT1/cmr/m/n/10.95 0[]70 []  \OML/cmm/m/it/10.95 <  \OT1/cmr/m/n/10.95 0[]88 []\OML/cmm/m/it/10.95 ;
+[50]
+Overfull \hbox (2.0303pt too wide) detected at line 3808
+\OML/cmm/m/it/10.95 J \OT1/cmr/m/n/10.95 = [][[][] 360] = 8 ([][] 360 \OMS/cmsy/m/n/10.95 ^^Y \OT1/cmr/m/n/10.95 8\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 49)\OML/cmm/m/it/10.95 ;  \OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 3 []  \OML/cmm/m/it/10.95 <  [] [] \OMS/cmsy/m/n/10.95 ^^Y \OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 70 []  \OML/cmm/m/it/10.95 <  \OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 88 []\OML/cmm/m/it/10.95 ;
  []
 
-[50]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 3803.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 3803.
+(hyperref)                removing `math shift' on input line 3821.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 3803.
+(hyperref)                removing `subscript' on input line 3821.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 3821.
 
 [51] [52]
 PGFPlots: reading {abbildungen/kap6_test.dat}
@@ -24506,7 +24500,7 @@ chapter B.
 
 
 ]) (./code/kap5_sinus.py) [68] (./code/kap5_signal.py) (./code/kap5_koeffizienten.py) [69] (./code/kap5_koeffizienten_Y.py) (./code/kap5_entrauscht.py [70]) (./code/kap6_verfahren.py) [71] (./code/kap6_datensaetze.py) (./code/kap6_herzfrequenz.py) [72] (./code/kap6_vergleich.py)
-Overfull \hbox (29.92099pt too wide) in paragraph at lines 4912--4917
+Overfull \hbox (29.92099pt too wide) in paragraph at lines 4929--4934
 \T1/cmss/m/n/10.95 [[]] aus dem Pa-ket Neu-ro-Kit2 [[]] (Ver-si-on $\OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 3\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 0$\T1/cmss/m/n/10.95 ) und spei-chert es in \T1/cmtt/m/n/10.95 data/testekg.dat\T1/cmss/m/n/10.95 .
  []
 
@@ -24522,18 +24516,18 @@ L3 programming layer <2020/03/25>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 47655 strings out of 467525
- 1069106 string characters out of 5418982
- 3690568 words of memory out of 5000000
- 75158 multiletter control sequences out of 15000+600000
+ 47664 strings out of 467525
+ 1069250 string characters out of 5418982
+ 3690161 words of memory out of 5000000
+ 75162 multiletter control sequences out of 15000+600000
  657534 words of font info for 116 fonts, out of 8000000 for 9000
- 1141 hyphenation exceptions out of 8191
- 108i,19n,107p,11270b,3041s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 1145 hyphenation exceptions out of 8191
+ 108i,19n,107p,11270b,3039s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msam7.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfsi1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfss0800.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfss0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfss1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfss1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfss1200.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfss1440.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfss1728.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfsx1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfsx1200.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfsx1440.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfsx1728.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfsx2074.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sftt0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sftt1095.pfb>
-Output written on august.pdf (83 pages, 1798889 bytes).
+Output written on august.pdf (83 pages, 1800170 bytes).
 PDF statistics:
- 2483 PDF objects out of 2487 (max. 8388607)
- 2211 compressed objects within 23 object streams
- 721 named destinations out of 1000 (max. 500000)
+ 2491 PDF objects out of 2984 (max. 8388607)
+ 2219 compressed objects within 23 object streams
+ 722 named destinations out of 1000 (max. 500000)
  533 words of extra memory for PDF output out of 10000 (max. 10000000)
 
