@@ -707,7 +707,7 @@ $\omega$ in $f$ vertreten ist. Ihre Analysefunktionen $e^{i\omega t}$ haben auf
 ganz $\R$ konstanten Betrag. Sie zerlegt daher nur entlang der Frequenzachse
 \cite[Bem.~1.3.4]{lmr}. % S. 32
 Wann eine Frequenz auftritt, ist an $\lvert\hat f\rvert$ nicht abzulesen
-\cite[Kap.~1.2--1.3]{blatter}. % S. 7--8
+\cite[Kap.~1.2]{blatter}. % S. 7--8
  
 Beim EKG ist das ungünstig. P- und T-Welle sind niederfrequent. Der
 QRS-Komplex enthält zusätzlich hochfrequente, zeitlich lokalisierte Anteile
@@ -724,15 +724,14 @@ mit kompaktem Träger $[-h,h]$, und setzt
 \]
 \cite[Kap.~1.4, Gl.~(2)]{blatter}. % S. 10--11, dort alpha statt omega
 Der Wert $Gf(\omega,s)$ gibt an, wie stark die Frequenz $\omega$ im Intervall
-$[s-h,\,s+h]$ in $f$ vertreten ist \cite[Kap.~1.4]{blatter}. % S. 11
-Die Fensterbreite $2h$ ist dabei für alle Frequenzen gleich.
+$[s-h,\,s+h]$ in $f$ vertreten ist.
+Die Fensterbreite $2h$ ist dabei für alle Frequenzen gleich \cite[Kap.~1.4]{blatter}. % S. 11
 Zeit- und Frequenzauflösung lassen sich nach der
 Heisenbergschen Unschärferelation nicht zugleich beliebig verbessern
-\cite[Kap.~2.3]{blatter}, % S. 43--46
-\cite[Kap.~1.3.1]{lmr}. % S. 30--35
+\cite[Kap.~2.3]{blatter}. % S. 43--46
 Die Wavelet-Transformation wählt die Fensterbreite deshalb abhängig von der
 Frequenz. Hohe Frequenzen werden mit kurzen Fenstern untersucht, tiefe mit
-langen \cite[Kap.~1.3.2]{lmr}. % S. 36--37
+langen \cite[Kap.~1.3.2]{lmr}. % S. 36--38, Abb. 1.8 und 1.9
 Abbildung~\ref{fig:zeit-frequenz-kachelung} zeigt das schematisch.
  
 \begin{figure}[htbp]
@@ -827,8 +826,8 @@ Dann sind äquivalent:
 
 Der Beweis steht bei \cite[Satz~(3.1)]{blatter}. % S. 54--55
 Ein Wavelet mit $\int_\R \lvert t\rvert\,\lvert\psi(t)\rvert\,dt < \infty$ erfüllt also $\int_\R \psi(t)\,dt = 0$. Man sagt dafür auch, $\psi$
-habe Mittelwert null \cite[Kap.~3.1]{blatter}. % S. 54
-Sein Graph verläuft daher teils oberhalb, teils unterhalb der $t$-Achse.
+habe Mittelwert null. % S. 54
+Sein Graph verläuft daher teils oberhalb, teils unterhalb der $t$-Achse \cite[Kap.~3.1]{blatter}.
 
 \begin{Beispiel}[Haar-Wavelet]
 \label{bsp:haar}
@@ -1111,8 +1110,7 @@ $(a,b)$-Ebene, gewichtet mit $a^{-2}$. Es ist bis auf den Faktor $C_\psi$
 gleich $\norm{f}^2$. Das Gewicht $a^{-2}$ wird in
 Abschnitt~\ref{sec:mra-axiome} aufgegriffen.
 
-Daraus folgt, dass $f$ durch $W_\psi f$ eindeutig bestimmt ist
-\cite[Satz~(3.3)]{blatter}. % S. 62
+Daraus folgt, dass $f$ durch $W_\psi f$ eindeutig bestimmt ist.
 Ist nämlich $W_\psi f = W_\psi g$, so ist $W_\psi(f-g) = 0$. Nach
 \eqref{eq:plancherel-cwt} folgt $\norm{f-g} = 0$, also $f = g$. 
 Bei der CWT geht also keine Information verloren.
@@ -1161,7 +1159,8 @@ Einen Anhaltspunkt für die Wahl der Punkte gibt die Plancherel-Formel
 \eqref{eq:plancherel-cwt}. Dort geht jeder Punkt $(a,b)$ mit dem Gewicht
 $a^{-2}$ ein. Ersetzt man das Integral durch eine Summe über Gitterpunkte,
 sollte jeder Gitterpunkt eine Zelle mit gleichem gewichteten Flächeninhalt
-vertreten \cite[Kap.~4.3]{blatter}. % S. 91--93
+vertreten, vgl.\ \cite[Kap.~4.3]{blatter}. % S. 92 (Rechtecke R_{m,n}, mu-Inhalt unabhängig von m und n), S. 95 (Riemannsche Summe); dort Zellen um sigma^m herum, hier [2^j, 2^{j+1}]
+Negative $a$ werden dabei nicht mehr betrachtet \cite[Kap.~4.3]{blatter}. % S. 91
 
 Das leistet das Gitter $a = 2^j$, $b = k2^j$ mit $j,k \in \Z$. Der Punkt
 $(2^j, k2^j)$ vertritt die Zelle
@@ -1172,7 +1171,7 @@ In $a$ reicht sie über eine Verdopplung der Skala, in $b$ über die Länge
 $2^j$. Für ihren mit $a^{-2}$ gewichteten Flächeninhalt gilt
 \begin{equation}
 \label{eq:zellengewicht}
-  \int_{k2^j}^{(k+1)2^j}\int_{2^j}^{2^{j+1}} \frac{da\,db}{a^2}
+  \int_{k2^j}^{(k+1)2^j}\int_{2^j}^{2^{j+1}} \frac{1}{a^2} \, da\,db
   \;=\; 2^j\Bigl(\frac{1}{2^j} - \frac{1}{2^{j+1}}\Bigr)
   \;=\; \frac12 .
 \end{equation}
@@ -1248,7 +1247,7 @@ Das folgende Beispiel zeigt das am Haar-Wavelet.
 Sei $V_j \subset \LZwei$ der Raum der Funktionen, die auf jedem Intervall
 $I_{j,k} := [k2^{j},(k+1)2^{j}[$ konstant sind. Die Orthogonalprojektion $P_j$
 auf $V_j$ ersetzt $f$ auf jedem $I_{j,k}$ durch den Mittelwert
-$2^{-j}\int_{I_{j,k}} f(t)\,dt$ \cite[Satz~43.1]{hankebourgeois}. % S. 356
+$2^{-j}\int_{I_{j,k}} f(t)\,dt$.
 Wir betrachten die Treppenfunktion
 \[
   f \;=\; 4\cdot\mathbf 1_{[0,1[} + 2\cdot\mathbf 1_{[1,2[}
@@ -1304,10 +1303,10 @@ und schreiben kurz $f = (4,2,5,7)$ (Abbildung~\ref{fig:haar-mittelung}).
     \end{groupplot}
   \end{tikzpicture}
   \caption[Mittelungen und Details einer Treppenfunktion]{Die Treppenfunktion
-  $f=(4,2,5,7)$ aus Beispiel~\ref{bsp:haar-mittelung} mit Stufenbreite $1$
-  und ihre Mittelungen $P_1 f$ und $P_2 f$ mit Stufenbreite $2$ und $4$
-  (oben). Darunter das Detail, das beim Übergang zu der jeweiligen Mittelung
-  verloren geht. Alle Teilbilder haben denselben vertikalen Ma\ss{}stab.}
+  $f=(4,2,5,7)\in V_0$ aus Beispiel~\ref{bsp:haar-mittelung} mit Stufenbreite $1$
+  und ihre Mittelungen $P_1 f\in V_1$ und $P_2 f\in V_2$ mit Stufenbreite $2$
+  und $4$ (oben). Darunter das Detail, das beim Übergang zu der jeweiligen
+  Mittelung verloren geht. Alle Teilbilder haben denselben vertikalen Ma\ss{}stab.}
   \label{fig:haar-mittelung}
 \end{figure}
 
@@ -1360,12 +1359,11 @@ Die Funktion $\varphi$ hei\ss{}t Skalierungsfunktion der MSA.
 \begin{enumerate}
 \item[(a)] (M1)--(M3): Je kleiner $j$, desto feinere Strukturen enthält $V_j$.
   Anschaulich geht $V_j$ für $j \to -\infty$ gegen ganz $\LZwei$ und für
-  $j \to +\infty$ gegen $\{0\}$. Genau formuliert wird das durch (M3) und (M2) 
-  \cite[Bem.~2.2.2]{lmr}. % S. 112--113
+  $j \to +\infty$ gegen $\{0\}$.
 \item[(b)] (M4): Die $V_j$ sind skalierte Kopien desselben Raumes $V_0$.
   Deshalb genügt eine einzige Skalierungsfunktion $\varphi$, um alle $V_j$ festzulegen.
 \item[(c)] (M5): Das Axiom liefert eine Orthonormalbasis, allerdings nur für
-  den Grundraum $V_0$ \cite[Kap.~5.1, (c)]{blatter}. % S. 106
+  den Grundraum $V_0$. % S. 106 \cite[Kap.~5.1, (c)]{blatter}
   Zusammen mit (M4) überträgt sie sich auf alle $V_j$
   (Satz~\ref{satz:onb-vj}).\footnote{Louis, Maa\ss{} und Rieder verlangen in
   (M5) nur eine Riesz-Basis \cite[Def.~2.2.1]{lmr}. % S. 111
@@ -1420,9 +1418,9 @@ ist also frei von der Redundanz aus Bemerkung~\ref{bem:redundanz}.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 In diesem Abschnitt wird die Basis aus (M5) auf alle Skalen übertragen
-(Satz~\ref{satz:onb-vj}). Au\ss{}erdem wird gezeigt, dass die
-Orthogonalprojektionen $P_j$ für $j \to -\infty$ gegen die Identität und für
-$j \to +\infty$ gegen null streben (Proposition~\ref{prop:approximation}).
+(Satz~\ref{satz:onb-vj}). Au\ss{}erdem streben die Orthogonalprojektionen
+$P_j$ für $j \to -\infty$ gegen die Identität und für $j \to +\infty$ gegen
+null (Proposition~\ref{prop:approximation}).
 
 %-------------------------------------------------------------------------------
 \subsection{Die Orthonormalbasis auf allen Skalen}
@@ -1468,7 +1466,7 @@ ist $\{\varphi_{j,k} : k \in \Z\}$ für jedes feste $j \in \Z$ eine
 Orthonormalbasis von $V_j$.
 \end{Satz}
 
-Ein unitärer Operator erhält Skalarprodukte \cite[Übung~27.2]{serov}. % S. 282
+Ein unitärer Operator erhält Skalarprodukte \cite[Bem.~27.8]{serov}. % S. 282
 Für die Basisfunktionen von $V_0$ gilt
 \[
   D_{2^j}\bigl[\varphi(t - k)\bigr]
@@ -1478,7 +1476,7 @@ Für die Basisfunktionen von $V_0$ gilt
 Nach \eqref{eq:vj-d2j} bildet $D_{2^j}$ den Raum $V_0$ bijektiv auf $V_j$ ab.
 Daher geht die Orthonormalbasis $\{\varphi(t-k)\}_k$ von $V_0$ in eine
 Orthonormalbasis $\{\varphi_{j,k}\}_k$ von $V_j$ über
-\cite[Def.~27.7, Satz~25.18]{serov}. % S. 282, 257--258
+\cite[Bem.~27.8, Satz~25.18]{serov}. % S. 282, 257--258
 Das beweist den Satz.
 
 %-------------------------------------------------------------------------------
@@ -1486,7 +1484,7 @@ Das beweist den Satz.
 \label{subsec:approximationsoperatoren}
 %-------------------------------------------------------------------------------
 
-\begin{Definition}[Approximationsoperator, {\cite[Bem.~2.2.2\,(a)]{lmr}}] % S. 113
+\begin{Definition}[Approximationsoperator, {\cite[Kap.~5.1, Gl.~(7)]{blatter}}] % S. 107; Name eigen
 \label{def:projektion-pj}
 Für $f \in \LZwei$ und $j \in \Z$ hei\ss{}en
 $a_{j,k} := \scal{f}{\varphi_{j,k}}$, $k \in \Z$, die
@@ -1499,10 +1497,10 @@ $P_j \colon \LZwei \to V_j$,
 hei\ss{}t Approximationsoperator.
 \end{Definition}
 
-Da $\{\varphi_{j,k}\}_k$ eine Orthonormalbasis von $V_j$ ist, konvergiert
-\eqref{eq:pj} in $\LZwei$, und es gilt
+Nach der Bessel-Ungleichung (Satz~\ref{satz:onb}) ist $(a_{j,k})_k \in \ellZwei$.
+Daher konvergiert \eqref{eq:pj} in $\LZwei$, und es gilt
 $\norm{P_j f}^2 = \sum_{k} \lvert a_{j,k}\rvert^2$
-\cite[Satz~25.18]{serov}. % S. 257--258
+\cite[Beweis von Satz~25.18]{serov}. % S. 258
 
 Au\ss{}erdem steht der Fehler $f - P_j f$ senkrecht auf jeder Basisfunktion
 $\varphi_{j,l}$. Wegen der Orthonormalität ist nämlich
@@ -1514,7 +1512,8 @@ $\varphi_{j,l}$. Wegen der Orthonormalität ist nämlich
 Also ist $P_j$ die Orthogonalprojektion auf $V_j$. Daher ist $P_j f$ die beste
 Näherung von $f$ in $V_j$, das hei\ss{}t
 $\norm{f - P_j f} \le \norm{f - g}$ für alle $g \in V_j$
-\cite[Satz~31.6]{hankebourgeois}. % S. 281
+$\norm{f - P_j f} \le \norm{f - g}$ für alle $g \in V_j$
+(Satz~\ref{satz:projektion}).
 
 \begin{Beispiel}[Approximation in der Haar-MSA, {\cite[Kap.~2.2]{lmr}}] % S. 115
 \label{bsp:haar-pj}
@@ -1543,14 +1542,7 @@ Für jedes $f \in \LZwei$ gilt
 
 Aussage (a) bedeutet: Auf immer feineren Skalen nähert $P_j f$ jedes Signal
 beliebig genau an. Aussage (b) bedeutet: Auf immer gröberen Skalen bleibt von
-jedem Signal nichts übrig. Aussage (a) folgt aus (M3) und daraus, dass $P_j f$
-die beste Näherung von $f$ in $V_j$ ist. Nach (M3) gibt es zu jedem
-$\varepsilon > 0$ ein $j_0$ und ein $g \in V_{j_0}$ mit
-$\norm{f - g} < \varepsilon$. Wegen (M1) liegt $g$ auch in jedem
-$V_j$ mit $j \le j_0$, also ist dort
-$\norm{f - P_j f} \le \norm{f - g} < \varepsilon$.
-Aussage (b) folgt aus (M2) \cite[Prop.~(5.1)]{blatter}. % S. 108
- 
+jedem Signal nichts übrig. 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Detailräume \texorpdfstring{$W_j$}{Wj} und die Zerlegung von \texorpdfstring{$L^2(\R)$}{L2(R)}}
 \label{sec:detailraeume}
@@ -1573,10 +1565,11 @@ und $Q_j := P_{j-1} - P_j$. Der Raum $W_j$ hei\ss t Detailraum zur Skala $j$.
 
 Der Operator $Q_j$ ist die Orthogonalprojektion auf $W_j$
 \cite[Kap.~5.1]{blatter}, % S. 109
-\cite[Gl.~(2.2.9)]{lmr}. % S. 113
+\cite[Kap.~2.2]{lmr}. % S. 113, Q_m direkt nach (2.2.9)
 Denn $Q_j f = (f - P_j f) - (f - P_{j-1} f)$ liegt in $V_{j-1}$, und beide
 Klammern stehen senkrecht auf $V_j$. Also liegt $Q_j f$ in $W_j$. Ferner steht
-$f - Q_j f = (f - P_{j-1}f) + P_j f$ senkrecht auf $W_j$.
+$f - Q_j f = (f - P_{j-1}f) + P_j f$ senkrecht auf $W_j$. Nach
+Satz~\ref{satz:projektion} ist $Q_j$ daher die Orthogonalprojektion auf $W_j$.
 
 Die Detailräume sind gestreckte Kopien von $W_0$,
 \begin{equation}
@@ -1612,12 +1605,12 @@ $V_{i-1} \subset V_j$ nach (M1). Da $V_j \perp W_j$ gilt,
 folgt $W_i \perp W_j$. Die Detailräume sind also paarweise orthogonal
 \cite[Prop.~(5.1)]{blatter}. % S. 108
 
-\begin{Satz}[Zerlegung von $\LZwei$ in Detailräume, {\cite[Prop.~(5.1)]{blatter}}] % S. 108
+\begin{Satz}[Zerlegung von $\LZwei$ in Detailräume, {\cite[Prop.~(5.1)]{blatter}}, {\cite[Gl.~(2.2.11), (2.2.12)]{lmr}}] % Blatter S. 108 (nur (3.14)); LMR S. 114
 \label{satz:zerlegung}
 Sei $(V_j)_{j\in\Z}$ eine MSA mit Detailräumen $W_j$. Dann gilt
 \begin{equation}
 \label{eq:l2-zerlegung}
-  \LZwei \;=\; \bigoplus_{j\in\Z} W_j
+  \LZwei \;=\; \overline{\bigoplus_{j\in\Z} W_j}
 \end{equation}
 als orthogonale direkte Summe. Für jedes $f \in \LZwei$ ist
 $f = \sum_{j\in\Z} Q_j f$ und
@@ -1628,27 +1621,20 @@ $f = \sum_{j\in\Z} Q_j f$ und
 Für jedes feste $J \in \Z$ gilt ferner
 \begin{equation}
 \label{eq:l2-zerlegung-endlich}
-  \LZwei \;=\; V_J \oplus \Bigl(\bigoplus_{j \le J} W_j\Bigr),
+  \LZwei \;=\; V_J \oplus \overline{\Bigl(\bigoplus_{j \le J} W_j\Bigr)},
   \qquad
   f \;=\; P_J f + \sum_{j \le J} Q_j f .
 \end{equation}
 \end{Satz}
 
-Der Beweis steht bei \cite[Prop.~(5.1)]{blatter}. % S. 108--109
-%Die Idee zeigt der Fall $J_1 = 0$, $J_2 = 3$. Wegen $Q_j = P_{j-1} - P_j$ ist
-%\[
-%  Q_1 f + Q_2 f + Q_3 f
-%  \;=\; (P_0 f - P_1 f) + (P_1 f - P_2 f) + (P_2 f - P_3 f)
-%  \;=\; P_0 f - P_3 f .
-%\]
-%Allgemein ist $\sum_{j=J_1+1}^{J_2} Q_j f = P_{J_1}f - P_{J_2}f$ für
-%$J_1 < J_2$. Für $J_1 \to -\infty$ strebt $P_{J_1}f$ gegen $f$ und für
-%$J_2 \to +\infty$ strebt $P_{J_2}f$ gegen $0$
-%(Proposition~\ref{prop:approximation}).
+Der Beweis von \eqref{eq:l2-zerlegung} steht bei
+\cite[Prop.~(5.1)]{blatter}. % S. 108--109
+Die übrigen Aussagen folgen daraus, da die $Q_j f$ paarweise orthogonal sind
+\cite[Gl.~(2.2.11), (2.2.12)]{lmr}. % S. 114
+
 Jedes Signal ist also die Summe einer groben Näherung $P_Jf$ und seiner
-Details auf allen feineren Skalen, wie in Beispiel~\ref{bsp:haar-mittelung}.
-In der Anwendung wird diese endliche Fassung \eqref{eq:l2-zerlegung-endlich}
-benutzt \cite[Kap.~2.2]{lmr}. % S. 114
+Details auf allen feineren Skalen, wie in Beispiel~\ref{bsp:haar-mittelung}
+\cite[Kap.~2.2]{lmr}. % S. 114 (P_m f auf Skala m, Rest in Frequenzbänder Q_j f)
  
 %-------------------------------------------------------------------------------
 \subsection{Die Wavelet-Basis}
@@ -1694,7 +1680,7 @@ $\psi_{j,k}$ wie in \eqref{eq:dyadische-familie} gilt:
 Aussage (i) folgt wie Satz~\ref{satz:onb-vj} aus \eqref{eq:wj-d2j}. Nach (i)
 ist $Q_j f = \sum_k d_{j,k}\,\psi_{j,k}$. Damit folgen (ii) und (iii) aus
 Satz~\ref{satz:zerlegung} und \eqref{eq:pj} \cite[Kap.~5.1]{blatter}, % S. 109--110
-\cite[Gl.~(2.2.13)]{lmr}. % S. 114
+\cite[Gl.~(2.2.12), (2.2.13)]{lmr}. % S. 114
 
 \begin{Beispiel}[Wavelet-Koeffizienten der Treppenfunktion]
 \label{bsp:haar-wavelet-koeff}
@@ -1783,7 +1769,7 @@ In diesem Abschnitt wird die Skalierungsfunktion $\varphi$ durch eine
 Zahlenfolge $(h_k)$ beschrieben. Wir betrachten nur reellwertige
 Skalierungsfunktionen.
 
-Nach (M1) ist $\varphi \in V_0 \subset V_{-1}$, und nach
+Nach (M5) und (M1) ist $\varphi \in V_0 \subset V_{-1}$, und nach
 Satz~\ref{satz:onb-vj} bilden die Funktionen
 $\varphi_{-1,k}(t) = \sqrt2\,\varphi(2t-k)$ eine Orthonormalbasis von $V_{-1}$.
 Also lässt sich $\varphi$ in dieser Basis darstellen:
@@ -1795,7 +1781,7 @@ $\varphi(2t-k)$ eine um den Faktor $2$ gestauchte und um $k/2$ verschobene
 Kopie von $\varphi$. Die Skalierungsfunktion setzt sich also aus schmaleren
 Kopien ihrer selbst zusammen.
 
-\begin{Satz}[Skalierungsgleichung, vgl.\ {\cite[Lemma~2.2.3]{lmr}}] % S. 113
+\begin{Satz}[Skalierungsgleichung, {\cite[Kap.~5.2]{blatter}}] % S. 111 Satz (5.3), S. 112 nach (5.4), S. 113 Gl. (4)
 \label{satz:skalierungsgleichung}
 Sei $(V_j)_{j\in\Z}$ eine MSA mit Skalierungsfunktion $\varphi$, und sei
 $h_k := \scal{\varphi}{\varphi_{-1,k}}$. Dann gilt
@@ -1806,11 +1792,10 @@ $\varphi = \sum_{k\in\Z} h_k\,\varphi_{-1,k}$, also
   \qquad
   \sum_{k\in\Z} h_k^2 \;=\; 1 .
 \end{equation}
-Die Folge $(h_k)$ hei\ss{}t Skalierungsfolge oder Tiefpassfilter der MSA.
 \end{Satz}
 
 \begin{proof}
-Nach (M1) liegt $\varphi$ in $V_{-1}$, und $\{\varphi_{-1,k}\}_k$ ist nach
+Nach (M5) und (M1) liegt $\varphi$ in $V_{-1}$, und $\{\varphi_{-1,k}\}_k$ ist nach
 Satz~\ref{satz:onb-vj} eine Orthonormalbasis von $V_{-1}$. Die Entwicklung in
 dieser Basis \cite[Satz~25.18\,(3)]{serov} % S. 257--258
 lautet $\varphi = \sum_k h_k\,\varphi_{-1,k}$. Nach der Parseval-Gleichung
@@ -1820,14 +1805,17 @@ $\varphi = \varphi_{0,0}$ selbst Element der Orthonormalbasis
 $\{\varphi_{0,k}\}_k$ von $V_0$.
 \end{proof}
 
-Au\ss{}erdem gilt
+Die Folge $(h_k)$ hei\ss{}t Skalierungsfolge oder Tiefpassfilter der MSA.
+
+Sind nur endlich viele $h_k$ von null verschieden, wie beim Haar-Wavelet und
+bei den Daubechies-Wavelets, so gilt au\ss{}erdem
 \begin{equation}
 \label{eq:H0}
   \sum_{k\in\Z} h_k \;=\; \sqrt2
 \end{equation}
-\cite[Satz~2.2.9]{lmr}. % S. 121, dort als H(0) = 1
+\cite[Satz~(5.5)]{blatter}. % S. 112, dort für h in l^1 und Integral von phi ungleich 0
 
-\begin{Beispiel}[Haar]
+\begin{Beispiel}[Haar, {\cite[Kap.~5.2]{blatter}}] % S. 114, Beispiel 1
 \label{bsp:haar-skalierung}
 Für $\varphi = \mathbf 1_{[0,1[}$ aus Beispiel~\ref{bsp:haar-msa} ist
 $\varphi(2t) = \mathbf 1_{[0,1/2[}(t)$ und
@@ -1877,8 +1865,8 @@ Es bleiben
   \underbrace{h_0^2+h_1^2+h_2^2+h_3^2 = 1}_{m=0}, \qquad
   \underbrace{h_0h_2+h_1h_3 = 0}_{m=\pm1} .
 \]
-Drei Gleichungen für vier Unbekannte lassen eine einparametrige Lösungsschar,
-zu der auch das Haar-Filter $(\tfrac{1}{\sqrt2},\tfrac1{\sqrt2},0,0)$ gehört.
+Dieses System hat mehr als eine Lösung. Das Haar-Filter
+$(\tfrac{1}{\sqrt2},\tfrac1{\sqrt2},0,0)$ ist eine davon. 
 Eine weitere Lösung ist
 \begin{equation}
 \label{eq:db2-koeff}
@@ -1967,7 +1955,7 @@ Für einen Beweis siehe \cite[Kap.~5.4]{blatter}. % S. 131
 Bildet man in \eqref{eq:zwei-skalen} das Skalarprodukt mit $f$, so überträgt
 sich die Relation auf die Koeffizienten.
 
-\begin{Satz}[Analyseschritt, {\cite[Kap.~5.4]{blatter}}] % S. 132--133
+\begin{Satz}[Analyseschritt, {\cite[Kap.~5.4]{blatter}}] % Blatter S. 132, LMR S. 133
 \label{satz:analyse}
 Für alle $j,k\in\Z$ gilt
 \begin{equation}
@@ -2011,6 +1999,8 @@ Tiefe $J$. Das ist die schnelle Wavelet-Transformation
 (Algorithmus~\ref{alg:mallat}, Abbildung~\ref{fig:mallat-schema}). Das Wort
 schnell bezieht sich auf den Rechenaufwand, der im Anschluss an
 Beispiel~\ref{bsp:mallat-haar} bestimmt wird.
+Das Verfahren geht auf Mallat zurück und hei\ss t deshalb auch
+Mallat-Algorithmus \cite[Kap.~2.3]{lmr}. % S. 133
 
 \begin{algorithm}[H]
 \caption[Schnelle Wavelet-Transformation]{Schnelle Wavelet-Transformation,
@@ -2093,7 +2083,7 @@ $L\,(N + N/2 + N/4 + \cdots) \approx 2LN$, also $O(N)$ Operationen
 Zum Vergleich kostet die diskrete Fourier-Transformation als
 Matrix-Vektor-Produkt $N^2$ Multiplikationen, die schnelle
 Fourier-Transformation (FFT) nur $O(N\log N)$ Operationen
-\cite[\S~53]{hankebourgeois}. % S. 405
+\cite[\S~53]{hankebourgeois}. % S. 406 (N^2), S. 408--409 (N log N)
 Die schnelle Wavelet-Transformation ist also noch schneller als die FFT
 \cite[Kap.~2.3]{lmr}. % S. 136
 
@@ -2109,9 +2099,12 @@ Für alle $j,n\in\Z$ gilt
 \end{Satz}
 
 \begin{proof}
-Nach Definition~\ref{def:detailraeume} und Korollar~\ref{kor:wavelet-basis} ist
+Wegen $f - P_{j-1}f \perp V_{j-1}$ und $\varphi_{j-1,n}\in V_{j-1}$ ist
+$a_{j-1,n} = \scal{f}{\varphi_{j-1,n}} = \scal{P_{j-1}f}{\varphi_{j-1,n}}$.
+Nach Definition~\ref{def:projektion-pj}, Definition~\ref{def:detailraeume} und
+Korollar~\ref{kor:wavelet-basis} ist
 $P_{j-1}f = P_jf + Q_jf = \sum_k a_{j,k}\varphi_{j,k} + \sum_k d_{j,k}\psi_{j,k}$.
-Skalarprodukt mit $\varphi_{j-1,n}$ und Lemma~\ref{lem:zwei-skalen} liefern
+Einsetzen und Lemma~\ref{lem:zwei-skalen} liefern
 \eqref{eq:synthese}, vgl.\ \cite[Kap.~5.4]{blatter}. % S. 134--135
 \end{proof}
 
@@ -2124,10 +2117,9 @@ $O(N)$ Operationen \cite[Kap.~5.4]{blatter}. % S. 135
 Damit ist die zweite Frage vom Anfang des Kapitels beantwortet. Ein Integral braucht man
 nur noch für die Startwerte $a_0$, alle weiteren Koeffizienten liefert
 Algorithmus~\ref{alg:mallat}. In der Anwendung ist $f$ nicht bekannt, sondern
-nur durch Abtastwerte gegeben. Man setzt dann $a_{0,k} := f(k)$. Das ist 
-eine brauchbare Näherung, besonders wenn
-$\varphi$ einen schmalen Träger hat und sich benachbarte Werte $f(k)$ wenig
-unterscheiden \cite[Kap.~5.4]{blatter}. % S. 131
+nur durch Abtastwerte gegeben. Man setzt dann $a_{0,k} := f(k)$. Diese Näherung
+ist umso besser, je schmaler der Träger von $\varphi$ ist und je weniger sich
+$f$ zwischen benachbarten Abtastpunkten ändert \cite[Kap.~5.4]{blatter}. % S. 131
 Wie ein endliches Signal dabei am Rand fortgesetzt wird, beschreibt
 Abschnitt~\ref{sec:onb-invarianz}.
 
@@ -2198,8 +2190,8 @@ also $d_{1,k} = 0$. Lineare Abschnitte landen vollständig in den
 Approximationskoeffizienten, vgl.\ \cite[Lemma~2.4.29]{lmr}. % S. 174--175: Polynome vom Grad < N liegen in V_0; im Beweis (S. 175 unten): d_k^j = 0
 Damit ist auch die Frage aus Beispiel~\ref{bsp:db2-filter} beantwortet. Die
 Folge \eqref{eq:db2-koeff} ist das Daubechies-Filter mit zwei verschwindenden
-Momenten \cite[Kap.~6.3]{blatter}, % S. 158
-das Haar-Filter aus derselben Schar hat nur eines.
+Momenten \cite[Tab.~7.2]{mallat}. % S. 295, p = 2, gleiche Reihenfolge
+Das Haar-Filter erfüllt dieselben drei Gleichungen, hat aber nur eines.
 \end{Beispiel}
 
 \begin{Lemma}[Abklingen der Detailkoeffizienten, vgl.\ {\cite[Beweis von Lemma~2.4.30]{lmr}}] % S. 176; dort f global glatt (C_0^k), Maximum über R, k statt p, l statt j
@@ -2208,9 +2200,9 @@ Sei $\psi$ ein Wavelet mit $p$ verschwindenden Momenten und
 $\supp\psi = [\alpha,\beta]$ mit $\alpha\le0\le\beta$. Ist $f$ auf $\supp\psi_{j,k}$ $p$-mal stetig differenzierbar
 mit $\lvert f^{(p)}\rvert \le M$, so gilt
 \[
-  \lvert d_{j,k}\rvert \;\le\; C_\psi\,M\,2^{j(p+1/2)},
+  \lvert d_{j,k}\rvert \;\le\; K_\psi\,M\,2^{j(p+1/2)},
   \qquad
-  C_\psi := \frac{1}{p!}\int_\R \lvert t^p\,\psi(t)\rvert\,dt .
+  K_\psi := \frac{1}{p!}\int_\R \lvert t^p\,\psi(t)\rvert\,dt .
 \]
 \end{Lemma}
 
@@ -2221,7 +2213,7 @@ es bleibt nur das Restglied. Wegen $\alpha\le0\le\beta$ liegt die
 Zwischenstelle des Restglieds in $\supp\psi_{j,k}$, sodass dort die Schranke
 $M$ genügt.
 
-Die Konstante $C_\psi$ hängt nur vom Wavelet ab. Geht man eine Skala feiner,
+Die Konstante $K_\psi$ hängt nur vom Wavelet ab. Geht man eine Skala feiner,
 also von $j$ zu $j-1$, so verkleinert sich die Schranke um den Faktor
 $2^{-(p+1/2)}$. Für Haar ($p=1$) ist das $2^{-3/2}\approx0.35$, für
 \eqref{eq:db2-koeff} ($p=2$) $2^{-5/2}\approx0.18$ und für $\psi_6$
@@ -2232,11 +2224,12 @@ verletzt, und die Koeffizienten bleiben dort gro\ss{}.
 
 Viele verschwindende Momente allein genügen aber nicht. Der Mallat-Algorithmus
 ist nur mit endlichen Filtern exakt ausführbar. Die Daubechies-Wavelets
-verbinden beides. Zu $p$ verschwindenden Momenten gehört ein Filter der
-Länge $2p$.
+verbinden beides. Ein Filter zu einem Wavelet mit $p$ verschwindenden Momenten
+hat mindestens $2p$ Koeffizienten, und die Daubechies-Filter haben genau $2p$
+\cite[Satz~7.7]{mallat}. % S. 293
 
-\begin{Satz}[Daubechies-Wavelets, {\cite[Satz~2.4.22, Bem.~2.4.25, Satz~2.4.28]{lmr}}] % S. 168 (Grad 2N-1, also 2N Koeffizienten), 172, 174; Träger S. 175
-\label{satz:daubechies}
+\begin{Satz}[Daubechies-Wavelets, {\cite[Satz~7.7, Satz~7.9]{mallat}}] % Mallat S. 293 (2p Koeffizienten), S. 294 (Träger [0,2p-1] und [-p+1,p]); LMR S. 168, 174, 175
+\label{satz:daubechies}  
 Zu jedem $p\in\N$ gibt es eine reelle Skalierungsfolge $h_0,\dots,h_{2p-1}$
 einer MSA mit
 \[
@@ -2245,16 +2238,9 @@ einer MSA mit
 und das zugehörige Wavelet $\psi_p$ besitzt $p$ verschwindende Momente.
 \end{Satz}
 
-Die Konstruktion steht bei \cite[Kap.~2.4.3]{lmr}, % S. 165--170, vier Schritte S. 168
-die Momente bei \cite[Satz~2.4.28]{lmr}, % S. 174
-vgl.\ auch \cite[Kap.~6.2]{blatter}. % S. 146--151
-Ein Filter $h_0,\dots,h_{2p-1}$ liefert $\supp\varphi_p\subset[0,2p-1]$
-\cite[Satz~2.4.9]{lmr}. % S. 153, zitiert auf S. 165
-Der Träger von $\psi_p$ folgt dann aus \eqref{eq:g-aus-h}, da dort nur
-$g_{2-2p},\dots,g_1$ von null verschieden sind \cite[Gl.~(2.4.13)]{lmr}. % S. 165 
+Der Beweis steht bei \cite[Satz~7.7, Satz~7.9]{mallat}. % S. 293--294
 Für $p=1$ entsteht das
 Haar-Wavelet, für $p=2$ die Folge \eqref{eq:db2-koeff}
-\cite[Kap.~6.3]{blatter} % S. 158
 mit $\varphi_2$ und $\psi_2$ aus Abbildung~\ref{fig:db2}. In PyWavelets
 \cite{pywavelets} hei\ss{}t $\psi_p$ \texttt{db}$p$. Das Wavelet mit vier
 Koeffizienten ist also \texttt{db2}, nicht \texttt{db4}.
@@ -2361,11 +2347,11 @@ Hochpass beziehen sich aber auf Frequenzen. Ein Tiefpass lässt langsame
 Schwingungen durch und unterdrückt schnelle, ein Hochpass umgekehrt. Um zu
 zeigen, dass $h$ und $g$ genau das tun, beschreiben wir die Filter im
 Frequenzbereich. Es zeigt sich, dass jede Stufe der DWT die Frequenzen eines
-Signals in eine untere und eine obere Hälfte aufteilt. Darauf beruht in
+Signals näherungsweise in eine untere und eine obere Hälfte aufteilt. Darauf beruht in
 Abschnitt~\ref{sec:frequenzbaender} die Zuordnung von Frequenzbändern zu den
 Stufen, mit der wir die Parameter des Verfahrens wählen.
 
-\begin{Definition}[Fourier-Filter, {\cite[Gl.~(2.2.24)]{lmr}}] % S. 121, dort nur H, G analog wie im Beweis von Korollar 2.2.12 (S. 123--124)
+\begin{Definition}[Fourier-Filter, vgl.\ {\cite[Gl.~(2.2.24), Kap.~2.3]{lmr}}] % S. 121 (H), S. 139 (G: "Ebenso definieren wir die Fourier-Reihe G", nicht ausgeschrieben)
 \label{def:fourier-filter}
 Sei $(h_k)$ die Skalierungsfolge einer MSA (Satz~\ref{satz:skalierungsgleichung})
 mit $\sum_k\lvert h_k\rvert<\infty$ und $(g_k)$ die zugehörige Hochpassfolge
@@ -2388,7 +2374,7 @@ $a_{j-1,n} = e^{i\omega n}$ an, so folgt mit $m = n-2k$
   \;=\; \sqrt2\,\overline{H(\omega)}\,e^{i\omega\cdot 2k} ,
 \]
 analog $d_{j,k} = \sqrt2\,\overline{G(\omega)}\,e^{i\omega\cdot 2k}$. Die
-Filter verstärken die Schwingung also um die Faktoren
+Filter multiplizieren die Schwingung also mit den Faktoren
 $\sqrt2\,\lvert H(\omega)\rvert$ bzw.\ $\sqrt2\,\lvert G(\omega)\rvert$. Für
 $\omega = 0$ ist sie konstant, für $\omega = \pi$ wechselt
 $e^{i\pi n} = (-1)^n$ bei jedem Schritt das Vorzeichen.
@@ -2409,24 +2395,27 @@ und
 \end{equation}
 \end{Satz}
 
-Die Gleichung $H(0) = 1$ ist \eqref{eq:H0}, die zweite Gleichung in
-\eqref{eq:qmf} ist Lemma~\ref{lem:h-orthogonal} im Frequenzbereich. Aus
-\eqref{eq:qmf} und \eqref{eq:G-aus-H} folgt:
+Für endliche Filter ist $H(0) = 1$ gerade \eqref{eq:H0}. Die zweite Gleichung
+in \eqref{eq:qmf} ist gleichwertig zu Lemma~\ref{lem:h-orthogonal}, denn ihre
+linke Seite ist $\sum_m c_{2m}e^{-2im\omega}$ mit $c_n = \sum_k h_{k+n}h_k$.
+Aus \eqref{eq:qmf} und \eqref{eq:G-aus-H} folgt:
 \begin{enumerate}
 \item[(a)] Es gilt $H(0) = 1$ und $H(\pi) = 0$. Das Filter $(h_k)$ lässt konstante
   Signale vollständig durch und löscht die schnellste Schwingung aus. Es ist ein
   Tiefpass.
 \item[(b)] Es gilt $G(0) = 0$ und $\lvert G(\pi)\rvert = 1$. Das Filter $(g_k)$ ist ein
   Hochpass. Insbesondere ist $\sum_k g_k = \sqrt2\,G(0) = 0$.
-\item[(c)] Es gilt $\lvert H(\omega)\rvert^2 + \lvert G(\omega)\rvert^2 = 1$. Jede
-  Frequenz wird vollständig auf beide Filter aufgeteilt
-  \cite[Bem.~2.4.19]{lmr}. % S. 165
+\item[(c)] Es gilt $\lvert H(\omega)\rvert^2 + \lvert G(\omega)\rvert^2 = 1$,
+  denn nach \eqref{eq:G-aus-H} ist $\lvert G(\omega)\rvert = \lvert H(\omega+\pi)\rvert$.
+  Jede Frequenz wird also vollständig auf beide Filter aufgeteilt.
 \end{enumerate}
 
 Abbildung~\ref{fig:tief-hochpass} zeigt $\lvert H\rvert$ und $\lvert G\rvert$.
 In allen Fällen ist $\lvert H\rvert$ auf $[0,\pi/2]$ gro\ss{} und auf
 $[\pi/2,\pi]$ klein, $\lvert G\rvert$ umgekehrt. Mit wachsendem $p$ wird der
-Übergang steiler \cite[Lemma~2.4.32]{lmr}. % S. 177; Kurven nach Lemma 2.4.21 (S. 167) mit N = 1, 2, 6; db2 explizit im Beispiel S. 169
+Übergang steiler. Für $p\to\infty$ strebt
+$\lvert H\rvert$ gegen den idealen Tiefpass, der auf $[0,\pi/2[$ gleich $1$
+und auf $]\pi/2,\pi]$ gleich $0$ ist (vgl.\ \cite[Lemma~2.4.32]{lmr}). % S. 177--178, H -> chi im Beweis
 
 \begin{figure}[htbp]
   \centering
@@ -2454,7 +2443,7 @@ $[\pi/2,\pi]$ klein, $\lvert G\rvert$ umgekehrt. Mit wachsendem $p$ wird der
   \caption[Tiefpass und Hochpass]{Betrag der Fourier-Filter $H$ (Tiefpass, blau)
   und $G$ (Hochpass, rot) für das Haar-Filter (gepunktet), das Filter
   \eqref{eq:db2-koeff} (gestrichelt) und das Filter \eqref{eq:db6-koeff}
-  (durchgezogen) auf $[0,\pi]$, berechnet nach \cite[Lemma~2.4.21]{lmr} % S. 167
+  (durchgezogen) auf $[0,\pi]$, berechnet nach \cite[Kap.~2.4.3]{lmr} % S. 166--169: |H|^2 = q (Lemma 2.4.20), q_N (Lemma 2.4.21), Daubechies-Wavelets aus q_N (S. 169, Beispiel N = 2)
   mit $p = 1, 2, 6$. In allen Fällen ist
   $\lvert H\rvert^2 + \lvert G\rvert^2 = 1$.}
   \label{fig:tief-hochpass}

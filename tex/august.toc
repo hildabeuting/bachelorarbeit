@@ -25,7 +25,7 @@
 \contentsline {section}{\numberline {4.2}Filterkoeffizienten: Tiefpass und Hochpass}{23}{section.4.2}%
 \contentsline {section}{\numberline {4.3}Der Mallat-Algorithmus}{24}{section.4.3}%
 \contentsline {section}{\numberline {4.4}Daubechies-Wavelets}{26}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Die Filter im Frequenzbereich}{29}{section.4.5}%
+\contentsline {section}{\numberline {4.5}Die Filter im Frequenzbereich}{30}{section.4.5}%
 \contentsline {chapter}{\numberline {5}Entrauschung durch Thresholding}{32}{chapter.5}%
 \contentsline {section}{\numberline {5.1}Rauschmodell und diskrete Wavelet-Transformation}{32}{section.5.1}%
 \contentsline {paragraph}{\nonumberline Das Modell.}{32}{paragraph*.20}%
